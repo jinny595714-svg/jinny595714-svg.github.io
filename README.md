@@ -2,7 +2,7 @@
 
 동양화 작가 김지니의 공식 포트폴리오 홈페이지입니다. GitHub Pages로 공개되어 있습니다.
 
-- 공개 주소: https://jinny595714-svg.github.io/-/
+- 공개 주소: https://jinny595714-svg.github.io/
 - 인스타그램: https://instagram.com/j.art5955
 - 네이버 블로그: https://blog.naver.com/jnk5955
 - 오픈갤러리: https://www.opengallery.co.kr/artist/A1200/
