@@ -6,12 +6,13 @@
 - 인스타그램: https://instagram.com/j.art5955
 - 네이버 블로그: https://blog.naver.com/jnk5955
 - 오픈갤러리: https://www.opengallery.co.kr/artist/A1200/
+- 퍼블릭갤러리: https://public-gallery-shop.com/product/search.html?keyword=%EA%B9%80%EC%A7%80%EB%8B%88
 
 ## 구성
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | 작품 15점 아카이브, 작가노트, 전시·이력(CV), 문의 — 단일 HTML 페이지 |
+| `index.html` | 작품 77점 아카이브, 작가노트, 전시·이력(CV), 소장 기록, 문의 — 단일 HTML 페이지 |
 | `img/` | 작품 이미지 (장지에 채색) |
 | `robots.txt` | 검색 로봇 허용 및 사이트맵 위치 |
 | `sitemap.xml` | 검색엔진 제출용 사이트맵 |
