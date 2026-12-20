@@ -465,6 +465,7 @@ ul { padding: 0; list-style: none; }
 @media (min-width: 640px) { .exh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; } }
 @media (min-width: 1000px) { .exh-grid { gap: 34px 22px; } }
 
+.exh-item { display: flex; flex-direction: column; min-width: 0; }
 .exh-card {
   display: flex;
   flex-direction: column;
@@ -521,6 +522,30 @@ ul { padding: 0; list-style: none; }
   .exh-tt { font-size: 1rem; }
   .exh-meta { font-size: 0.82rem; }
 }
+
+/* 전시·판매 카드 아래 고정 블로그 링크 (미니앱에서도 1탭으로 열림) */
+.exh-post-link,
+.sold-post-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--green-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.exh-post-link { margin-top: 1px; }
+.sold-post-link { margin-top: 2px; }
+.exh-post-link:hover,
+.sold-post-link:hover { color: var(--ink); }
+.exh-post-link:focus-visible,
+.sold-post-link:focus-visible { outline: 2px solid var(--green-2); outline-offset: 3px; border-radius: 2px; }
+.exh-post-link:active,
+.sold-post-link:active { opacity: 0.7; }
 
 /* ---------- Sold Works : 판매된 작품 ---------- */
 .sold-grid {
@@ -959,6 +984,16 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 }
 .lb-post:hover { color: var(--green-2); }
 .lb-post[hidden] { display: none; }
+.lb-post-url {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.lb-post-url[hidden] { display: none; }
 @media (min-width: 820px) {
   .lb { align-items: center; padding: 28px; }
   .lb-panel {
@@ -1052,235 +1087,235 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 <button class="filter" type="button" data-filter="~2022" aria-pressed="false">~2022 <span class="cnt">40</span></button>
       </div>
       <div class="gallery" id="gallery">
-<button class="plate" type="button" data-id="01" data-year="2026" data-group="2026" data-title="비밀정원" data-size="91.9 × 116.9 cm" data-material="장지에 채색" data-desc="초록으로 둘러싸인 정원 속 한가운데 놓인 테이블은 사람들이 마주 앉아 말없이도 생각과 감정을 공유하던 자리이다. 그림 속 어항은 욕심된 생각보단 비워 내자는 의미이다." data-post="https://blog.naver.com/jnk5955/224202928809" aria-label="비밀정원 — 2026, 장지에 채색, 91.9 × 116.9 cm — 크게 보기">
+<button class="plate" type="button" data-id="01" data-year="2026" data-group="2026" data-title="비밀정원" data-size="91.9 × 116.9 cm" data-material="장지에 채색" data-desc="초록으로 둘러싸인 정원 속 한가운데 놓인 테이블은 사람들이 마주 앉아 말없이도 생각과 감정을 공유하던 자리이다. 그림 속 어항은 욕심된 생각보단 비워 내자는 의미이다." data-post="https://m.blog.naver.com/jnk5955/224202928809" aria-label="비밀정원 — 2026, 장지에 채색, 91.9 × 116.9 cm — 크게 보기">
   <img src="img/05_bimil.jpg" width="817" height="1041" alt="비밀정원 — 2026, 장지에 채색, 91.9 × 116.9 cm" loading="eager" fetchpriority="high" decoding="async">
 </button>
-<button class="plate" type="button" data-id="02" data-year="2026" data-group="2026" data-title="오아시스의 휴식" data-size="33.4 × 21.2 cm" data-material="장지에 채색" data-desc="메마른 사막 속 싱그러운 선인장과 시원한 수영장, 그리고 하얀 흔들의자가 어우러진 여유 속 공간. 나만의 오아시스를 담은 작품입니다." data-post="https://blog.naver.com/jnk5955/224383525020" aria-label="오아시스의 휴식 — 2026, 장지에 채색, 33.4 × 21.2 cm — 크게 보기">
+<button class="plate" type="button" data-id="02" data-year="2026" data-group="2026" data-title="오아시스의 휴식" data-size="33.4 × 21.2 cm" data-material="장지에 채색" data-desc="메마른 사막 속 싱그러운 선인장과 시원한 수영장, 그리고 하얀 흔들의자가 어우러진 여유 속 공간. 나만의 오아시스를 담은 작품입니다." data-post="https://m.blog.naver.com/jnk5955/224383525020" aria-label="오아시스의 휴식 — 2026, 장지에 채색, 33.4 × 21.2 cm — 크게 보기">
   <img src="img/10_oasis.jpg" width="900" height="1297" alt="오아시스의 휴식 — 2026, 장지에 채색, 33.4 × 21.2 cm" loading="eager" fetchpriority="high" decoding="async">
 </button>
-<button class="plate" type="button" data-id="03" data-year="2026" data-group="2026" data-title="마음의 정원" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="둥근 섬처럼 떠 있는 꽃밭과 편안한 의자는 마치 내 마음속 휴식 공간처럼 느껴집니다. 쉼은 멀리 있는 것이 아니라, 바쁜 일상 속에서도 스스로에게 잠시 머물러 줄 때 비로소 피어납니다." data-post="https://blog.naver.com/jnk5955/224369384132" aria-label="마음의 정원 — 2026, 장지에 채색, 20.0 × 20.0 cm — 크게 보기">
+<button class="plate" type="button" data-id="03" data-year="2026" data-group="2026" data-title="마음의 정원" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="둥근 섬처럼 떠 있는 꽃밭과 편안한 의자는 마치 내 마음속 휴식 공간처럼 느껴집니다. 쉼은 멀리 있는 것이 아니라, 바쁜 일상 속에서도 스스로에게 잠시 머물러 줄 때 비로소 피어납니다." data-post="https://m.blog.naver.com/jnk5955/224369384132" aria-label="마음의 정원 — 2026, 장지에 채색, 20.0 × 20.0 cm — 크게 보기">
   <img src="img/11_mindgarden.jpg" width="558" height="564" alt="마음의 정원 — 2026, 장지에 채색, 20.0 × 20.0 cm" loading="eager" fetchpriority="high" decoding="async">
 </button>
-<button class="plate" type="button" data-id="04" data-year="2026" data-group="2026" data-title="Summer rest" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="초록에 둘러싸인 수영장은 마치 휴양지에 머무는 듯한 설렘과 여유를 전하며, 잔잔한 물결은 일상의 무게를 잠시 내려놓게 한다. 자연과 햇살이 어우러진 이 풍경은 나 자신에게 온전히 집중하는 여름의 휴식을 담아낸 작품이다." data-post="https://blog.naver.com/jnk5955/224348578577" aria-label="Summer rest — 2026, 장지에 채색, 20.0 × 20.0 cm — 크게 보기">
+<button class="plate" type="button" data-id="04" data-year="2026" data-group="2026" data-title="Summer rest" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="초록에 둘러싸인 수영장은 마치 휴양지에 머무는 듯한 설렘과 여유를 전하며, 잔잔한 물결은 일상의 무게를 잠시 내려놓게 한다. 자연과 햇살이 어우러진 이 풍경은 나 자신에게 온전히 집중하는 여름의 휴식을 담아낸 작품이다." data-post="https://m.blog.naver.com/jnk5955/224348578577" aria-label="Summer rest — 2026, 장지에 채색, 20.0 × 20.0 cm — 크게 보기">
   <img src="img/12_summerrest.jpg" width="900" height="903" alt="Summer rest — 2026, 장지에 채색, 20.0 × 20.0 cm" loading="eager" fetchpriority="high" decoding="async">
 </button>
-<button class="plate" type="button" data-id="05" data-year="2026" data-group="2026" data-title="물빛에 머무는 시간" data-size="45.5 × 50.5 cm" data-material="장지에 채색" data-desc="달빛이 물 위에 스며들며 물빛과 하나가 되는 순간, 풍경은 경계 없는 빛의 공간으로 변합니다. 이 작품은 달빛과 물빛이 겹쳐 만들어낸 고요한 장면을 통해, 마음이 천천히 가라앉고 깊어지는 쉼의 시간을 이야기합니다." data-post="https://blog.naver.com/jnk5955/224152476495" aria-label="물빛에 머무는 시간 — 2026, 장지에 채색, 45.5 × 50.5 cm — 크게 보기">
+<button class="plate" type="button" data-id="05" data-year="2026" data-group="2026" data-title="물빛에 머무는 시간" data-size="45.5 × 50.5 cm" data-material="장지에 채색" data-desc="달빛이 물 위에 스며들며 물빛과 하나가 되는 순간, 풍경은 경계 없는 빛의 공간으로 변합니다. 이 작품은 달빛과 물빛이 겹쳐 만들어낸 고요한 장면을 통해, 마음이 천천히 가라앉고 깊어지는 쉼의 시간을 이야기합니다." data-post="https://m.blog.naver.com/jnk5955/224152476495" aria-label="물빛에 머무는 시간 — 2026, 장지에 채색, 45.5 × 50.5 cm — 크게 보기">
   <img src="img/02_mulbit.jpg" width="1019" height="1131" alt="물빛에 머무는 시간 — 2026, 장지에 채색, 45.5 × 50.5 cm" loading="eager" fetchpriority="high" decoding="async">
 </button>
-<button class="plate" type="button" data-id="06" data-year="2026" data-group="2026" data-title="한 여름밤의 꿈" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="달빛이 비추는 나무 아래, 조용히 놓인 의자는 잠시 쉬어가기를 권합니다. 층층이 흘러내리는 물길과 꽃, 초록의 풀들은 한여름 밤의 고요한 풍경을 만들어 냅니다. 물소리와 풀벌레 소리만이 머무는 이 공간은 바쁜 일상 속에서 자연이 건네는 쉼과 위로를 담았습니다. 잠시 머물며 마음을 내려놓을 수 있는 한여름밤의 꿈 같은 풍경입니다." data-post="https://blog.naver.com/jnk5955/224346589124" data-sold="1" aria-label="한 여름밤의 꿈 — 2026, 장지에 채색, 20.0 × 20.0 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="06" data-year="2026" data-group="2026" data-title="한 여름밤의 꿈" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="달빛이 비추는 나무 아래, 조용히 놓인 의자는 잠시 쉬어가기를 권합니다. 층층이 흘러내리는 물길과 꽃, 초록의 풀들은 한여름 밤의 고요한 풍경을 만들어 냅니다. 물소리와 풀벌레 소리만이 머무는 이 공간은 바쁜 일상 속에서 자연이 건네는 쉼과 위로를 담았습니다. 잠시 머물며 마음을 내려놓을 수 있는 한여름밤의 꿈 같은 풍경입니다." data-post="https://m.blog.naver.com/jnk5955/224346589124" data-sold="1" aria-label="한 여름밤의 꿈 — 2026, 장지에 채색, 20.0 × 20.0 cm, 소장됨 — 크게 보기">
   <img src="img/09_hanmyeochim.jpg" width="638" height="638" alt="한 여름밤의 꿈 — 2026, 장지에 채색, 20.0 × 20.0 cm, 소장됨" loading="eager" fetchpriority="high" decoding="async">
 </button>
-<button class="plate" type="button" data-id="07" data-year="2026" data-group="2026" data-title="쉼이 머무는 계단" data-size="21.2 × 33.4 cm" data-material="장지에 채색" data-desc="삶은 계단을 오르는 여정과 닮아 있습니다. 앞만 바라보며 나아가는 시간도 필요하지만, 때로는 잠시 멈춰 숲 전체를 바라보는 여유가 우리를 더 단단하게 만듭니다. 이 작품은 성장의 길 위에서 마주하는 쉼과 안식의 순간을 담았습니다. 잠시 머무는 시간 또한 삶을 앞으로 나아가게 하는 소중한 과정입니다." data-post="https://blog.naver.com/jnk5955/224365784047" aria-label="쉼이 머무는 계단 — 2026, 장지에 채색, 21.2 × 33.4 cm — 크게 보기">
+<button class="plate" type="button" data-id="07" data-year="2026" data-group="2026" data-title="쉼이 머무는 계단" data-size="21.2 × 33.4 cm" data-material="장지에 채색" data-desc="삶은 계단을 오르는 여정과 닮아 있습니다. 앞만 바라보며 나아가는 시간도 필요하지만, 때로는 잠시 멈춰 숲 전체를 바라보는 여유가 우리를 더 단단하게 만듭니다. 이 작품은 성장의 길 위에서 마주하는 쉼과 안식의 순간을 담았습니다. 잠시 머무는 시간 또한 삶을 앞으로 나아가게 하는 소중한 과정입니다." data-post="https://m.blog.naver.com/jnk5955/224365784047" aria-label="쉼이 머무는 계단 — 2026, 장지에 채색, 21.2 × 33.4 cm — 크게 보기">
   <img src="img/04_shwim.jpg" width="639" height="1007" alt="쉼이 머무는 계단 — 2026, 장지에 채색, 21.2 × 33.4 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="08" data-year="2026" data-group="2026" data-title="생각이 쉬어가는 자리" data-size="28 × 15 cm" data-material="장지에 채색" data-desc="복잡한 일상에서 잠시 멈춰 아무것도 하지 않아도 괜찮은 자리. 그 곳이 나에게는 이 그림 속 흔들의자이다." data-post="https://blog.naver.com/jnk5955/224453194849" aria-label="생각이 쉬어가는 자리 — 2026, 장지에 채색, 28 × 15 cm — 크게 보기">
+<button class="plate" type="button" data-id="08" data-year="2026" data-group="2026" data-title="생각이 쉬어가는 자리" data-size="28 × 15 cm" data-material="장지에 채색" data-desc="복잡한 일상에서 잠시 멈춰 아무것도 하지 않아도 괜찮은 자리. 그 곳이 나에게는 이 그림 속 흔들의자이다." data-post="https://m.blog.naver.com/jnk5955/224453194849" aria-label="생각이 쉬어가는 자리 — 2026, 장지에 채색, 28 × 15 cm — 크게 보기">
   <img src="img/16_saenggak28.jpg" width="900" height="992" alt="생각이 쉬어가는 자리 — 2026, 장지에 채색, 28 × 15 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="09" data-year="2026" data-group="2026" data-title="자연 휴식" data-size="20 × 20 cm" data-material="장지에 채색" data-desc="전체적으로 시선이 집중되는 폭포를 중심으로 시간의 흐름처럼 흘러가고 지나가는 순환들의 일상들을 편안하게 흘러가는 휴식이 되었으면 하는 작품이다." data-post="https://blog.naver.com/jnk5955/224390024112" aria-label="자연 휴식 — 2026, 장지에 채색, 20 × 20 cm — 크게 보기">
+<button class="plate" type="button" data-id="09" data-year="2026" data-group="2026" data-title="자연 휴식" data-size="20 × 20 cm" data-material="장지에 채색" data-desc="전체적으로 시선이 집중되는 폭포를 중심으로 시간의 흐름처럼 흘러가고 지나가는 순환들의 일상들을 편안하게 흘러가는 휴식이 되었으면 하는 작품이다." data-post="https://m.blog.naver.com/jnk5955/224390024112" aria-label="자연 휴식 — 2026, 장지에 채색, 20 × 20 cm — 크게 보기">
   <img src="img/17_jayeonhyusik.jpg" width="900" height="898" alt="자연 휴식 — 2026, 장지에 채색, 20 × 20 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="10" data-year="2026" data-group="2026" data-title="빛으로 향하는 문" data-size="20 × 20 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/224453198245" data-sold="1" aria-label="빛으로 향하는 문 — 2026, 장지에 채색, 20 × 20 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="10" data-year="2026" data-group="2026" data-title="빛으로 향하는 문" data-size="20 × 20 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/224453198245" data-sold="1" aria-label="빛으로 향하는 문 — 2026, 장지에 채색, 20 × 20 cm, 소장됨 — 크게 보기">
   <img src="img/18_bitmun.jpg" width="620" height="620" alt="빛으로 향하는 문 — 2026, 장지에 채색, 20 × 20 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="11" data-year="2025" data-group="2025" data-title="그림 속에 앉다 — 초록의 위로" data-size="91.9 × 116.9 cm" data-material="장지에 채색" data-desc="초록 창문은 창이면서 동시에 또 하나의 세계로, 안과 밖의 경계가 흐려진 공간이다. 마치 물멍과 초록 힐링의 위로를 전달하는 것이다. 빈 어항은 새장 밖으로 나온 새처럼 자유롭게 세상을 다니라는 의미로써 어떤 구속 없이 살아갔으면 하는 바람이다." data-post="https://blog.naver.com/jnk5955/224174619257" aria-label="그림 속에 앉다 — 초록의 위로 — 2025, 장지에 채색, 91.9 × 116.9 cm — 크게 보기">
+<button class="plate" type="button" data-id="11" data-year="2025" data-group="2025" data-title="그림 속에 앉다 — 초록의 위로" data-size="91.9 × 116.9 cm" data-material="장지에 채색" data-desc="초록 창문은 창이면서 동시에 또 하나의 세계로, 안과 밖의 경계가 흐려진 공간이다. 마치 물멍과 초록 힐링의 위로를 전달하는 것이다. 빈 어항은 새장 밖으로 나온 새처럼 자유롭게 세상을 다니라는 의미로써 어떤 구속 없이 살아갔으면 하는 바람이다." data-post="https://m.blog.naver.com/jnk5955/224174619257" aria-label="그림 속에 앉다 — 초록의 위로 — 2025, 장지에 채색, 91.9 × 116.9 cm — 크게 보기">
   <img src="img/03_geurimsok.jpg" width="934" height="1188" alt="그림 속에 앉다 — 초록의 위로 — 2025, 장지에 채색, 91.9 × 116.9 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="12" data-year="2025" data-group="2025" data-title="생각이 쉬어가는 자리" data-size="90.9 × 72.7 cm" data-material="장지에 채색" data-desc="의자에 묶인 풍선들은 가볍게 떠오른 생각들이지만, 쉽게 흘려보내지 않고 신중하게 바라보려는 마음의 깊이다. 가볍지만 가볍지 않은 생각들. 이곳에 머무는 동안, 생각은 잠시 흔들리며 숨을 고른다." data-post="https://blog.naver.com/jnk5955/224189547519" aria-label="생각이 쉬어가는 자리 — 2025, 장지에 채색, 90.9 × 72.7 cm — 크게 보기">
+<button class="plate" type="button" data-id="12" data-year="2025" data-group="2025" data-title="생각이 쉬어가는 자리" data-size="90.9 × 72.7 cm" data-material="장지에 채색" data-desc="의자에 묶인 풍선들은 가볍게 떠오른 생각들이지만, 쉽게 흘려보내지 않고 신중하게 바라보려는 마음의 깊이다. 가볍지만 가볍지 않은 생각들. 이곳에 머무는 동안, 생각은 잠시 흔들리며 숨을 고른다." data-post="https://m.blog.naver.com/jnk5955/224189547519" aria-label="생각이 쉬어가는 자리 — 2025, 장지에 채색, 90.9 × 72.7 cm — 크게 보기">
   <img src="img/13_thinkingspot.jpg" width="900" height="1127" alt="생각이 쉬어가는 자리 — 2025, 장지에 채색, 90.9 × 72.7 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="13" data-year="2025" data-group="2025" data-title="잠든 순간의 휴식" data-size="31.8 × 40.9 cm" data-material="장지에 채색" data-desc="순간의 휴식, 모든 걸 내려놓는 연습. 잠들기 직전, 생각은 풀에 맡기고 마음은 먼저 눕는다. 아무것도 정리하지 않아도 괜찮아지는 순간, 비로소 모든 것이 쉬고 있는 모습이다." data-post="https://blog.naver.com/jnk5955/224165436809" aria-label="잠든 순간의 휴식 — 2025, 장지에 채색, 31.8 × 40.9 cm — 크게 보기">
+<button class="plate" type="button" data-id="13" data-year="2025" data-group="2025" data-title="잠든 순간의 휴식" data-size="31.8 × 40.9 cm" data-material="장지에 채색" data-desc="순간의 휴식, 모든 걸 내려놓는 연습. 잠들기 직전, 생각은 풀에 맡기고 마음은 먼저 눕는다. 아무것도 정리하지 않아도 괜찮아지는 순간, 비로소 모든 것이 쉬고 있는 모습이다." data-post="https://m.blog.naver.com/jnk5955/224165436809" aria-label="잠든 순간의 휴식 — 2025, 장지에 채색, 31.8 × 40.9 cm — 크게 보기">
   <img src="img/14_sleeprest.jpg" width="900" height="1168" alt="잠든 순간의 휴식 — 2025, 장지에 채색, 31.8 × 40.9 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="14" data-year="2025" data-group="2025" data-title="초록 속에 숨은 집" data-size="60.6 × 90.9 cm" data-material="장지에 채색" data-desc="소란스러운 현실의 공간에서 나와, 조용하고 평온한 공간을 찾고자 한다. 아무도 알 수 없는 자연 깊은 곳으로 말이다. 조용하고 평온함이 존재하는 공간이 한옥이라 생각한다. 그곳에서 휴식을 느끼고, 스스로의 존재를 찾아가는 시간을 누리라고 말해주고 싶다." data-post="https://blog.naver.com/jnk5955/223996569692" aria-label="초록 속에 숨은 집 — 2025, 장지에 채색, 60.6 × 90.9 cm — 크게 보기">
+<button class="plate" type="button" data-id="14" data-year="2025" data-group="2025" data-title="초록 속에 숨은 집" data-size="60.6 × 90.9 cm" data-material="장지에 채색" data-desc="소란스러운 현실의 공간에서 나와, 조용하고 평온한 공간을 찾고자 한다. 아무도 알 수 없는 자연 깊은 곳으로 말이다. 조용하고 평온함이 존재하는 공간이 한옥이라 생각한다. 그곳에서 휴식을 느끼고, 스스로의 존재를 찾아가는 시간을 누리라고 말해주고 싶다." data-post="https://m.blog.naver.com/jnk5955/223996569692" aria-label="초록 속에 숨은 집 — 2025, 장지에 채색, 60.6 × 90.9 cm — 크게 보기">
   <img src="img/07_chorok.jpg" width="751" height="1126" alt="초록 속에 숨은 집 — 2025, 장지에 채색, 60.6 × 90.9 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="15" data-year="2025" data-group="2025" data-title="기억의 정원" data-size="25 × 25 cm" data-material="장지에 채색" data-desc="마음속에 남아 있는 따뜻한 순간들을 꽃으로 풀어낸 작품이다. 선명하면서도 부드러운 색들은 행복했던 시간, 그리움, 그리고 말로 하지 못한 감정들을 상징한다. 비어 있는 의자는 누군가의 자리를 떠올리게 하지만, 그 공백마저 이 정원에서는 따뜻하게 채워진다. 이곳은 기억이 시들지 않고, 언제든 다시 돌아와 잠시 머물 수 있는 마음의 정원이다." data-post="https://blog.naver.com/jnk5955/224171871937" aria-label="기억의 정원 — 2025, 장지에 채색, 25 × 25 cm — 크게 보기">
+<button class="plate" type="button" data-id="15" data-year="2025" data-group="2025" data-title="기억의 정원" data-size="25 × 25 cm" data-material="장지에 채색" data-desc="마음속에 남아 있는 따뜻한 순간들을 꽃으로 풀어낸 작품이다. 선명하면서도 부드러운 색들은 행복했던 시간, 그리움, 그리고 말로 하지 못한 감정들을 상징한다. 비어 있는 의자는 누군가의 자리를 떠올리게 하지만, 그 공백마저 이 정원에서는 따뜻하게 채워진다. 이곳은 기억이 시들지 않고, 언제든 다시 돌아와 잠시 머물 수 있는 마음의 정원이다." data-post="https://m.blog.naver.com/jnk5955/224171871937" aria-label="기억의 정원 — 2025, 장지에 채색, 25 × 25 cm — 크게 보기">
   <img src="img/19_memorygarden.jpg" width="900" height="905" alt="기억의 정원 — 2025, 장지에 채색, 25 × 25 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="16" data-year="2025" data-group="2025" data-title="Thinking" data-size="31 × 40 cm" data-material="장지에 채색" data-desc="생각하는 자리. 우리는 사회에 어울려짐에 따라 생각이 달라지고 반영이 달라지는 것이다. 그치만 그 안에서 나만의 길과, 나만의 생각들의 길을 제대로 다 잡아가는 시간이다. 물방울과 휴식의 의자 조합 — 의자는 혼자만의 시간 속에서 나 자신을 돌아보고, 물방울은 되새겨 보는 시간들의 회상인 것이다." data-post="https://blog.naver.com/jnk5955/224231688412" aria-label="Thinking — 2025, 장지에 채색, 31 × 40 cm — 크게 보기">
+<button class="plate" type="button" data-id="16" data-year="2025" data-group="2025" data-title="Thinking" data-size="31 × 40 cm" data-material="장지에 채색" data-desc="생각하는 자리. 우리는 사회에 어울려짐에 따라 생각이 달라지고 반영이 달라지는 것이다. 그치만 그 안에서 나만의 길과, 나만의 생각들의 길을 제대로 다 잡아가는 시간이다. 물방울과 휴식의 의자 조합 — 의자는 혼자만의 시간 속에서 나 자신을 돌아보고, 물방울은 되새겨 보는 시간들의 회상인 것이다." data-post="https://m.blog.naver.com/jnk5955/224231688412" aria-label="Thinking — 2025, 장지에 채색, 31 × 40 cm — 크게 보기">
   <img src="img/20_thinking.jpg" width="900" height="1156" alt="Thinking — 2025, 장지에 채색, 31 × 40 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="17" data-year="2025" data-group="2025" data-title="Flower swimming" data-size="26 × 15 cm" data-material="장지에 채색" data-desc="Flower swimming은 현실에서 나온 자유의 쾌감을 상징한다. 생각의 성숙의 튤립과 경쾌한 수영장이 합쳐져 세상으로서의 단단함이 사회에 던져짐을 점프대가 있는 수영장으로 풀어 보고 싶었다. 나 자신을 위한 자유를 마련하시길……!" data-post="https://blog.naver.com/jnk5955/224193130378" aria-label="Flower swimming — 2025, 장지에 채색, 26 × 15 cm — 크게 보기">
+<button class="plate" type="button" data-id="17" data-year="2025" data-group="2025" data-title="Flower swimming" data-size="26 × 15 cm" data-material="장지에 채색" data-desc="Flower swimming은 현실에서 나온 자유의 쾌감을 상징한다. 생각의 성숙의 튤립과 경쾌한 수영장이 합쳐져 세상으로서의 단단함이 사회에 던져짐을 점프대가 있는 수영장으로 풀어 보고 싶었다. 나 자신을 위한 자유를 마련하시길……!" data-post="https://m.blog.naver.com/jnk5955/224193130378" aria-label="Flower swimming — 2025, 장지에 채색, 26 × 15 cm — 크게 보기">
   <img src="img/21_flowerswim.jpg" width="966" height="1288" alt="Flower swimming — 2025, 장지에 채색, 26 × 15 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="18" data-year="2025" data-group="2025" data-title="자연에서 나누는 대화들" data-size="65.1 × 45.1 cm" data-material="장지에 채색" data-desc="자연 속 플라밍고. 플라밍고는 아름다움을 상징하는 동물이다. 그러한 동물이 우리의 일상 속 장소 베란다 풍경을 가져왔다. 이러한 풍경은 지친 현실에서 유토피아적 생동감이 넘치는 공간으로, 플라밍고처럼 우리 자신이 드넓고 여유 있는 삶을 느꼈으면 한다." data-post="https://blog.naver.com/jnk5955/223764906900" aria-label="자연에서 나누는 대화들 — 2025, 장지에 채색, 65.1 × 45.1 cm — 크게 보기">
+<button class="plate" type="button" data-id="18" data-year="2025" data-group="2025" data-title="자연에서 나누는 대화들" data-size="65.1 × 45.1 cm" data-material="장지에 채색" data-desc="자연 속 플라밍고. 플라밍고는 아름다움을 상징하는 동물이다. 그러한 동물이 우리의 일상 속 장소 베란다 풍경을 가져왔다. 이러한 풍경은 지친 현실에서 유토피아적 생동감이 넘치는 공간으로, 플라밍고처럼 우리 자신이 드넓고 여유 있는 삶을 느꼈으면 한다." data-post="https://m.blog.naver.com/jnk5955/223764906900" aria-label="자연에서 나누는 대화들 — 2025, 장지에 채색, 65.1 × 45.1 cm — 크게 보기">
   <img src="img/22_daewhadul.jpg" width="900" height="1348" alt="자연에서 나누는 대화들 — 2025, 장지에 채색, 65.1 × 45.1 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="19" data-year="2024" data-group="2024" data-title="자연의 공간 속에서" data-size="60.6 × 72.2 cm" data-material="장지에 채색" data-desc="일상과 자연이 공존하는 공간은? 그린색의 초록이 우리 곁으로 가깝게 만나 공간에 어울려지며 스며드는 공간 속 하나의 위로를 전하고 싶다." data-post="https://blog.naver.com/jnk5955/223409687522" aria-label="자연의 공간 속에서 — 2024, 장지에 채색, 60.6 × 72.2 cm — 크게 보기">
+<button class="plate" type="button" data-id="19" data-year="2024" data-group="2024" data-title="자연의 공간 속에서" data-size="60.6 × 72.2 cm" data-material="장지에 채색" data-desc="일상과 자연이 공존하는 공간은? 그린색의 초록이 우리 곁으로 가깝게 만나 공간에 어울려지며 스며드는 공간 속 하나의 위로를 전하고 싶다." data-post="https://m.blog.naver.com/jnk5955/223409687522" aria-label="자연의 공간 속에서 — 2024, 장지에 채색, 60.6 × 72.2 cm — 크게 보기">
   <img src="img/06_jayeon.jpg" width="528" height="629" alt="자연의 공간 속에서 — 2024, 장지에 채색, 60.6 × 72.2 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="20" data-year="2024" data-group="2024" data-title="꽃 길" data-size="28.5 × 14.0 cm" data-material="장지에 채색" data-desc="행복을 찾아가는 길, 빛이 나는 길들을 만들어 가는 것이다. 좋은 길에 기다리기보다 스스로가 예쁨을 가져 오고 예쁘게 다듬어가는 나의 길을 꽃 길처럼 새겨가는 뱃길이다." data-post="https://blog.naver.com/jnk5955/223354310855" aria-label="꽃 길 — 2024, 장지에 채색, 28.5 × 14.0 cm — 크게 보기">
+<button class="plate" type="button" data-id="20" data-year="2024" data-group="2024" data-title="꽃 길" data-size="28.5 × 14.0 cm" data-material="장지에 채색" data-desc="행복을 찾아가는 길, 빛이 나는 길들을 만들어 가는 것이다. 좋은 길에 기다리기보다 스스로가 예쁨을 가져 오고 예쁘게 다듬어가는 나의 길을 꽃 길처럼 새겨가는 뱃길이다." data-post="https://m.blog.naver.com/jnk5955/223354310855" aria-label="꽃 길 — 2024, 장지에 채색, 28.5 × 14.0 cm — 크게 보기">
   <img src="img/15_flowerpath.jpg" width="900" height="362" alt="꽃 길 — 2024, 장지에 채색, 28.5 × 14.0 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="21" data-year="2024" data-group="2024" data-title="자연 속 어딘가" data-size="45 × 25 cm" data-material="장지에 채색" data-desc="현실에서의 생각들, 마음들이 모여 따로 놓여질 때가 있다. 그런 모습들은 자연스러운 것이고, 당연스러운 것들인 것 같다. 그 삶 속에서 떠도는 생각들의 물고기와 우리만의 생각을 안정화하는 과정 속이다." data-post="https://blog.naver.com/jnk5955/223515502309" aria-label="자연 속 어딘가 — 2024, 장지에 채색, 45 × 25 cm — 크게 보기">
+<button class="plate" type="button" data-id="21" data-year="2024" data-group="2024" data-title="자연 속 어딘가" data-size="45 × 25 cm" data-material="장지에 채색" data-desc="현실에서의 생각들, 마음들이 모여 따로 놓여질 때가 있다. 그런 모습들은 자연스러운 것이고, 당연스러운 것들인 것 같다. 그 삶 속에서 떠도는 생각들의 물고기와 우리만의 생각을 안정화하는 과정 속이다." data-post="https://m.blog.naver.com/jnk5955/223515502309" aria-label="자연 속 어딘가 — 2024, 장지에 채색, 45 × 25 cm — 크게 보기">
   <img src="img/23_jayeon-eodinga.jpg" width="700" height="754" alt="자연 속 어딘가 — 2024, 장지에 채색, 45 × 25 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="22" data-year="2024" data-group="2024" data-title="자연 산책" data-size="25 × 25 cm" data-material="장지에 채색" data-desc="자연 그 세상 속에서 물에 비친 초록 숲을 바라보며 사색에 잠긴다. 무해하고 고요한 경취에 취해, 온전한 나의 자신을 찾아내고 생각하는 모습이다. 자연에서 우러나오는 색들, 그것이 나를 위한 위로와 같다." data-post="https://blog.naver.com/jnk5955/223423691887" data-sold="1" aria-label="자연 산책 — 2024, 장지에 채색, 25 × 25 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="22" data-year="2024" data-group="2024" data-title="자연 산책" data-size="25 × 25 cm" data-material="장지에 채색" data-desc="자연 그 세상 속에서 물에 비친 초록 숲을 바라보며 사색에 잠긴다. 무해하고 고요한 경취에 취해, 온전한 나의 자신을 찾아내고 생각하는 모습이다. 자연에서 우러나오는 색들, 그것이 나를 위한 위로와 같다." data-post="https://m.blog.naver.com/jnk5955/223423691887" data-sold="1" aria-label="자연 산책 — 2024, 장지에 채색, 25 × 25 cm, 소장됨 — 크게 보기">
   <img src="img/24_jayeonsanchaek.jpg" width="900" height="908" alt="자연 산책 — 2024, 장지에 채색, 25 × 25 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="23" data-year="2024" data-group="2024" data-title="동심 속 휴식" data-size="53 × 45.5 cm" data-material="장지에 채색" data-desc="어른스러운 무거운 고민도 가끔은 순수하고 착한 마음으로 다독이는 순간들로 그려본다. 동화같은 플라밍고 튜브, 그걸 바라보는 휴식 의자 속에서." data-post="https://blog.naver.com/jnk5955/223361697774" data-sold="1" aria-label="동심 속 휴식 — 2024, 장지에 채색, 53 × 45.5 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="23" data-year="2024" data-group="2024" data-title="동심 속 휴식" data-size="53 × 45.5 cm" data-material="장지에 채색" data-desc="어른스러운 무거운 고민도 가끔은 순수하고 착한 마음으로 다독이는 순간들로 그려본다. 동화같은 플라밍고 튜브, 그걸 바라보는 휴식 의자 속에서." data-post="https://m.blog.naver.com/jnk5955/223361697774" data-sold="1" aria-label="동심 속 휴식 — 2024, 장지에 채색, 53 × 45.5 cm, 소장됨 — 크게 보기">
   <img src="img/25_dongsim.jpg" width="828" height="970" alt="동심 속 휴식 — 2024, 장지에 채색, 53 × 45.5 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="24" data-year="2024" data-group="2024" data-title="정원 속 마음들" data-size="100 × 80 cm" data-material="장지에 채색" data-desc="온전하고 아름다운 정원, 따스한 공간 속 오로지 평온하고 여유가 가득한 정원이다. 여러 정원의 나눔 속에서 노란 꽃밭 속의 온전한 나, 나무 밑 물에 비친 그늘진 공간, 정원 가운데 흰 의자 속에서 공간을 거닐며 편안함을 만끽하고 즐겨 본다." data-post="https://blog.naver.com/jnk5955/223319561788" aria-label="정원 속 마음들 — 2024, 장지에 채색, 100 × 80 cm — 크게 보기">
+<button class="plate" type="button" data-id="24" data-year="2024" data-group="2024" data-title="정원 속 마음들" data-size="100 × 80 cm" data-material="장지에 채색" data-desc="온전하고 아름다운 정원, 따스한 공간 속 오로지 평온하고 여유가 가득한 정원이다. 여러 정원의 나눔 속에서 노란 꽃밭 속의 온전한 나, 나무 밑 물에 비친 그늘진 공간, 정원 가운데 흰 의자 속에서 공간을 거닐며 편안함을 만끽하고 즐겨 본다." data-post="https://m.blog.naver.com/jnk5955/223319561788" aria-label="정원 속 마음들 — 2024, 장지에 채색, 100 × 80 cm — 크게 보기">
   <img src="img/26_gardenmind.jpg" width="900" height="900" alt="정원 속 마음들 — 2024, 장지에 채색, 100 × 80 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="25" data-year="2023" data-group="2023" data-title="자연 속 생각들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="어떤 욕심과 욕망을 비워내고 덜어내자. 지친 생각과 마음들을 비워 내며 성숙해지고 다듬어지면서, 어떤 삶에 쫓기지 말고 잡다한 마음들을 덜어내 마음 속 깊은 편안함을 찾아가는 것이다. 초현실적인 풍경에서는 비움에 있어 뿜어져 나오는 자유로움을 형상화한 물고기이다. 욕심을 비워내고 자유를 펼치는 세상을 보여 주고 싶었다." data-post="https://blog.naver.com/jnk5955/223233599523" aria-label="자연 속 생각들 — 2023, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
+<button class="plate" type="button" data-id="25" data-year="2023" data-group="2023" data-title="자연 속 생각들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="어떤 욕심과 욕망을 비워내고 덜어내자. 지친 생각과 마음들을 비워 내며 성숙해지고 다듬어지면서, 어떤 삶에 쫓기지 말고 잡다한 마음들을 덜어내 마음 속 깊은 편안함을 찾아가는 것이다. 초현실적인 풍경에서는 비움에 있어 뿜어져 나오는 자유로움을 형상화한 물고기이다. 욕심을 비워내고 자유를 펼치는 세상을 보여 주고 싶었다." data-post="https://m.blog.naver.com/jnk5955/223233599523" aria-label="자연 속 생각들 — 2023, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
   <img src="img/27_saenggakdeul.jpg" width="900" height="1347" alt="자연 속 생각들 — 2023, 장지에 채색, 90.9 × 60.6 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="26" data-year="2023" data-group="2023" data-title="평온함 속 자연들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="내재된 마음들을 자연스럽게 드러내어 위로하는 공간들." data-post="https://blog.naver.com/jnk5955/223212349628" data-sold="1" aria-label="평온함 속 자연들 — 2023, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="26" data-year="2023" data-group="2023" data-title="평온함 속 자연들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="내재된 마음들을 자연스럽게 드러내어 위로하는 공간들." data-post="https://m.blog.naver.com/jnk5955/223212349628" data-sold="1" aria-label="평온함 속 자연들 — 2023, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
   <img src="img/28_pyeongonham.jpg" width="900" height="1092" alt="평온함 속 자연들 — 2023, 장지에 채색, 90.9 × 60.6 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="27" data-year="2023" data-group="2023" data-title="자연 속 기와" data-size="40.9 × 24.2 cm" data-material="장지에 채색" data-desc="한옥 속 평온함은 자연과 닮아 있는 것 같다. 이 작품은 처음으로 기와를 시도한 작품이고, 저에게 좀 새로운 출발을 알리는 작품이다. 남산골 한옥마을 전시에서 소중한 분께 소장되었다." data-post="https://blog.naver.com/jnk5955/223147463322" data-sold="1" aria-label="자연 속 기와 — 2023, 장지에 채색, 40.9 × 24.2 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="27" data-year="2023" data-group="2023" data-title="자연 속 기와" data-size="40.9 × 24.2 cm" data-material="장지에 채색" data-desc="한옥 속 평온함은 자연과 닮아 있는 것 같다. 이 작품은 처음으로 기와를 시도한 작품이고, 저에게 좀 새로운 출발을 알리는 작품이다. 남산골 한옥마을 전시에서 소중한 분께 소장되었다." data-post="https://m.blog.naver.com/jnk5955/223147463322" data-sold="1" aria-label="자연 속 기와 — 2023, 장지에 채색, 40.9 × 24.2 cm, 소장됨 — 크게 보기">
   <img src="img/29_giwa.jpg" width="693" height="690" alt="자연 속 기와 — 2023, 장지에 채색, 40.9 × 24.2 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="28" data-year="2023" data-group="2023" data-title="한옥 속 자연들" data-size="40.9 × 31.0 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/223127951787" aria-label="한옥 속 자연들 — 2023, 장지에 채색, 40.9 × 31.0 cm — 크게 보기">
+<button class="plate" type="button" data-id="28" data-year="2023" data-group="2023" data-title="한옥 속 자연들" data-size="40.9 × 31.0 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/223127951787" aria-label="한옥 속 자연들 — 2023, 장지에 채색, 40.9 × 31.0 cm — 크게 보기">
   <img src="img/30_hanokjayeon.jpg" width="900" height="682" alt="한옥 속 자연들 — 2023, 장지에 채색, 40.9 × 31.0 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="29" data-year="2023" data-group="2023" data-title="자연의 자리" data-size="116.8 × 90 cm" data-material="장지에 채색" data-desc="휴식을 원하고 고요함 속에서 사색에 잠기는 순간들의 모습에 젖어들어 가는 과정 중이다. 가장 나다운 것들 찾아가는 순간들을 말하고 싶다." data-post="https://blog.naver.com/jnk5955/223121254470" aria-label="자연의 자리 — 2023, 장지에 채색, 116.8 × 90 cm — 크게 보기">
+<button class="plate" type="button" data-id="29" data-year="2023" data-group="2023" data-title="자연의 자리" data-size="116.8 × 90 cm" data-material="장지에 채색" data-desc="휴식을 원하고 고요함 속에서 사색에 잠기는 순간들의 모습에 젖어들어 가는 과정 중이다. 가장 나다운 것들 찾아가는 순간들을 말하고 싶다." data-post="https://m.blog.naver.com/jnk5955/223121254470" aria-label="자연의 자리 — 2023, 장지에 채색, 116.8 × 90 cm — 크게 보기">
   <img src="img/31_jayeonjari.jpg" width="900" height="1200" alt="자연의 자리 — 2023, 장지에 채색, 116.8 × 90 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="30" data-year="2023" data-group="2023" data-title="자연 속 의자" data-size="116.9 × 90 cm" data-material="장지에 채색" data-desc="기존 잎파리보다 화려한 몬스테라로, 화려한 삶에 쫓지 말고 소소함 속 아름다운 것들을 되찾으면 하는 바램의 메시지다. 나만의 자리, 나만의 공간 속에서 제일 아름다운 것들을 찾는 중이다." data-post="https://blog.naver.com/jnk5955/223116354996" aria-label="자연 속 의자 — 2023, 장지에 채색, 116.9 × 90 cm — 크게 보기">
+<button class="plate" type="button" data-id="30" data-year="2023" data-group="2023" data-title="자연 속 의자" data-size="116.9 × 90 cm" data-material="장지에 채색" data-desc="기존 잎파리보다 화려한 몬스테라로, 화려한 삶에 쫓지 말고 소소함 속 아름다운 것들을 되찾으면 하는 바램의 메시지다. 나만의 자리, 나만의 공간 속에서 제일 아름다운 것들을 찾는 중이다." data-post="https://m.blog.naver.com/jnk5955/223116354996" aria-label="자연 속 의자 — 2023, 장지에 채색, 116.9 × 90 cm — 크게 보기">
   <img src="img/32_jayeonuija.jpg" width="900" height="1125" alt="자연 속 의자 — 2023, 장지에 채색, 116.9 × 90 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="31" data-year="2023" data-group="2023" data-title="자연 속 말들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="수많은 생각과 고민, 어떠한 조바심, 불안감은 존재하고 또 디딤돌이 되어가는 생각들이다. 항상 되새김질 하며 나 스스로에게 채찍질을 하며 가는 시간들을 회상해 보곤 한다." data-post="https://blog.naver.com/jnk5955/223111602689" aria-label="자연 속 말들 — 2023, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
+<button class="plate" type="button" data-id="31" data-year="2023" data-group="2023" data-title="자연 속 말들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="수많은 생각과 고민, 어떠한 조바심, 불안감은 존재하고 또 디딤돌이 되어가는 생각들이다. 항상 되새김질 하며 나 스스로에게 채찍질을 하며 가는 시간들을 회상해 보곤 한다." data-post="https://m.blog.naver.com/jnk5955/223111602689" aria-label="자연 속 말들 — 2023, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
   <img src="img/33_jayeonmal.jpg" width="900" height="1212" alt="자연 속 말들 — 2023, 장지에 채색, 90.9 × 60.6 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="32" data-year="2023" data-group="2023" data-title="자연의 美" data-size="116.8 × 90 cm" data-material="장지에 채색" data-desc="2023 남산골아트랩 첫 번째 전시 《한옥에서 자라는 자연들》 참여 작품." data-post="https://blog.naver.com/jnk5955/223109789599" aria-label="자연의 美 — 2023, 장지에 채색, 116.8 × 90 cm — 크게 보기">
+<button class="plate" type="button" data-id="32" data-year="2023" data-group="2023" data-title="자연의 美" data-size="116.8 × 90 cm" data-material="장지에 채색" data-desc="2023 남산골아트랩 첫 번째 전시 《한옥에서 자라는 자연들》 참여 작품." data-post="https://m.blog.naver.com/jnk5955/223109789599" aria-label="자연의 美 — 2023, 장지에 채색, 116.8 × 90 cm — 크게 보기">
   <img src="img/34_jayeonmi.jpg" width="900" height="1337" alt="자연의 美 — 2023, 장지에 채색, 116.8 × 90 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="33" data-year="2023" data-group="2023" data-title="flower space" data-size="45 × 45 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/223078760856" aria-label="flower space — 2023, 장지에 채색, 45 × 45 cm — 크게 보기">
+<button class="plate" type="button" data-id="33" data-year="2023" data-group="2023" data-title="flower space" data-size="45 × 45 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/223078760856" aria-label="flower space — 2023, 장지에 채색, 45 × 45 cm — 크게 보기">
   <img src="img/35_flowerspace.jpg" width="900" height="900" alt="flower space — 2023, 장지에 채색, 45 × 45 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="34" data-year="2023" data-group="2023" data-title="Rest 2" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="평온한 시간들 속에서 어떠한 소음 없이 온전한 나만의 세상을 담아본다." data-post="https://blog.naver.com/jnk5955/223052185021" aria-label="Rest 2 — 2023, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
+<button class="plate" type="button" data-id="34" data-year="2023" data-group="2023" data-title="Rest 2" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="평온한 시간들 속에서 어떠한 소음 없이 온전한 나만의 세상을 담아본다." data-post="https://m.blog.naver.com/jnk5955/223052185021" aria-label="Rest 2 — 2023, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
   <img src="img/36_rest2.jpg" width="900" height="1094" alt="Rest 2 — 2023, 장지에 채색, 90.9 × 60.6 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="35" data-year="2023" data-group="2023" data-title="Flower rife" data-size="75 × 45 cm" data-material="장지에 채색" data-desc="오로지 나만의 공간과 시간들 속에서 가장 아름다운 공간 속에서 따뜻하고 평온한 감정들에 스며 간다. 이 공간 속 두 개의 의자는 자신이 비춰지는 모습들이다. 본연의 모습과 사회에서 비추는 모습의 거리감과 시선을 의미하는 것이다." data-post="https://blog.naver.com/jnk5955/223036385827" aria-label="Flower rife — 2023, 장지에 채색, 75 × 45 cm — 크게 보기">
+<button class="plate" type="button" data-id="35" data-year="2023" data-group="2023" data-title="Flower rife" data-size="75 × 45 cm" data-material="장지에 채색" data-desc="오로지 나만의 공간과 시간들 속에서 가장 아름다운 공간 속에서 따뜻하고 평온한 감정들에 스며 간다. 이 공간 속 두 개의 의자는 자신이 비춰지는 모습들이다. 본연의 모습과 사회에서 비추는 모습의 거리감과 시선을 의미하는 것이다." data-post="https://m.blog.naver.com/jnk5955/223036385827" aria-label="Flower rife — 2023, 장지에 채색, 75 × 45 cm — 크게 보기">
   <img src="img/37_flowerrife.jpg" width="900" height="1100" alt="Flower rife — 2023, 장지에 채색, 75 × 45 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="36" data-year="2023" data-group="2023" data-title="자연 속 자연" data-size="50 × 45 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/223016403841" aria-label="자연 속 자연 — 2023, 장지에 채색, 50 × 45 cm — 크게 보기">
+<button class="plate" type="button" data-id="36" data-year="2023" data-group="2023" data-title="자연 속 자연" data-size="50 × 45 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/223016403841" aria-label="자연 속 자연 — 2023, 장지에 채색, 50 × 45 cm — 크게 보기">
   <img src="img/38_jayeonjayeon50.jpg" width="828" height="986" alt="자연 속 자연 — 2023, 장지에 채색, 50 × 45 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="37" data-year="2023" data-group="2023" data-title="Flower" data-size="45 × 45 cm" data-material="장지에 채색" data-desc="의자가 꽃을 바라보고 있습니다. 울긋불긋 아름다운 색상의 꽃은 양귀비입니다. 작가는 “꽃 같은 인생”이라는 한 문장으로 이 작품을 표현합니다. 아르띠앙서울을 통해 판매되었습니다." data-post="https://blog.naver.com/jnk5955/224453213898" data-sold="1" aria-label="Flower — 2023, 장지에 채색, 45 × 45 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="37" data-year="2023" data-group="2023" data-title="Flower" data-size="45 × 45 cm" data-material="장지에 채색" data-desc="의자가 꽃을 바라보고 있습니다. 울긋불긋 아름다운 색상의 꽃은 양귀비입니다. 작가는 “꽃 같은 인생”이라는 한 문장으로 이 작품을 표현합니다. 아르띠앙서울을 통해 판매되었습니다." data-post="https://m.blog.naver.com/jnk5955/224453213898" data-sold="1" aria-label="Flower — 2023, 장지에 채색, 45 × 45 cm, 소장됨 — 크게 보기">
   <img src="img/39_flower.jpg" width="900" height="888" alt="Flower — 2023, 장지에 채색, 45 × 45 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="38" data-year="2022" data-group="~2022" data-title="Green roof" data-size="116.9 × 90.9 cm" data-material="장지에 채색" data-desc="항상 머무는 시선에 안주하지 말고, 위를 바라보며 삶의 여유를 갖자." data-post="https://blog.naver.com/jnk5955/222966015014" aria-label="Green roof — 2022, 장지에 채색, 116.9 × 90.9 cm — 크게 보기">
+<button class="plate" type="button" data-id="38" data-year="2022" data-group="~2022" data-title="Green roof" data-size="116.9 × 90.9 cm" data-material="장지에 채색" data-desc="항상 머무는 시선에 안주하지 말고, 위를 바라보며 삶의 여유를 갖자." data-post="https://m.blog.naver.com/jnk5955/222966015014" aria-label="Green roof — 2022, 장지에 채색, 116.9 × 90.9 cm — 크게 보기">
   <img src="img/08_greenroof.jpg" width="638" height="496" alt="Green roof — 2022, 장지에 채색, 116.9 × 90.9 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="39" data-year="2022" data-group="~2022" data-title="Green thinking" data-size="75 × 45 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222672179525" aria-label="Green thinking — 2022, 장지에 채색, 75 × 45 cm — 크게 보기">
+<button class="plate" type="button" data-id="39" data-year="2022" data-group="~2022" data-title="Green thinking" data-size="75 × 45 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222672179525" aria-label="Green thinking — 2022, 장지에 채색, 75 × 45 cm — 크게 보기">
   <img src="img/40_greenthinking.jpg" width="900" height="900" alt="Green thinking — 2022, 장지에 채색, 75 × 45 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="40" data-year="2022" data-group="~2022" data-title="Bule swimming" data-size="116.9 × 91 cm" data-material="장지에 채색" data-desc="어떤 잠재워진 공간에서 고요하고 푹 쉬어가고, 휴양지 같은 공간은 없을까. 코로나 블루를 상징하는 파란 숲에서 말이다. 코로나로 지쳐가는 현대인들을 위한 안식처를 전하고 싶었다. 수영장이라는 모티브는 들어가는 순간부터의 여유, 자유를 겸비시켜놓은 공간이라 생각한다. 순수한 결정체 플라밍고 튜브 안에서." data-post="https://blog.naver.com/jnk5955/222669304032" aria-label="Bule swimming — 2022, 장지에 채색, 116.9 × 91 cm — 크게 보기">
+<button class="plate" type="button" data-id="40" data-year="2022" data-group="~2022" data-title="Bule swimming" data-size="116.9 × 91 cm" data-material="장지에 채색" data-desc="어떤 잠재워진 공간에서 고요하고 푹 쉬어가고, 휴양지 같은 공간은 없을까. 코로나 블루를 상징하는 파란 숲에서 말이다. 코로나로 지쳐가는 현대인들을 위한 안식처를 전하고 싶었다. 수영장이라는 모티브는 들어가는 순간부터의 여유, 자유를 겸비시켜놓은 공간이라 생각한다. 순수한 결정체 플라밍고 튜브 안에서." data-post="https://m.blog.naver.com/jnk5955/222669304032" aria-label="Bule swimming — 2022, 장지에 채색, 116.9 × 91 cm — 크게 보기">
   <img src="img/41_blueswimming.jpg" width="900" height="922" alt="Bule swimming — 2022, 장지에 채색, 116.9 × 91 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="41" data-year="2022" data-group="~2022" data-title="Flamingo" data-size="25 × 25 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222958803702" aria-label="Flamingo — 2022, 장지에 채색, 25 × 25 cm — 크게 보기">
+<button class="plate" type="button" data-id="41" data-year="2022" data-group="~2022" data-title="Flamingo" data-size="25 × 25 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222958803702" aria-label="Flamingo — 2022, 장지에 채색, 25 × 25 cm — 크게 보기">
   <img src="img/42_flamingo.jpg" width="900" height="900" alt="Flamingo — 2022, 장지에 채색, 25 × 25 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="42" data-year="2022" data-group="~2022" data-title="Nature chair" data-size="25 × 25 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222953248977" aria-label="Nature chair — 2022, 장지에 채색, 25 × 25 cm — 크게 보기">
+<button class="plate" type="button" data-id="42" data-year="2022" data-group="~2022" data-title="Nature chair" data-size="25 × 25 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222953248977" aria-label="Nature chair — 2022, 장지에 채색, 25 × 25 cm — 크게 보기">
   <img src="img/43_naturechair.jpg" width="900" height="932" alt="Nature chair — 2022, 장지에 채색, 25 × 25 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="43" data-year="2022" data-group="~2022" data-title="Yellow rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222928263864" data-sold="1" aria-label="Yellow rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="43" data-year="2022" data-group="~2022" data-title="Yellow rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222928263864" data-sold="1" aria-label="Yellow rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
   <img src="img/44_yellowrest.jpg" width="900" height="1125" alt="Yellow rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="44" data-year="2022" data-group="~2022" data-title="rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222928261075" data-sold="1" aria-label="rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="44" data-year="2022" data-group="~2022" data-title="rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222928261075" data-sold="1" aria-label="rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
   <img src="img/45_rest2022.jpg" width="900" height="900" alt="rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="45" data-year="2022" data-group="~2022" data-title="자연 속삭임" data-size="90.9 × 65 cm" data-material="장지에 채색" data-desc="울리지 않는 소리, 마음 속 속삭임. 보이진 않아도 알게 되는 속된 마음들은 언제나 마음 속 울림이 있듯이 그들만의 소통들과 위로이다." data-post="https://blog.naver.com/jnk5955/222875374090" aria-label="자연 속삭임 — 2022, 장지에 채색, 90.9 × 65 cm — 크게 보기">
+<button class="plate" type="button" data-id="45" data-year="2022" data-group="~2022" data-title="자연 속삭임" data-size="90.9 × 65 cm" data-material="장지에 채색" data-desc="울리지 않는 소리, 마음 속 속삭임. 보이진 않아도 알게 되는 속된 마음들은 언제나 마음 속 울림이 있듯이 그들만의 소통들과 위로이다." data-post="https://m.blog.naver.com/jnk5955/222875374090" aria-label="자연 속삭임 — 2022, 장지에 채색, 90.9 × 65 cm — 크게 보기">
   <img src="img/46_jayeonsoksagim.jpg" width="900" height="598" alt="자연 속삭임 — 2022, 장지에 채색, 90.9 × 65 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="46" data-year="2022" data-group="~2022" data-title="Stay" data-size="116.8 × 91 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222856127748" data-sold="1" aria-label="Stay — 2022, 장지에 채색, 116.8 × 91 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="46" data-year="2022" data-group="~2022" data-title="Stay" data-size="116.8 × 91 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222856127748" data-sold="1" aria-label="Stay — 2022, 장지에 채색, 116.8 × 91 cm, 소장됨 — 크게 보기">
   <img src="img/47_stay.jpg" width="900" height="1122" alt="Stay — 2022, 장지에 채색, 116.8 × 91 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="47" data-year="2022" data-group="~2022" data-title="green space 1, 2" data-size="24 × 15 (각)" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222850631602" aria-label="green space 1, 2 — 2022, 장지에 채색, 24 × 15 (각) — 크게 보기">
+<button class="plate" type="button" data-id="47" data-year="2022" data-group="~2022" data-title="green space 1, 2" data-size="24 × 15 (각)" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222850631602" aria-label="green space 1, 2 — 2022, 장지에 채색, 24 × 15 (각) — 크게 보기">
   <img src="img/48_greenspace.jpg" width="900" height="900" alt="green space 1, 2 — 2022, 장지에 채색, 24 × 15 (각)" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="48" data-year="2022" data-group="~2022" data-title="me time" data-size="25 × 18 cm" data-material="장지에 채색" data-desc="휴식 같은 공간 속에서 온전한 나의 시간들로 채우는 것, 앞만 바라보지 말고 뒤도 바라보며 소중한 것들을 지켜내는 시간들." data-post="https://blog.naver.com/jnk5955/222736993313" aria-label="me time — 2022, 장지에 채색, 25 × 18 cm — 크게 보기">
+<button class="plate" type="button" data-id="48" data-year="2022" data-group="~2022" data-title="me time" data-size="25 × 18 cm" data-material="장지에 채색" data-desc="휴식 같은 공간 속에서 온전한 나의 시간들로 채우는 것, 앞만 바라보지 말고 뒤도 바라보며 소중한 것들을 지켜내는 시간들." data-post="https://m.blog.naver.com/jnk5955/222736993313" aria-label="me time — 2022, 장지에 채색, 25 × 18 cm — 크게 보기">
   <img src="img/49_metime.jpg" width="900" height="1304" alt="me time — 2022, 장지에 채색, 25 × 18 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="49" data-year="2022" data-group="~2022" data-title="자연 속 자연" data-size="72 × 60 cm" data-material="장지에 채색" data-desc="어떤 제약 없이 자신들만의 공간을 누리고, 조용하고 고요한 시간들 속에서 스스로에게 어떤 자유를 원하는지 생각해 본다." data-post="https://blog.naver.com/jnk5955/222710634321" aria-label="자연 속 자연 — 2022, 장지에 채색, 72 × 60 cm — 크게 보기">
+<button class="plate" type="button" data-id="49" data-year="2022" data-group="~2022" data-title="자연 속 자연" data-size="72 × 60 cm" data-material="장지에 채색" data-desc="어떤 제약 없이 자신들만의 공간을 누리고, 조용하고 고요한 시간들 속에서 스스로에게 어떤 자유를 원하는지 생각해 본다." data-post="https://m.blog.naver.com/jnk5955/222710634321" aria-label="자연 속 자연 — 2022, 장지에 채색, 72 × 60 cm — 크게 보기">
   <img src="img/50_jayeonjayeon72.jpg" width="900" height="754" alt="자연 속 자연 — 2022, 장지에 채색, 72 × 60 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="50" data-year="2022" data-group="~2022" data-title="평온하고 고요한 시간들" data-size="116.6 × 91.9 cm" data-material="장지에 채색" data-desc="세상은 각박한 의식의 흐름에 맞춰 살아가는 것 같다. 정작 나는 그것을 원치 않는데 발 빠르게 달려가야 할 것 같은 현실 세계, 어떠한 것의 압박 없이 나 스스로를 만족하며 자신만의 틀을 꾸려 가는 건 어떨까? 불편한 것들은 잠시 감추고, 좋은 것들을 자신 있게 들여다보는 삶 속에서 살아 보면 평온해질 수 있을 것이다. 당신만의 평온하고 고요한 시간 속에서 위로하고 안정감을 느꼈으면 한다." data-post="https://blog.naver.com/jnk5955/222675798630" data-sold="1" aria-label="평온하고 고요한 시간들 — 2022, 장지에 채색, 116.6 × 91.9 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="50" data-year="2022" data-group="~2022" data-title="평온하고 고요한 시간들" data-size="116.6 × 91.9 cm" data-material="장지에 채색" data-desc="세상은 각박한 의식의 흐름에 맞춰 살아가는 것 같다. 정작 나는 그것을 원치 않는데 발 빠르게 달려가야 할 것 같은 현실 세계, 어떠한 것의 압박 없이 나 스스로를 만족하며 자신만의 틀을 꾸려 가는 건 어떨까? 불편한 것들은 잠시 감추고, 좋은 것들을 자신 있게 들여다보는 삶 속에서 살아 보면 평온해질 수 있을 것이다. 당신만의 평온하고 고요한 시간 속에서 위로하고 안정감을 느꼈으면 한다." data-post="https://m.blog.naver.com/jnk5955/222675798630" data-sold="1" aria-label="평온하고 고요한 시간들 — 2022, 장지에 채색, 116.6 × 91.9 cm, 소장됨 — 크게 보기">
   <img src="img/51_pyeongongoyohan.jpg" width="900" height="690" alt="평온하고 고요한 시간들 — 2022, 장지에 채색, 116.6 × 91.9 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="51" data-year="2021" data-group="~2022" data-title="Green swimming" data-size="75 × 45 cm" data-material="장지에 채색" data-desc="생각의 늪에 빠지다. 실존하지 않는 공간에서 자연의 향유를 느끼며 살아가는 나를 위한 자리인 것을." data-post="https://blog.naver.com/jnk5955/223187020662" data-sold="1" aria-label="Green swimming — 2021, 장지에 채색, 75 × 45 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="51" data-year="2021" data-group="~2022" data-title="Green swimming" data-size="75 × 45 cm" data-material="장지에 채색" data-desc="생각의 늪에 빠지다. 실존하지 않는 공간에서 자연의 향유를 느끼며 살아가는 나를 위한 자리인 것을." data-post="https://m.blog.naver.com/jnk5955/223187020662" data-sold="1" aria-label="Green swimming — 2021, 장지에 채색, 75 × 45 cm, 소장됨 — 크게 보기">
   <img src="img/52_greenswimming.jpg" width="900" height="1200" alt="Green swimming — 2021, 장지에 채색, 75 × 45 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="52" data-year="2021" data-group="~2022" data-title="자연이 만든 틀" data-size="80 × 65 cm" data-material="장지에 채색" data-desc="많은 곳에서 전시하며 좋은 반응과 기운을 받았던 작품. 자연 식물들에 대한 여유를 느끼시면서 소중한 작품 소장이 되셨으면 합니다." data-post="https://blog.naver.com/jnk5955/223338289248" data-sold="1" aria-label="자연이 만든 틀 — 2021, 장지에 채색, 80 × 65 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="52" data-year="2021" data-group="~2022" data-title="자연이 만든 틀" data-size="80 × 65 cm" data-material="장지에 채색" data-desc="많은 곳에서 전시하며 좋은 반응과 기운을 받았던 작품. 자연 식물들에 대한 여유를 느끼시면서 소중한 작품 소장이 되셨으면 합니다." data-post="https://m.blog.naver.com/jnk5955/223338289248" data-sold="1" aria-label="자연이 만든 틀 — 2021, 장지에 채색, 80 × 65 cm, 소장됨 — 크게 보기">
   <img src="img/53_jayeonman-deun-teul.jpg" width="900" height="734" alt="자연이 만든 틀 — 2021, 장지에 채색, 80 × 65 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="53" data-year="2021" data-group="~2022" data-title="자연 속 자연" data-size="30호" data-material="장지에 채색" data-desc="이 작품은 우리 사회의 여럿 나눠지는 계층들에 비관적인 관심보다는 노블레스 오블리주를 강조하면 어떨까 하는 메시지다. 어떠한 계층에서도 다 같이 어울리며 사회의 하나가 되어짐에 자유를 만끽할 수 있도록 의자를 비치해 그들의 자리와 안정감을 취할 수 있도록 표현했다." data-post="https://blog.naver.com/jnk5955/222525536641" aria-label="자연 속 자연 — 2021, 장지에 채색, 30호 — 크게 보기">
+<button class="plate" type="button" data-id="53" data-year="2021" data-group="~2022" data-title="자연 속 자연" data-size="30호" data-material="장지에 채색" data-desc="이 작품은 우리 사회의 여럿 나눠지는 계층들에 비관적인 관심보다는 노블레스 오블리주를 강조하면 어떨까 하는 메시지다. 어떠한 계층에서도 다 같이 어울리며 사회의 하나가 되어짐에 자유를 만끽할 수 있도록 의자를 비치해 그들의 자리와 안정감을 취할 수 있도록 표현했다." data-post="https://m.blog.naver.com/jnk5955/222525536641" aria-label="자연 속 자연 — 2021, 장지에 채색, 30호 — 크게 보기">
   <img src="img/54_jayeonjayeon30ho.jpg" width="892" height="1400" alt="자연 속 자연 — 2021, 장지에 채색, 30호" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="54" data-year="2020" data-group="~2022" data-title="각자의 자리" data-size="116.9 × 91.0 cm" data-material="장지에 채색" data-desc="살아가면서 점점 많은 이들을 경험하게 된다. 그 관계 속에서 내 자신을 돌아볼 때가 있을 것이다. 성숙해지는 관계 속 틀이라 할까, 나 자신이 세상을 바라보는 시점으로 그린 것이다. 각자마다 바라보는 시점이 다르고, 환경이 다르듯 시선이 다르다. 다르고 다른 것에 이해하고 내려놓는 사회를 생각하는 틀과 같기도 하다." data-post="https://blog.naver.com/jnk5955/222123271134" aria-label="각자의 자리 — 2020, 장지에 채색, 116.9 × 91.0 cm — 크게 보기">
+<button class="plate" type="button" data-id="54" data-year="2020" data-group="~2022" data-title="각자의 자리" data-size="116.9 × 91.0 cm" data-material="장지에 채색" data-desc="살아가면서 점점 많은 이들을 경험하게 된다. 그 관계 속에서 내 자신을 돌아볼 때가 있을 것이다. 성숙해지는 관계 속 틀이라 할까, 나 자신이 세상을 바라보는 시점으로 그린 것이다. 각자마다 바라보는 시점이 다르고, 환경이 다르듯 시선이 다르다. 다르고 다른 것에 이해하고 내려놓는 사회를 생각하는 틀과 같기도 하다." data-post="https://m.blog.naver.com/jnk5955/222123271134" aria-label="각자의 자리 — 2020, 장지에 채색, 116.9 × 91.0 cm — 크게 보기">
   <img src="img/01_gakja.jpg" width="1400" height="1089" alt="각자의 자리 — 2020, 장지에 채색, 116.9 × 91.0 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="55" data-year="2020" data-group="~2022" data-title="두 자리의 대화" data-size="60 × 80 cm" data-material="장지에 채색" data-desc="고요하고 조용함 속 둘 만의 대화의 분위기를 만들어 내는 자연풍경이다. 자연이 자라나는 것, 변해가는 것, 마치 인간의 관계와 그들의 생각이 달라져 가는 것과 똑같은 것 같다." data-post="https://blog.naver.com/jnk5955/222291506444" aria-label="두 자리의 대화 — 2020, 장지에 채색, 60 × 80 cm — 크게 보기">
+<button class="plate" type="button" data-id="55" data-year="2020" data-group="~2022" data-title="두 자리의 대화" data-size="60 × 80 cm" data-material="장지에 채색" data-desc="고요하고 조용함 속 둘 만의 대화의 분위기를 만들어 내는 자연풍경이다. 자연이 자라나는 것, 변해가는 것, 마치 인간의 관계와 그들의 생각이 달라져 가는 것과 똑같은 것 같다." data-post="https://m.blog.naver.com/jnk5955/222291506444" aria-label="두 자리의 대화 — 2020, 장지에 채색, 60 × 80 cm — 크게 보기">
   <img src="img/55_dujari.jpg" width="966" height="636" alt="두 자리의 대화 — 2020, 장지에 채색, 60 × 80 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="56" data-year="2020" data-group="~2022" data-title="Rest" data-size="70.6 × 60.2 cm" data-material="장지에 채색" data-desc="아무런 경계, 감정 없는 자연적인 암묵적인 대화." data-post="https://blog.naver.com/jnk5955/222062342126" aria-label="Rest — 2020, 장지에 채색, 70.6 × 60.2 cm — 크게 보기">
+<button class="plate" type="button" data-id="56" data-year="2020" data-group="~2022" data-title="Rest" data-size="70.6 × 60.2 cm" data-material="장지에 채색" data-desc="아무런 경계, 감정 없는 자연적인 암묵적인 대화." data-post="https://m.blog.naver.com/jnk5955/222062342126" aria-label="Rest — 2020, 장지에 채색, 70.6 × 60.2 cm — 크게 보기">
   <img src="img/56_rest2020.jpg" width="900" height="1072" alt="Rest — 2020, 장지에 채색, 70.6 × 60.2 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="57" data-year="2020" data-group="~2022" data-title="자연 속 자연" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="저의 작업에 전환점을 가져다 준 ‘자연 속 자연’이 좋은 컬렉터 분에게 소장되었다. 많은 곳에서 전시도 하고 확대 주문제작까지 했던 작품으로, 식물 작가로 자리매김을 한 작품이다." data-post="https://blog.naver.com/jnk5955/223030470566" data-sold="1" aria-label="자연 속 자연 — 2020, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="57" data-year="2020" data-group="~2022" data-title="자연 속 자연" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="저의 작업에 전환점을 가져다 준 ‘자연 속 자연’이 좋은 컬렉터 분에게 소장되었다. 많은 곳에서 전시도 하고 확대 주문제작까지 했던 작품으로, 식물 작가로 자리매김을 한 작품이다." data-post="https://m.blog.naver.com/jnk5955/223030470566" data-sold="1" aria-label="자연 속 자연 — 2020, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
   <img src="img/57_jayeonjayeon90.jpg" width="900" height="900" alt="자연 속 자연 — 2020, 장지에 채색, 90.9 × 60.6 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="58" data-year="2019" data-group="~2022" data-title="비춰지는 것들" data-size="28 × 22 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221642750770" aria-label="비춰지는 것들 — 2019, 장지에 채색, 28 × 22 cm — 크게 보기">
+<button class="plate" type="button" data-id="58" data-year="2019" data-group="~2022" data-title="비춰지는 것들" data-size="28 × 22 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221642750770" aria-label="비춰지는 것들 — 2019, 장지에 채색, 28 × 22 cm — 크게 보기">
   <img src="img/58_bichwojineun.jpg" width="900" height="1174" alt="비춰지는 것들 — 2019, 장지에 채색, 28 × 22 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="59" data-year="2019" data-group="~2022" data-title="휴식" data-size="90 × 60 cm" data-material="장지에 채색" data-desc="말 그대로 때론 휴식이 우리에게 엄청난 위로와 에너지의 근본인 것 같다." data-post="https://blog.naver.com/jnk5955/221613855471" data-sold="1" aria-label="휴식 — 2019, 장지에 채색, 90 × 60 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="59" data-year="2019" data-group="~2022" data-title="휴식" data-size="90 × 60 cm" data-material="장지에 채색" data-desc="말 그대로 때론 휴식이 우리에게 엄청난 위로와 에너지의 근본인 것 같다." data-post="https://m.blog.naver.com/jnk5955/221613855471" data-sold="1" aria-label="휴식 — 2019, 장지에 채색, 90 × 60 cm, 소장됨 — 크게 보기">
   <img src="img/59_hyusik2019.jpg" width="900" height="1134" alt="휴식 — 2019, 장지에 채색, 90 × 60 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="60" data-year="2019" data-group="~2022" data-title="두 가지의 모습" data-size="27.3 × 22 cm" data-material="장지에 채색" data-desc="현실을 살다 보면 정말 다양한 사람을 만나게 된다. 그 사람들 속 인간관계는 자연스러울 수도 있고, 인위적이면서 부자연스러운 관계가 이어지기도 한다. 편한 관계, 필요함으로써 만들어지는 관계. 두 개의 의자, 두 마리의 물고기는 우리의 모습과 같은 것 같다. 자연스러우면서도 부자연스러운 우리 사회의 현대인들의 모습처럼, 어쩔 수 없는 관계 유지로 살아가는 현대인의 모습을 나타낸 것이다. — 네이버 2019 그라폴리오 회화 부분 당선작." data-post="https://blog.naver.com/jnk5955/221570392655" data-sold="1" aria-label="두 가지의 모습 — 2019, 장지에 채색, 27.3 × 22 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="60" data-year="2019" data-group="~2022" data-title="두 가지의 모습" data-size="27.3 × 22 cm" data-material="장지에 채색" data-desc="현실을 살다 보면 정말 다양한 사람을 만나게 된다. 그 사람들 속 인간관계는 자연스러울 수도 있고, 인위적이면서 부자연스러운 관계가 이어지기도 한다. 편한 관계, 필요함으로써 만들어지는 관계. 두 개의 의자, 두 마리의 물고기는 우리의 모습과 같은 것 같다. 자연스러우면서도 부자연스러운 우리 사회의 현대인들의 모습처럼, 어쩔 수 없는 관계 유지로 살아가는 현대인의 모습을 나타낸 것이다. — 네이버 2019 그라폴리오 회화 부분 당선작." data-post="https://m.blog.naver.com/jnk5955/221570392655" data-sold="1" aria-label="두 가지의 모습 — 2019, 장지에 채색, 27.3 × 22 cm, 소장됨 — 크게 보기">
   <img src="img/60_dugajimoseup.jpg" width="900" height="714" alt="두 가지의 모습 — 2019, 장지에 채색, 27.3 × 22 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="61" data-year="2019" data-group="~2022" data-title="마음의 여백" data-size="35 × 25 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221526668999" aria-label="마음의 여백 — 2019, 장지에 채색, 35 × 25 cm — 크게 보기">
+<button class="plate" type="button" data-id="61" data-year="2019" data-group="~2022" data-title="마음의 여백" data-size="35 × 25 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221526668999" aria-label="마음의 여백 — 2019, 장지에 채색, 35 × 25 cm — 크게 보기">
   <img src="img/61_maeumyeobaek.jpg" width="900" height="746" alt="마음의 여백 — 2019, 장지에 채색, 35 × 25 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="62" data-year="2019" data-group="~2022" data-title="마음으로 만든 자연" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221526664700" aria-label="마음으로 만든 자연 — 2019, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
+<button class="plate" type="button" data-id="62" data-year="2019" data-group="~2022" data-title="마음으로 만든 자연" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221526664700" aria-label="마음으로 만든 자연 — 2019, 장지에 채색, 90.9 × 60.6 cm — 크게 보기">
   <img src="img/62_maeumjayeon.jpg" width="966" height="636" alt="마음으로 만든 자연 — 2019, 장지에 채색, 90.9 × 60.6 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="63" data-year="2019" data-group="~2022" data-title="flower" data-size="35 × 25 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221492866524" aria-label="flower — 2019, 장지에 채색, 35 × 25 cm — 크게 보기">
+<button class="plate" type="button" data-id="63" data-year="2019" data-group="~2022" data-title="flower" data-size="35 × 25 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221492866524" aria-label="flower — 2019, 장지에 채색, 35 × 25 cm — 크게 보기">
   <img src="img/63_flower2019.jpg" width="900" height="774" alt="flower — 2019, 장지에 채색, 35 × 25 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="64" data-year="2019" data-group="~2022" data-title="대화" data-size="116 × 90 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221486389713" aria-label="대화 — 2019, 장지에 채색, 116 × 90 cm — 크게 보기">
+<button class="plate" type="button" data-id="64" data-year="2019" data-group="~2022" data-title="대화" data-size="116 × 90 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221486389713" aria-label="대화 — 2019, 장지에 채색, 116 × 90 cm — 크게 보기">
   <img src="img/64_daehwa.jpg" width="900" height="702" alt="대화 — 2019, 장지에 채색, 116 × 90 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="65" data-year="2019" data-group="~2022" data-title="그대로의 틀" data-size="72.7 × 60.6 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221474724343" aria-label="그대로의 틀 — 2019, 장지에 채색, 72.7 × 60.6 cm — 크게 보기">
+<button class="plate" type="button" data-id="65" data-year="2019" data-group="~2022" data-title="그대로의 틀" data-size="72.7 × 60.6 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221474724343" aria-label="그대로의 틀 — 2019, 장지에 채색, 72.7 × 60.6 cm — 크게 보기">
   <img src="img/65_geudaeroteul.jpg" width="1400" height="1165" alt="그대로의 틀 — 2019, 장지에 채색, 72.7 × 60.6 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="66" data-year="2019" data-group="~2022" data-title="보이지 않는 그러한 것들" data-size="60.6 × 45 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221453833499" aria-label="보이지 않는 그러한 것들 — 2019, 장지에 채색, 60.6 × 45 cm — 크게 보기">
+<button class="plate" type="button" data-id="66" data-year="2019" data-group="~2022" data-title="보이지 않는 그러한 것들" data-size="60.6 × 45 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221453833499" aria-label="보이지 않는 그러한 것들 — 2019, 장지에 채색, 60.6 × 45 cm — 크게 보기">
   <img src="img/66_boiji-anneun.jpg" width="900" height="1216" alt="보이지 않는 그러한 것들 — 2019, 장지에 채색, 60.6 × 45 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="67" data-year="2018" data-group="~2022" data-title="자라나다" data-size="90 × 70 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221473580879" aria-label="자라나다 — 2018, 장지에 채색, 90 × 70 cm — 크게 보기">
+<button class="plate" type="button" data-id="67" data-year="2018" data-group="~2022" data-title="자라나다" data-size="90 × 70 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221473580879" aria-label="자라나다 — 2018, 장지에 채색, 90 × 70 cm — 크게 보기">
   <img src="img/67_jaranada.jpg" width="898" height="1384" alt="자라나다 — 2018, 장지에 채색, 90 × 70 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="68" data-year="2018" data-group="~2022" data-title="그들이 사는 자연" data-size="118 × 90 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221467319646" aria-label="그들이 사는 자연 — 2018, 장지에 채색, 118 × 90 cm — 크게 보기">
+<button class="plate" type="button" data-id="68" data-year="2018" data-group="~2022" data-title="그들이 사는 자연" data-size="118 × 90 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221467319646" aria-label="그들이 사는 자연 — 2018, 장지에 채색, 118 × 90 cm — 크게 보기">
   <img src="img/68_geudeul-nun-jayeon.jpg" width="943" height="1400" alt="그들이 사는 자연 — 2018, 장지에 채색, 118 × 90 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="69" data-year="2018" data-group="~2022" data-title="스며들다" data-size="90 × 60 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221465683104" aria-label="스며들다 — 2018, 장지에 채색, 90 × 60 cm — 크게 보기">
+<button class="plate" type="button" data-id="69" data-year="2018" data-group="~2022" data-title="스며들다" data-size="90 × 60 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221465683104" aria-label="스며들다 — 2018, 장지에 채색, 90 × 60 cm — 크게 보기">
   <img src="img/69_seumyeodeulda.jpg" width="900" height="1366" alt="스며들다 — 2018, 장지에 채색, 90 × 60 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="70" data-year="2018" data-group="~2022" data-title="소리없는 아우성" data-size="116 × 90 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221465669382" aria-label="소리없는 아우성 — 2018, 장지에 채색, 116 × 90 cm — 크게 보기">
+<button class="plate" type="button" data-id="70" data-year="2018" data-group="~2022" data-title="소리없는 아우성" data-size="116 × 90 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221465669382" aria-label="소리없는 아우성 — 2018, 장지에 채색, 116 × 90 cm — 크게 보기">
   <img src="img/70_sorieupeun-a-useong.jpg" width="900" height="696" alt="소리없는 아우성 — 2018, 장지에 채색, 116 × 90 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="71" data-year="2018" data-group="~2022" data-title="넘어보는 세상" data-size="91 × 60 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221454912023" aria-label="넘어보는 세상 — 2018, 장지에 채색, 91 × 60 cm — 크게 보기">
+<button class="plate" type="button" data-id="71" data-year="2018" data-group="~2022" data-title="넘어보는 세상" data-size="91 × 60 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221454912023" aria-label="넘어보는 세상 — 2018, 장지에 채색, 91 × 60 cm — 크게 보기">
   <img src="img/71_neomeoboneun.jpg" width="898" height="1270" alt="넘어보는 세상 — 2018, 장지에 채색, 91 × 60 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="72" data-year="2018" data-group="~2022" data-title="마음의화원" data-size="160 × 130 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221454194775" aria-label="마음의화원 — 2018, 장지에 채색, 160 × 130 cm — 크게 보기">
+<button class="plate" type="button" data-id="72" data-year="2018" data-group="~2022" data-title="마음의화원" data-size="160 × 130 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221454194775" aria-label="마음의화원 — 2018, 장지에 채색, 160 × 130 cm — 크게 보기">
   <img src="img/72_maeumhwawon.jpg" width="900" height="898" alt="마음의화원 — 2018, 장지에 채색, 160 × 130 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="73" data-year="2018" data-group="~2022" data-title="Purple space" data-size="41 × 25 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221453065056" aria-label="Purple space — 2018, 장지에 채색, 41 × 25 cm — 크게 보기">
+<button class="plate" type="button" data-id="73" data-year="2018" data-group="~2022" data-title="Purple space" data-size="41 × 25 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221453065056" aria-label="Purple space — 2018, 장지에 채색, 41 × 25 cm — 크게 보기">
   <img src="img/73_purplespace.jpg" width="966" height="1256" alt="Purple space — 2018, 장지에 채색, 41 × 25 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="74" data-year="2018" data-group="~2022" data-title="yellow chair" data-size="50.5 × 53 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221389813541" aria-label="yellow chair — 2018, 장지에 채색, 50.5 × 53 cm — 크게 보기">
+<button class="plate" type="button" data-id="74" data-year="2018" data-group="~2022" data-title="yellow chair" data-size="50.5 × 53 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221389813541" aria-label="yellow chair — 2018, 장지에 채색, 50.5 × 53 cm — 크게 보기">
   <img src="img/74_yellowchair.jpg" width="966" height="834" alt="yellow chair — 2018, 장지에 채색, 50.5 × 53 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="75" data-year="2018" data-group="~2022" data-title="그들의 사는 곳" data-size="75 × 40 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221348365220" aria-label="그들의 사는 곳 — 2018, 장지에 채색, 75 × 40 cm — 크게 보기">
+<button class="plate" type="button" data-id="75" data-year="2018" data-group="~2022" data-title="그들의 사는 곳" data-size="75 × 40 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221348365220" aria-label="그들의 사는 곳 — 2018, 장지에 채색, 75 × 40 cm — 크게 보기">
   <img src="img/75_geudeul-saneun-got.jpg" width="919" height="1400" alt="그들의 사는 곳 — 2018, 장지에 채색, 75 × 40 cm" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="76" data-year="2017" data-group="~2022" data-title="틀" data-size="118.8 × 80 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221347274857" data-sold="1" aria-label="틀 — 2017, 장지에 채색, 118.8 × 80 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="76" data-year="2017" data-group="~2022" data-title="틀" data-size="118.8 × 80 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221347274857" data-sold="1" aria-label="틀 — 2017, 장지에 채색, 118.8 × 80 cm, 소장됨 — 크게 보기">
   <img src="img/76_teul2017.jpg" width="966" height="658" alt="틀 — 2017, 장지에 채색, 118.8 × 80 cm, 소장됨" loading="lazy" decoding="async">
 </button>
-<button class="plate" type="button" data-id="77" data-year="2014" data-group="~2022" data-title="비상" data-size="162.2 × 130.3 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221526665669" aria-label="비상 — 2014, 장지에 채색, 162.2 × 130.3 cm — 크게 보기">
+<button class="plate" type="button" data-id="77" data-year="2014" data-group="~2022" data-title="비상" data-size="162.2 × 130.3 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221526665669" aria-label="비상 — 2014, 장지에 채색, 162.2 × 130.3 cm — 크게 보기">
   <img src="img/77_bisang.jpg" width="900" height="1110" alt="비상 — 2014, 장지에 채색, 162.2 × 130.3 cm" loading="lazy" decoding="async">
 </button>
       </div>
@@ -1293,76 +1328,127 @@ html.lb-open, html.lb-open body { overflow: hidden; }
         <h2 id="exh-title">전시 모습</h2>
         <span class="sec-en">Exhibition Views</span>
       </div>
-      <p class="sec-lead">블로그에 남긴 전시 현장 사진 가운데 대표 장면을 모았습니다. 사진을 누르면 크게 보고 이전·다음 전시로 넘길 수 있습니다.</p>
+      <p class="sec-lead">블로그에 남긴 전시 현장 사진 가운데 대표 장면을 모았습니다. 사진을 누르면 크게 보고 이전·다음 전시로 넘길 수 있고, 사진 아래 '블로그 원문 보기'로 그 전시를 기록한 블로그 글이 바로 열립니다.</p>
       <div class="exh-grid" id="exh-grid">
-<button class="exh-card" type="button" data-title="뱅크아트페어 시즌 18" data-year="2026" data-meta="2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11" data-post="https://blog.naver.com/jnk5955/224374265122" aria-label="뱅크아트페어 시즌 18 — 2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-01.jpg" width="900" height="1200" alt="뱅크아트페어 시즌 18 — 2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11" loading="eager" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2026</span><span class="exh-tt">뱅크아트페어 시즌 18</span><span class="exh-meta">2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11</span></span>
-</button>
-<button class="exh-card" type="button" data-title="화랑미술제 in 수원 — 특별전 〈수문장〉" data-year="2026" data-meta="2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스" data-post="https://blog.naver.com/jnk5955/224327318418" aria-label="화랑미술제 in 수원 — 특별전 〈수문장〉 — 2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-02.jpg" width="900" height="1200" alt="화랑미술제 in 수원 — 특별전 〈수문장〉 — 2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스" loading="eager" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2026</span><span class="exh-tt">화랑미술제 in 수원 — 특별전 〈수문장〉</span><span class="exh-meta">2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스</span></span>
-</button>
-<button class="exh-card" type="button" data-title="그림 속에 앉다 — 초록의 위로 (개인전)" data-year="2026" data-meta="2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역)" data-post="https://blog.naver.com/jnk5955/224170560856" aria-label="그림 속에 앉다 — 초록의 위로 (개인전) — 2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역) — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 823 / 823"><img src="img/exh/exh-03.jpg" width="823" height="823" alt="그림 속에 앉다 — 초록의 위로 (개인전) — 2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역)" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2026</span><span class="exh-tt">그림 속에 앉다 — 초록의 위로 (개인전)</span><span class="exh-meta">2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역)</span></span>
-</button>
-<button class="exh-card" type="button" data-title="잠시 머물다 가는 공간의 숲, 쉼, 휴식" data-year="2023" data-meta="2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리" data-post="https://blog.naver.com/jnk5955/223254728177" aria-label="잠시 머물다 가는 공간의 숲, 쉼, 휴식 — 2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 900"><img src="img/exh/exh-04.jpg" width="900" height="900" alt="잠시 머물다 가는 공간의 숲, 쉼, 휴식 — 2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">잠시 머물다 가는 공간의 숲, 쉼, 휴식</span><span class="exh-meta">2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리</span></span>
-</button>
-<button class="exh-card" type="button" data-title="〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시" data-year="2023" data-meta="2023.7.13–7.19 · 서울옥션 강남센터" data-post="https://blog.naver.com/jnk5955/223157526240" aria-label="〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시 — 2023.7.13–7.19 · 서울옥션 강남센터 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-05.jpg" width="900" height="1200" alt="〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시 — 2023.7.13–7.19 · 서울옥션 강남센터" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시</span><span class="exh-meta">2023.7.13–7.19 · 서울옥션 강남센터</span></span>
-</button>
-<button class="exh-card" type="button" data-title="한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》" data-year="2023" data-meta="2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울" data-post="https://blog.naver.com/jnk5955/224453418828" aria-label="한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》 — 2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-06.jpg" width="900" height="1200" alt="한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》 — 2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》</span><span class="exh-meta">2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울</span></span>
-</button>
-<button class="exh-card" type="button" data-title="One day, someday 〈6인 그룹전〉" data-year="2023" data-meta="2023.3.21–4.9 · 로이갤러리, 청담" data-post="https://blog.naver.com/jnk5955/223076953941" aria-label="One day, someday 〈6인 그룹전〉 — 2023.3.21–4.9 · 로이갤러리, 청담 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-07.jpg" width="900" height="1200" alt="One day, someday 〈6인 그룹전〉 — 2023.3.21–4.9 · 로이갤러리, 청담" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">One day, someday 〈6인 그룹전〉</span><span class="exh-meta">2023.3.21–4.9 · 로이갤러리, 청담</span></span>
-</button>
-<button class="exh-card" type="button" data-title="알로아트 김지니 개인전" data-year="2022" data-meta="2022.10.12–10.27 · 광화문살롱, 서울 (가양역)" data-post="https://blog.naver.com/jnk5955/222903620550" aria-label="알로아트 김지니 개인전 — 2022.10.12–10.27 · 광화문살롱, 서울 (가양역) — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 900"><img src="img/exh/exh-08.jpg" width="900" height="900" alt="알로아트 김지니 개인전 — 2022.10.12–10.27 · 광화문살롱, 서울 (가양역)" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2022</span><span class="exh-tt">알로아트 김지니 개인전</span><span class="exh-meta">2022.10.12–10.27 · 광화문살롱, 서울 (가양역)</span></span>
-</button>
-<button class="exh-card" type="button" data-title="자연(自然)을 담(譚)다 (초대 개인전)" data-year="2022" data-meta="2022.7.18–8.31 · 이안복합문화공간, 청주" data-post="https://blog.naver.com/jnk5955/222819052806" aria-label="자연(自然)을 담(譚)다 (초대 개인전) — 2022.7.18–8.31 · 이안복합문화공간, 청주 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1122"><img src="img/exh/exh-09.jpg" width="900" height="1122" alt="자연(自然)을 담(譚)다 (초대 개인전) — 2022.7.18–8.31 · 이안복합문화공간, 청주" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2022</span><span class="exh-tt">자연(自然)을 담(譚)다 (초대 개인전)</span><span class="exh-meta">2022.7.18–8.31 · 이안복합문화공간, 청주</span></span>
-</button>
-<button class="exh-card" type="button" data-title="평온하고 고요한 시간들" data-year="2022" data-meta="2022.3 · Gallery hoM, 서울 (삼청동)" data-post="https://blog.naver.com/jnk5955/222662573706" aria-label="평온하고 고요한 시간들 — 2022.3 · Gallery hoM, 서울 (삼청동) — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 900"><img src="img/exh/exh-10.jpg" width="900" height="900" alt="평온하고 고요한 시간들 — 2022.3 · Gallery hoM, 서울 (삼청동)" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2022</span><span class="exh-tt">평온하고 고요한 시간들</span><span class="exh-meta">2022.3 · Gallery hoM, 서울 (삼청동)</span></span>
-</button>
-<button class="exh-card" type="button" data-title="아트블랜딩 〈꼴라보매치〉" data-year="2021" data-meta="2021.10.22–11.28 · 꼴라보하우스 도산, 서울" data-post="https://blog.naver.com/jnk5955/222546805591" aria-label="아트블랜딩 〈꼴라보매치〉 — 2021.10.22–11.28 · 꼴라보하우스 도산, 서울 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1054"><img src="img/exh/exh-11.jpg" width="900" height="1054" alt="아트블랜딩 〈꼴라보매치〉 — 2021.10.22–11.28 · 꼴라보하우스 도산, 서울" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2021</span><span class="exh-tt">아트블랜딩 〈꼴라보매치〉</span><span class="exh-meta">2021.10.22–11.28 · 꼴라보하우스 도산, 서울</span></span>
-</button>
-<button class="exh-card" type="button" data-title="SEEA 2021" data-year="2021" data-meta="2021.10.1–10.9 · 예술의전당 한가람미술관, 서울" data-post="https://blog.naver.com/jnk5955/222529865929" aria-label="SEEA 2021 — 2021.10.1–10.9 · 예술의전당 한가람미술관, 서울 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-12.jpg" width="900" height="1200" alt="SEEA 2021 — 2021.10.1–10.9 · 예술의전당 한가람미술관, 서울" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2021</span><span class="exh-tt">SEEA 2021</span><span class="exh-meta">2021.10.1–10.9 · 예술의전당 한가람미술관, 서울</span></span>
-</button>
-<button class="exh-card" type="button" data-title="유니온아트페어 2019" data-year="2019" data-meta="2019.9 · 에스팩토리, 서울" data-post="https://blog.naver.com/jnk5955/221667876282" aria-label="유니온아트페어 2019 — 2019.9 · 에스팩토리, 서울 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 966 / 725"><img src="img/exh/exh-13.jpg" width="966" height="725" alt="유니온아트페어 2019 — 2019.9 · 에스팩토리, 서울" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2019</span><span class="exh-tt">유니온아트페어 2019</span><span class="exh-meta">2019.9 · 에스팩토리, 서울</span></span>
-</button>
-<button class="exh-card" type="button" data-title="Project ZEBRA 2019" data-year="2019" data-meta="2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동" data-post="https://blog.naver.com/jnk5955/221590727913" aria-label="Project ZEBRA 2019 — 2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 674"><img src="img/exh/exh-14.jpg" width="900" height="674" alt="Project ZEBRA 2019 — 2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2019</span><span class="exh-tt">Project ZEBRA 2019</span><span class="exh-meta">2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동</span></span>
-</button>
-<button class="exh-card" type="button" data-title="2019 LIFE — 공모선정작가전" data-year="2019" data-meta="2019.7.9–7.14 · 갤러리 라이프, 서울" data-post="https://blog.naver.com/jnk5955/221584677758" aria-label="2019 LIFE — 공모선정작가전 — 2019.7.9–7.14 · 갤러리 라이프, 서울 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 966 / 725"><img src="img/exh/exh-15.jpg" width="966" height="725" alt="2019 LIFE — 공모선정작가전 — 2019.7.9–7.14 · 갤러리 라이프, 서울" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2019</span><span class="exh-tt">2019 LIFE — 공모선정작가전</span><span class="exh-meta">2019.7.9–7.14 · 갤러리 라이프, 서울</span></span>
-</button>
-<button class="exh-card" type="button" data-title="2018년 11월 개인전" data-year="2018" data-meta="2018.11" data-post="https://blog.naver.com/jnk5955/221564822804" aria-label="2018년 11월 개인전 — 2018.11 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 674"><img src="img/exh/exh-16.jpg" width="900" height="674" alt="2018년 11월 개인전 — 2018.11" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2018</span><span class="exh-tt">2018년 11월 개인전</span><span class="exh-meta">2018.11</span></span>
-</button>
-<button class="exh-card" type="button" data-title="New Age Art (단체전)" data-year="2018" data-meta="2018.7.11–7.23 · 올미아트스페이스, 서울" data-post="https://blog.naver.com/jnk5955/221564818358" aria-label="New Age Art (단체전) — 2018.7.11–7.23 · 올미아트스페이스, 서울 — 크게 보기">
-  <span class="exh-photo" style="aspect-ratio: 900 / 674"><img src="img/exh/exh-17.jpg" width="900" height="674" alt="New Age Art (단체전) — 2018.7.11–7.23 · 올미아트스페이스, 서울" loading="lazy" decoding="async"></span>
-  <span class="exh-cap"><span class="exh-yr">2018</span><span class="exh-tt">New Age Art (단체전)</span><span class="exh-meta">2018.7.11–7.23 · 올미아트스페이스, 서울</span></span>
-</button>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="뱅크아트페어 시즌 18" data-year="2026" data-meta="2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11" data-post="https://m.blog.naver.com/jnk5955/224374265122" aria-label="뱅크아트페어 시즌 18 — 2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-01.jpg" width="900" height="1200" alt="뱅크아트페어 시즌 18 — 2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11" loading="eager" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2026</span><span class="exh-tt">뱅크아트페어 시즌 18</span><span class="exh-meta">2026.8.6–8.9 · 수원컨벤션센터 · ArtNGallery 부스 3-11</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/224374265122" target="_blank" rel="noopener noreferrer" aria-label="뱅크아트페어 시즌 18 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="화랑미술제 in 수원 — 특별전 〈수문장〉" data-year="2026" data-meta="2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스" data-post="https://m.blog.naver.com/jnk5955/224327318418" aria-label="화랑미술제 in 수원 — 특별전 〈수문장〉 — 2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-02.jpg" width="900" height="1200" alt="화랑미술제 in 수원 — 특별전 〈수문장〉 — 2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스" loading="eager" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2026</span><span class="exh-tt">화랑미술제 in 수원 — 특별전 〈수문장〉</span><span class="exh-meta">2026.6.25–6.28 · 수원컨벤션센터 전시홀 1층 · 수원문화재단 부스</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/224327318418" target="_blank" rel="noopener noreferrer" aria-label="화랑미술제 in 수원 — 특별전 〈수문장〉 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="그림 속에 앉다 — 초록의 위로 (개인전)" data-year="2026" data-meta="2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역)" data-post="https://m.blog.naver.com/jnk5955/224170560856" aria-label="그림 속에 앉다 — 초록의 위로 (개인전) — 2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역) — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 823 / 823"><img src="img/exh/exh-03.jpg" width="823" height="823" alt="그림 속에 앉다 — 초록의 위로 (개인전) — 2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역)" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2026</span><span class="exh-tt">그림 속에 앉다 — 초록의 위로 (개인전)</span><span class="exh-meta">2026.2.2–2.8 · 아트보다 갤러리, 서울 (안국역)</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/224170560856" target="_blank" rel="noopener noreferrer" aria-label="그림 속에 앉다 — 초록의 위로 (개인전) 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="잠시 머물다 가는 공간의 숲, 쉼, 휴식" data-year="2023" data-meta="2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리" data-post="https://m.blog.naver.com/jnk5955/223254728177" aria-label="잠시 머물다 가는 공간의 숲, 쉼, 휴식 — 2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 900"><img src="img/exh/exh-04.jpg" width="900" height="900" alt="잠시 머물다 가는 공간의 숲, 쉼, 휴식 — 2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">잠시 머물다 가는 공간의 숲, 쉼, 휴식</span><span class="exh-meta">2023.10.19–2024.1.19 · 네기스키야키 광화문점, 서울 · 퍼블릭갤러리</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/223254728177" target="_blank" rel="noopener noreferrer" aria-label="잠시 머물다 가는 공간의 숲, 쉼, 휴식 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시" data-year="2023" data-meta="2023.7.13–7.19 · 서울옥션 강남센터" data-post="https://m.blog.naver.com/jnk5955/223157526240" aria-label="〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시 — 2023.7.13–7.19 · 서울옥션 강남센터 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-05.jpg" width="900" height="1200" alt="〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시 — 2023.7.13–7.19 · 서울옥션 강남센터" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시</span><span class="exh-meta">2023.7.13–7.19 · 서울옥션 강남센터</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/223157526240" target="_blank" rel="noopener noreferrer" aria-label="〈BIG WAVE〉 서울옥션 기획경매 · 프리뷰 전시 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》" data-year="2023" data-meta="2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울" data-post="https://m.blog.naver.com/jnk5955/224453418828" aria-label="한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》 — 2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-06.jpg" width="900" height="1200" alt="한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》 — 2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》</span><span class="exh-meta">2023.5.9–6.4 · 남산골한옥마을 이승업 가옥, 서울</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/224453418828" target="_blank" rel="noopener noreferrer" aria-label="한옥에서 자라는 자연들 — 남산골아트랩 《이상한옥》 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="One day, someday 〈6인 그룹전〉" data-year="2023" data-meta="2023.3.21–4.9 · 로이갤러리, 청담" data-post="https://m.blog.naver.com/jnk5955/223076953941" aria-label="One day, someday 〈6인 그룹전〉 — 2023.3.21–4.9 · 로이갤러리, 청담 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-07.jpg" width="900" height="1200" alt="One day, someday 〈6인 그룹전〉 — 2023.3.21–4.9 · 로이갤러리, 청담" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2023</span><span class="exh-tt">One day, someday 〈6인 그룹전〉</span><span class="exh-meta">2023.3.21–4.9 · 로이갤러리, 청담</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/223076953941" target="_blank" rel="noopener noreferrer" aria-label="One day, someday 〈6인 그룹전〉 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="알로아트 김지니 개인전" data-year="2022" data-meta="2022.10.12–10.27 · 광화문살롱, 서울 (가양역)" data-post="https://m.blog.naver.com/jnk5955/222903620550" aria-label="알로아트 김지니 개인전 — 2022.10.12–10.27 · 광화문살롱, 서울 (가양역) — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 900"><img src="img/exh/exh-08.jpg" width="900" height="900" alt="알로아트 김지니 개인전 — 2022.10.12–10.27 · 광화문살롱, 서울 (가양역)" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2022</span><span class="exh-tt">알로아트 김지니 개인전</span><span class="exh-meta">2022.10.12–10.27 · 광화문살롱, 서울 (가양역)</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/222903620550" target="_blank" rel="noopener noreferrer" aria-label="알로아트 김지니 개인전 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="자연(自然)을 담(譚)다 (초대 개인전)" data-year="2022" data-meta="2022.7.18–8.31 · 이안복합문화공간, 청주" data-post="https://m.blog.naver.com/jnk5955/222819052806" aria-label="자연(自然)을 담(譚)다 (초대 개인전) — 2022.7.18–8.31 · 이안복합문화공간, 청주 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1122"><img src="img/exh/exh-09.jpg" width="900" height="1122" alt="자연(自然)을 담(譚)다 (초대 개인전) — 2022.7.18–8.31 · 이안복합문화공간, 청주" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2022</span><span class="exh-tt">자연(自然)을 담(譚)다 (초대 개인전)</span><span class="exh-meta">2022.7.18–8.31 · 이안복합문화공간, 청주</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/222819052806" target="_blank" rel="noopener noreferrer" aria-label="자연(自然)을 담(譚)다 (초대 개인전) 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="평온하고 고요한 시간들" data-year="2022" data-meta="2022.3 · Gallery hoM, 서울 (삼청동)" data-post="https://m.blog.naver.com/jnk5955/222662573706" aria-label="평온하고 고요한 시간들 — 2022.3 · Gallery hoM, 서울 (삼청동) — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 900"><img src="img/exh/exh-10.jpg" width="900" height="900" alt="평온하고 고요한 시간들 — 2022.3 · Gallery hoM, 서울 (삼청동)" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2022</span><span class="exh-tt">평온하고 고요한 시간들</span><span class="exh-meta">2022.3 · Gallery hoM, 서울 (삼청동)</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/222662573706" target="_blank" rel="noopener noreferrer" aria-label="평온하고 고요한 시간들 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="아트블랜딩 〈꼴라보매치〉" data-year="2021" data-meta="2021.10.22–11.28 · 꼴라보하우스 도산, 서울" data-post="https://m.blog.naver.com/jnk5955/222546805591" aria-label="아트블랜딩 〈꼴라보매치〉 — 2021.10.22–11.28 · 꼴라보하우스 도산, 서울 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1054"><img src="img/exh/exh-11.jpg" width="900" height="1054" alt="아트블랜딩 〈꼴라보매치〉 — 2021.10.22–11.28 · 꼴라보하우스 도산, 서울" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2021</span><span class="exh-tt">아트블랜딩 〈꼴라보매치〉</span><span class="exh-meta">2021.10.22–11.28 · 꼴라보하우스 도산, 서울</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/222546805591" target="_blank" rel="noopener noreferrer" aria-label="아트블랜딩 〈꼴라보매치〉 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="SEEA 2021" data-year="2021" data-meta="2021.10.1–10.9 · 예술의전당 한가람미술관, 서울" data-post="https://m.blog.naver.com/jnk5955/222529865929" aria-label="SEEA 2021 — 2021.10.1–10.9 · 예술의전당 한가람미술관, 서울 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 1200"><img src="img/exh/exh-12.jpg" width="900" height="1200" alt="SEEA 2021 — 2021.10.1–10.9 · 예술의전당 한가람미술관, 서울" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2021</span><span class="exh-tt">SEEA 2021</span><span class="exh-meta">2021.10.1–10.9 · 예술의전당 한가람미술관, 서울</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/222529865929" target="_blank" rel="noopener noreferrer" aria-label="SEEA 2021 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="유니온아트페어 2019" data-year="2019" data-meta="2019.9 · 에스팩토리, 서울" data-post="https://m.blog.naver.com/jnk5955/221667876282" aria-label="유니온아트페어 2019 — 2019.9 · 에스팩토리, 서울 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 966 / 725"><img src="img/exh/exh-13.jpg" width="966" height="725" alt="유니온아트페어 2019 — 2019.9 · 에스팩토리, 서울" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2019</span><span class="exh-tt">유니온아트페어 2019</span><span class="exh-meta">2019.9 · 에스팩토리, 서울</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/221667876282" target="_blank" rel="noopener noreferrer" aria-label="유니온아트페어 2019 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="Project ZEBRA 2019" data-year="2019" data-meta="2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동" data-post="https://m.blog.naver.com/jnk5955/221590727913" aria-label="Project ZEBRA 2019 — 2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 674"><img src="img/exh/exh-14.jpg" width="900" height="674" alt="Project ZEBRA 2019 — 2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2019</span><span class="exh-tt">Project ZEBRA 2019</span><span class="exh-meta">2019.7.12–7.31 · 예술공간 봄 (Art Space Bom), 수원 행궁동</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/221590727913" target="_blank" rel="noopener noreferrer" aria-label="Project ZEBRA 2019 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="2019 LIFE — 공모선정작가전" data-year="2019" data-meta="2019.7.9–7.14 · 갤러리 라이프, 서울" data-post="https://m.blog.naver.com/jnk5955/221584677758" aria-label="2019 LIFE — 공모선정작가전 — 2019.7.9–7.14 · 갤러리 라이프, 서울 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 966 / 725"><img src="img/exh/exh-15.jpg" width="966" height="725" alt="2019 LIFE — 공모선정작가전 — 2019.7.9–7.14 · 갤러리 라이프, 서울" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2019</span><span class="exh-tt">2019 LIFE — 공모선정작가전</span><span class="exh-meta">2019.7.9–7.14 · 갤러리 라이프, 서울</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/221584677758" target="_blank" rel="noopener noreferrer" aria-label="2019 LIFE — 공모선정작가전 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="2018년 11월 개인전" data-year="2018" data-meta="2018.11" data-post="https://m.blog.naver.com/jnk5955/221564822804" aria-label="2018년 11월 개인전 — 2018.11 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 674"><img src="img/exh/exh-16.jpg" width="900" height="674" alt="2018년 11월 개인전 — 2018.11" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2018</span><span class="exh-tt">2018년 11월 개인전</span><span class="exh-meta">2018.11</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/221564822804" target="_blank" rel="noopener noreferrer" aria-label="2018년 11월 개인전 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
+<article class="exh-item">
+  <button class="exh-card" type="button" data-title="New Age Art (단체전)" data-year="2018" data-meta="2018.7.11–7.23 · 올미아트스페이스, 서울" data-post="https://m.blog.naver.com/jnk5955/221564818358" aria-label="New Age Art (단체전) — 2018.7.11–7.23 · 올미아트스페이스, 서울 — 크게 보기">
+    <span class="exh-photo" style="aspect-ratio: 900 / 674"><img src="img/exh/exh-17.jpg" width="900" height="674" alt="New Age Art (단체전) — 2018.7.11–7.23 · 올미아트스페이스, 서울" loading="lazy" decoding="async"></span>
+    <span class="exh-cap"><span class="exh-yr">2018</span><span class="exh-tt">New Age Art (단체전)</span><span class="exh-meta">2018.7.11–7.23 · 올미아트스페이스, 서울</span></span>
+  </button>
+  <a class="exh-post-link" href="https://m.blog.naver.com/jnk5955/221564818358" target="_blank" rel="noopener noreferrer" aria-label="New Age Art (단체전) 블로그 원문 보기">블로그 원문 보기 ↗</a>
+</article>
       </div>
     </div>
   </section>
@@ -1373,176 +1459,193 @@ html.lb-open, html.lb-open body { overflow: hidden; }
         <h2 id="sold-title">판매된 작품</h2>
         <span class="sec-en">Sold Works</span>
       </div>
-      <p class="sec-lead">컬렉터에게 소장·낙찰된 작품입니다. 작품을 누르면 크게 볼 수 있습니다.</p>
+      <p class="sec-lead">컬렉터에게 소장·낙찰된 작품입니다. 작품을 누르면 크게 볼 수 있고, 카드 아래 '블로그 원문 보기'로 소장·판매 소식을 담은 블로그 글이 바로 열립니다.</p>
       <div class="sold-grid" id="sold-grid">
 <article class="sold-item">
-<button class="plate" type="button" data-id="06" data-year="2026" data-group="2026" data-title="한 여름밤의 꿈" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="달빛이 비추는 나무 아래, 조용히 놓인 의자는 잠시 쉬어가기를 권합니다. 층층이 흘러내리는 물길과 꽃, 초록의 풀들은 한여름 밤의 고요한 풍경을 만들어 냅니다. 물소리와 풀벌레 소리만이 머무는 이 공간은 바쁜 일상 속에서 자연이 건네는 쉼과 위로를 담았습니다. 잠시 머물며 마음을 내려놓을 수 있는 한여름밤의 꿈 같은 풍경입니다." data-post="https://blog.naver.com/jnk5955/224453200711" data-sold="1" data-collected="2026.10 소장" aria-label="한 여름밤의 꿈 — 2026, 장지에 채색, 20.0 × 20.0 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="06" data-year="2026" data-group="2026" data-title="한 여름밤의 꿈" data-size="20.0 × 20.0 cm" data-material="장지에 채색" data-desc="달빛이 비추는 나무 아래, 조용히 놓인 의자는 잠시 쉬어가기를 권합니다. 층층이 흘러내리는 물길과 꽃, 초록의 풀들은 한여름 밤의 고요한 풍경을 만들어 냅니다. 물소리와 풀벌레 소리만이 머무는 이 공간은 바쁜 일상 속에서 자연이 건네는 쉼과 위로를 담았습니다. 잠시 머물며 마음을 내려놓을 수 있는 한여름밤의 꿈 같은 풍경입니다." data-post="https://m.blog.naver.com/jnk5955/224453200711" data-sold="1" data-collected="2026.10 소장" aria-label="한 여름밤의 꿈 — 2026, 장지에 채색, 20.0 × 20.0 cm, 소장됨 — 크게 보기">
   <img src="img/09_hanmyeochim.jpg" width="638" height="638" alt="한 여름밤의 꿈 — 2026, 장지에 채색, 20.0 × 20.0 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">한 여름밤의 꿈</p>
     <p class="sold-meta">2026 · 20.0 × 20.0 cm</p>
     <p class="sold-note">2026.10 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/224453200711" target="_blank" rel="noopener noreferrer" aria-label="한 여름밤의 꿈 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="10" data-year="2026" data-group="2026" data-title="빛으로 향하는 문" data-size="20 × 20 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/224453198245" data-sold="1" data-collected="2026.10 소장" aria-label="빛으로 향하는 문 — 2026, 장지에 채색, 20 × 20 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="10" data-year="2026" data-group="2026" data-title="빛으로 향하는 문" data-size="20 × 20 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/224453198245" data-sold="1" data-collected="2026.10 소장" aria-label="빛으로 향하는 문 — 2026, 장지에 채색, 20 × 20 cm, 소장됨 — 크게 보기">
   <img src="img/18_bitmun.jpg" width="620" height="620" alt="빛으로 향하는 문 — 2026, 장지에 채색, 20 × 20 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">빛으로 향하는 문</p>
     <p class="sold-meta">2026 · 20 × 20 cm</p>
     <p class="sold-note">2026.10 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/224453198245" target="_blank" rel="noopener noreferrer" aria-label="빛으로 향하는 문 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="37" data-year="2023" data-group="2023" data-title="Flower" data-size="45 × 45 cm" data-material="장지에 채색" data-desc="의자가 꽃을 바라보고 있습니다. 울긋불긋 아름다운 색상의 꽃은 양귀비입니다. 작가는 “꽃 같은 인생”이라는 한 문장으로 이 작품을 표현합니다. 아르띠앙서울을 통해 판매되었습니다." data-post="https://blog.naver.com/jnk5955/224453213898" data-sold="1" data-collected="2026.10 소장 · 아르띠앙서울" aria-label="Flower — 2023, 장지에 채색, 45 × 45 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="37" data-year="2023" data-group="2023" data-title="Flower" data-size="45 × 45 cm" data-material="장지에 채색" data-desc="의자가 꽃을 바라보고 있습니다. 울긋불긋 아름다운 색상의 꽃은 양귀비입니다. 작가는 “꽃 같은 인생”이라는 한 문장으로 이 작품을 표현합니다. 아르띠앙서울을 통해 판매되었습니다." data-post="https://m.blog.naver.com/jnk5955/224453213898" data-sold="1" data-collected="2026.10 소장 · 아르띠앙서울" aria-label="Flower — 2023, 장지에 채색, 45 × 45 cm, 소장됨 — 크게 보기">
   <img src="img/39_flower.jpg" width="900" height="888" alt="Flower — 2023, 장지에 채색, 45 × 45 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">Flower</p>
     <p class="sold-meta">2023 · 45 × 45 cm</p>
     <p class="sold-note">2026.10 소장 · 아르띠앙서울</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/224453213898" target="_blank" rel="noopener noreferrer" aria-label="Flower 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="22" data-year="2024" data-group="2024" data-title="자연 산책" data-size="25 × 25 cm" data-material="장지에 채색" data-desc="자연 그 세상 속에서 물에 비친 초록 숲을 바라보며 사색에 잠긴다. 무해하고 고요한 경취에 취해, 온전한 나의 자신을 찾아내고 생각하는 모습이다. 자연에서 우러나오는 색들, 그것이 나를 위한 위로와 같다." data-post="https://blog.naver.com/jnk5955/224453202570" data-sold="1" data-collected="2026.10 소장" aria-label="자연 산책 — 2024, 장지에 채색, 25 × 25 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="22" data-year="2024" data-group="2024" data-title="자연 산책" data-size="25 × 25 cm" data-material="장지에 채색" data-desc="자연 그 세상 속에서 물에 비친 초록 숲을 바라보며 사색에 잠긴다. 무해하고 고요한 경취에 취해, 온전한 나의 자신을 찾아내고 생각하는 모습이다. 자연에서 우러나오는 색들, 그것이 나를 위한 위로와 같다." data-post="https://m.blog.naver.com/jnk5955/224453202570" data-sold="1" data-collected="2026.10 소장" aria-label="자연 산책 — 2024, 장지에 채색, 25 × 25 cm, 소장됨 — 크게 보기">
   <img src="img/24_jayeonsanchaek.jpg" width="900" height="908" alt="자연 산책 — 2024, 장지에 채색, 25 × 25 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">자연 산책</p>
     <p class="sold-meta">2024 · 25 × 25 cm</p>
     <p class="sold-note">2026.10 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/224453202570" target="_blank" rel="noopener noreferrer" aria-label="자연 산책 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="59" data-year="2019" data-group="~2022" data-title="휴식" data-size="90 × 60 cm" data-material="장지에 채색" data-desc="말 그대로 때론 휴식이 우리에게 엄청난 위로와 에너지의 근본인 것 같다." data-post="https://blog.naver.com/jnk5955/223365524633" data-sold="1" data-collected="2024.2 소장 · 오픈갤러리" aria-label="휴식 — 2019, 장지에 채색, 90 × 60 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="59" data-year="2019" data-group="~2022" data-title="휴식" data-size="90 × 60 cm" data-material="장지에 채색" data-desc="말 그대로 때론 휴식이 우리에게 엄청난 위로와 에너지의 근본인 것 같다." data-post="https://m.blog.naver.com/jnk5955/223365524633" data-sold="1" data-collected="2024.2 소장 · 오픈갤러리" aria-label="휴식 — 2019, 장지에 채색, 90 × 60 cm, 소장됨 — 크게 보기">
   <img src="img/59_hyusik2019.jpg" width="900" height="1134" alt="휴식 — 2019, 장지에 채색, 90 × 60 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">휴식</p>
     <p class="sold-meta">2019 · 90 × 60 cm</p>
     <p class="sold-note">2024.2 소장 · 오픈갤러리</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223365524633" target="_blank" rel="noopener noreferrer" aria-label="휴식 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="23" data-year="2024" data-group="2024" data-title="동심 속 휴식" data-size="53 × 45.5 cm" data-material="장지에 채색" data-desc="어른스러운 무거운 고민도 가끔은 순수하고 착한 마음으로 다독이는 순간들로 그려본다. 동화같은 플라밍고 튜브, 그걸 바라보는 휴식 의자 속에서." data-post="https://blog.naver.com/jnk5955/223361697774" data-sold="1" data-collected="2024.2 소장" aria-label="동심 속 휴식 — 2024, 장지에 채색, 53 × 45.5 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="23" data-year="2024" data-group="2024" data-title="동심 속 휴식" data-size="53 × 45.5 cm" data-material="장지에 채색" data-desc="어른스러운 무거운 고민도 가끔은 순수하고 착한 마음으로 다독이는 순간들로 그려본다. 동화같은 플라밍고 튜브, 그걸 바라보는 휴식 의자 속에서." data-post="https://m.blog.naver.com/jnk5955/223361697774" data-sold="1" data-collected="2024.2 소장" aria-label="동심 속 휴식 — 2024, 장지에 채색, 53 × 45.5 cm, 소장됨 — 크게 보기">
   <img src="img/25_dongsim.jpg" width="828" height="970" alt="동심 속 휴식 — 2024, 장지에 채색, 53 × 45.5 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">동심 속 휴식</p>
     <p class="sold-meta">2024 · 53 × 45.5 cm</p>
     <p class="sold-note">2024.2 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223361697774" target="_blank" rel="noopener noreferrer" aria-label="동심 속 휴식 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="52" data-year="2021" data-group="~2022" data-title="자연이 만든 틀" data-size="80 × 65 cm" data-material="장지에 채색" data-desc="많은 곳에서 전시하며 좋은 반응과 기운을 받았던 작품. 자연 식물들에 대한 여유를 느끼시면서 소중한 작품 소장이 되셨으면 합니다." data-post="https://blog.naver.com/jnk5955/223338289248" data-sold="1" data-collected="2024.1 K옥션 낙찰" aria-label="자연이 만든 틀 — 2021, 장지에 채색, 80 × 65 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="52" data-year="2021" data-group="~2022" data-title="자연이 만든 틀" data-size="80 × 65 cm" data-material="장지에 채색" data-desc="많은 곳에서 전시하며 좋은 반응과 기운을 받았던 작품. 자연 식물들에 대한 여유를 느끼시면서 소중한 작품 소장이 되셨으면 합니다." data-post="https://m.blog.naver.com/jnk5955/223338289248" data-sold="1" data-collected="2024.1 K옥션 낙찰" aria-label="자연이 만든 틀 — 2021, 장지에 채색, 80 × 65 cm, 소장됨 — 크게 보기">
   <img src="img/53_jayeonman-deun-teul.jpg" width="900" height="734" alt="자연이 만든 틀 — 2021, 장지에 채색, 80 × 65 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">자연이 만든 틀</p>
     <p class="sold-meta">2021 · 80 × 65 cm</p>
     <p class="sold-note">2024.1 K옥션 낙찰</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223338289248" target="_blank" rel="noopener noreferrer" aria-label="자연이 만든 틀 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="26" data-year="2023" data-group="2023" data-title="평온함 속 자연들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="내재된 마음들을 자연스럽게 드러내어 위로하는 공간들." data-post="https://blog.naver.com/jnk5955/223212349628" data-sold="1" data-collected="2023.9 소장" aria-label="평온함 속 자연들 — 2023, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="26" data-year="2023" data-group="2023" data-title="평온함 속 자연들" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="내재된 마음들을 자연스럽게 드러내어 위로하는 공간들." data-post="https://m.blog.naver.com/jnk5955/223212349628" data-sold="1" data-collected="2023.9 소장" aria-label="평온함 속 자연들 — 2023, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
   <img src="img/28_pyeongonham.jpg" width="900" height="1092" alt="평온함 속 자연들 — 2023, 장지에 채색, 90.9 × 60.6 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">평온함 속 자연들</p>
     <p class="sold-meta">2023 · 90.9 × 60.6 cm</p>
     <p class="sold-note">2023.9 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223212349628" target="_blank" rel="noopener noreferrer" aria-label="평온함 속 자연들 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="51" data-year="2021" data-group="~2022" data-title="Green swimming" data-size="75 × 45 cm" data-material="장지에 채색" data-desc="생각의 늪에 빠지다. 실존하지 않는 공간에서 자연의 향유를 느끼며 살아가는 나를 위한 자리인 것을." data-post="https://blog.naver.com/jnk5955/223187020662" data-sold="1" data-collected="2023.8 서울옥션 낙찰" aria-label="Green swimming — 2021, 장지에 채색, 75 × 45 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="51" data-year="2021" data-group="~2022" data-title="Green swimming" data-size="75 × 45 cm" data-material="장지에 채색" data-desc="생각의 늪에 빠지다. 실존하지 않는 공간에서 자연의 향유를 느끼며 살아가는 나를 위한 자리인 것을." data-post="https://m.blog.naver.com/jnk5955/223187020662" data-sold="1" data-collected="2023.8 서울옥션 낙찰" aria-label="Green swimming — 2021, 장지에 채색, 75 × 45 cm, 소장됨 — 크게 보기">
   <img src="img/52_greenswimming.jpg" width="900" height="1200" alt="Green swimming — 2021, 장지에 채색, 75 × 45 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">Green swimming</p>
     <p class="sold-meta">2021 · 75 × 45 cm</p>
     <p class="sold-note">2023.8 서울옥션 낙찰</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223187020662" target="_blank" rel="noopener noreferrer" aria-label="Green swimming 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="27" data-year="2023" data-group="2023" data-title="자연 속 기와" data-size="40.9 × 24.2 cm" data-material="장지에 채색" data-desc="한옥 속 평온함은 자연과 닮아 있는 것 같다. 이 작품은 처음으로 기와를 시도한 작품이고, 저에게 좀 새로운 출발을 알리는 작품이다. 남산골 한옥마을 전시에서 소중한 분께 소장되었다." data-post="https://blog.naver.com/jnk5955/223147463322" data-sold="1" data-collected="2023.7 남산골한옥마을 전시 중 소장" aria-label="자연 속 기와 — 2023, 장지에 채색, 40.9 × 24.2 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="27" data-year="2023" data-group="2023" data-title="자연 속 기와" data-size="40.9 × 24.2 cm" data-material="장지에 채색" data-desc="한옥 속 평온함은 자연과 닮아 있는 것 같다. 이 작품은 처음으로 기와를 시도한 작품이고, 저에게 좀 새로운 출발을 알리는 작품이다. 남산골 한옥마을 전시에서 소중한 분께 소장되었다." data-post="https://m.blog.naver.com/jnk5955/223147463322" data-sold="1" data-collected="2023.7 남산골한옥마을 전시 중 소장" aria-label="자연 속 기와 — 2023, 장지에 채색, 40.9 × 24.2 cm, 소장됨 — 크게 보기">
   <img src="img/29_giwa.jpg" width="693" height="690" alt="자연 속 기와 — 2023, 장지에 채색, 40.9 × 24.2 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">자연 속 기와</p>
     <p class="sold-meta">2023 · 40.9 × 24.2 cm</p>
     <p class="sold-note">2023.7 남산골한옥마을 전시 중 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223147463322" target="_blank" rel="noopener noreferrer" aria-label="자연 속 기와 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="50" data-year="2022" data-group="~2022" data-title="평온하고 고요한 시간들" data-size="116.6 × 91.9 cm" data-material="장지에 채색" data-desc="세상은 각박한 의식의 흐름에 맞춰 살아가는 것 같다. 정작 나는 그것을 원치 않는데 발 빠르게 달려가야 할 것 같은 현실 세계, 어떠한 것의 압박 없이 나 스스로를 만족하며 자신만의 틀을 꾸려 가는 건 어떨까? 불편한 것들은 잠시 감추고, 좋은 것들을 자신 있게 들여다보는 삶 속에서 살아 보면 평온해질 수 있을 것이다. 당신만의 평온하고 고요한 시간 속에서 위로하고 안정감을 느꼈으면 한다." data-post="https://blog.naver.com/jnk5955/223121257008" data-sold="1" data-collected="2023.6 소장 · 오픈갤러리" aria-label="평온하고 고요한 시간들 — 2022, 장지에 채색, 116.6 × 91.9 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="50" data-year="2022" data-group="~2022" data-title="평온하고 고요한 시간들" data-size="116.6 × 91.9 cm" data-material="장지에 채색" data-desc="세상은 각박한 의식의 흐름에 맞춰 살아가는 것 같다. 정작 나는 그것을 원치 않는데 발 빠르게 달려가야 할 것 같은 현실 세계, 어떠한 것의 압박 없이 나 스스로를 만족하며 자신만의 틀을 꾸려 가는 건 어떨까? 불편한 것들은 잠시 감추고, 좋은 것들을 자신 있게 들여다보는 삶 속에서 살아 보면 평온해질 수 있을 것이다. 당신만의 평온하고 고요한 시간 속에서 위로하고 안정감을 느꼈으면 한다." data-post="https://m.blog.naver.com/jnk5955/223121257008" data-sold="1" data-collected="2023.6 소장 · 오픈갤러리" aria-label="평온하고 고요한 시간들 — 2022, 장지에 채색, 116.6 × 91.9 cm, 소장됨 — 크게 보기">
   <img src="img/51_pyeongongoyohan.jpg" width="900" height="690" alt="평온하고 고요한 시간들 — 2022, 장지에 채색, 116.6 × 91.9 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">평온하고 고요한 시간들</p>
     <p class="sold-meta">2022 · 116.6 × 91.9 cm</p>
     <p class="sold-note">2023.6 소장 · 오픈갤러리</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223121257008" target="_blank" rel="noopener noreferrer" aria-label="평온하고 고요한 시간들 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="57" data-year="2020" data-group="~2022" data-title="자연 속 자연" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="저의 작업에 전환점을 가져다 준 ‘자연 속 자연’이 좋은 컬렉터 분에게 소장되었다. 많은 곳에서 전시도 하고 확대 주문제작까지 했던 작품으로, 식물 작가로 자리매김을 한 작품이다." data-post="https://blog.naver.com/jnk5955/223030470566" data-sold="1" data-collected="2023.2 소장" aria-label="자연 속 자연 — 2020, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="57" data-year="2020" data-group="~2022" data-title="자연 속 자연" data-size="90.9 × 60.6 cm" data-material="장지에 채색" data-desc="저의 작업에 전환점을 가져다 준 ‘자연 속 자연’이 좋은 컬렉터 분에게 소장되었다. 많은 곳에서 전시도 하고 확대 주문제작까지 했던 작품으로, 식물 작가로 자리매김을 한 작품이다." data-post="https://m.blog.naver.com/jnk5955/223030470566" data-sold="1" data-collected="2023.2 소장" aria-label="자연 속 자연 — 2020, 장지에 채색, 90.9 × 60.6 cm, 소장됨 — 크게 보기">
   <img src="img/57_jayeonjayeon90.jpg" width="900" height="900" alt="자연 속 자연 — 2020, 장지에 채색, 90.9 × 60.6 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">자연 속 자연</p>
     <p class="sold-meta">2020 · 90.9 × 60.6 cm</p>
     <p class="sold-note">2023.2 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/223030470566" target="_blank" rel="noopener noreferrer" aria-label="자연 속 자연 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="43" data-year="2022" data-group="~2022" data-title="Yellow rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222928263864" data-sold="1" data-collected="2022.11 전시 중 판매" aria-label="Yellow rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="43" data-year="2022" data-group="~2022" data-title="Yellow rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222928263864" data-sold="1" data-collected="2022.11 전시 중 판매" aria-label="Yellow rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
   <img src="img/44_yellowrest.jpg" width="900" height="1125" alt="Yellow rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">Yellow rest</p>
     <p class="sold-meta">2022 · 40.9 × 31.8 cm</p>
     <p class="sold-note">2022.11 전시 중 판매</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/222928263864" target="_blank" rel="noopener noreferrer" aria-label="Yellow rest 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="44" data-year="2022" data-group="~2022" data-title="rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222928261075" data-sold="1" data-collected="2022.11 전시 중 판매" aria-label="rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="44" data-year="2022" data-group="~2022" data-title="rest" data-size="40.9 × 31.8 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222928261075" data-sold="1" data-collected="2022.11 전시 중 판매" aria-label="rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨 — 크게 보기">
   <img src="img/45_rest2022.jpg" width="900" height="900" alt="rest — 2022, 장지에 채색, 40.9 × 31.8 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">rest</p>
     <p class="sold-meta">2022 · 40.9 × 31.8 cm</p>
     <p class="sold-note">2022.11 전시 중 판매</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/222928261075" target="_blank" rel="noopener noreferrer" aria-label="rest 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="46" data-year="2022" data-group="~2022" data-title="Stay" data-size="116.8 × 91 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/222856127748" data-sold="1" data-collected="2022.8 소장" aria-label="Stay — 2022, 장지에 채색, 116.8 × 91 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="46" data-year="2022" data-group="~2022" data-title="Stay" data-size="116.8 × 91 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/222856127748" data-sold="1" data-collected="2022.8 소장" aria-label="Stay — 2022, 장지에 채색, 116.8 × 91 cm, 소장됨 — 크게 보기">
   <img src="img/47_stay.jpg" width="900" height="1122" alt="Stay — 2022, 장지에 채색, 116.8 × 91 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">Stay</p>
     <p class="sold-meta">2022 · 116.8 × 91 cm</p>
     <p class="sold-note">2022.8 소장</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/222856127748" target="_blank" rel="noopener noreferrer" aria-label="Stay 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="60" data-year="2019" data-group="~2022" data-title="두 가지의 모습" data-size="27.3 × 22 cm" data-material="장지에 채색" data-desc="현실을 살다 보면 정말 다양한 사람을 만나게 된다. 그 사람들 속 인간관계는 자연스러울 수도 있고, 인위적이면서 부자연스러운 관계가 이어지기도 한다. 편한 관계, 필요함으로써 만들어지는 관계. 두 개의 의자, 두 마리의 물고기는 우리의 모습과 같은 것 같다. 자연스러우면서도 부자연스러운 우리 사회의 현대인들의 모습처럼, 어쩔 수 없는 관계 유지로 살아가는 현대인의 모습을 나타낸 것이다. — 네이버 2019 그라폴리오 회화 부분 당선작." data-post="https://blog.naver.com/jnk5955/221570392655" data-sold="1" data-collected="소장 · Sold out" aria-label="두 가지의 모습 — 2019, 장지에 채색, 27.3 × 22 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="60" data-year="2019" data-group="~2022" data-title="두 가지의 모습" data-size="27.3 × 22 cm" data-material="장지에 채색" data-desc="현실을 살다 보면 정말 다양한 사람을 만나게 된다. 그 사람들 속 인간관계는 자연스러울 수도 있고, 인위적이면서 부자연스러운 관계가 이어지기도 한다. 편한 관계, 필요함으로써 만들어지는 관계. 두 개의 의자, 두 마리의 물고기는 우리의 모습과 같은 것 같다. 자연스러우면서도 부자연스러운 우리 사회의 현대인들의 모습처럼, 어쩔 수 없는 관계 유지로 살아가는 현대인의 모습을 나타낸 것이다. — 네이버 2019 그라폴리오 회화 부분 당선작." data-post="https://m.blog.naver.com/jnk5955/221570392655" data-sold="1" data-collected="소장 · Sold out" aria-label="두 가지의 모습 — 2019, 장지에 채색, 27.3 × 22 cm, 소장됨 — 크게 보기">
   <img src="img/60_dugajimoseup.jpg" width="900" height="714" alt="두 가지의 모습 — 2019, 장지에 채색, 27.3 × 22 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">두 가지의 모습</p>
     <p class="sold-meta">2019 · 27.3 × 22 cm</p>
     <p class="sold-note">소장 · Sold out</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/221570392655" target="_blank" rel="noopener noreferrer" aria-label="두 가지의 모습 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
 <article class="sold-item">
-<button class="plate" type="button" data-id="76" data-year="2017" data-group="~2022" data-title="틀" data-size="118.8 × 80 cm" data-material="장지에 채색" data-post="https://blog.naver.com/jnk5955/221347274857" data-sold="1" data-collected="소장 · Sold out" aria-label="틀 — 2017, 장지에 채색, 118.8 × 80 cm, 소장됨 — 크게 보기">
+<button class="plate" type="button" data-id="76" data-year="2017" data-group="~2022" data-title="틀" data-size="118.8 × 80 cm" data-material="장지에 채색" data-post="https://m.blog.naver.com/jnk5955/221347274857" data-sold="1" data-collected="소장 · Sold out" aria-label="틀 — 2017, 장지에 채색, 118.8 × 80 cm, 소장됨 — 크게 보기">
   <img src="img/76_teul2017.jpg" width="966" height="658" alt="틀 — 2017, 장지에 채색, 118.8 × 80 cm, 소장됨" loading="lazy" decoding="async">
 </button>
   <div class="sold-cap">
     <p class="sold-title">틀</p>
     <p class="sold-meta">2017 · 118.8 × 80 cm</p>
     <p class="sold-note">소장 · Sold out</p>
+    <a class="sold-post-link" href="https://m.blog.naver.com/jnk5955/221347274857" target="_blank" rel="noopener noreferrer" aria-label="틀 블로그 판매 소식 보기">블로그 원문 보기 ↗</a>
   </div>
 </article>
       </div>
@@ -1554,14 +1657,14 @@ html.lb-open, html.lb-open body { overflow: hidden; }
     <p class="sl-title">for a rest 1, 2</p>
     <p class="sl-meta">2022 · 25 × 18 cm (각) · 두 점 모두 솔드아웃</p>
   </div>
-  <a href="https://blog.naver.com/jnk5955/222983872155" target="_blank" rel="noopener" aria-label="for a rest 1, 2 블로그 글 보기">블로그 글 보기</a>
+  <a href="https://m.blog.naver.com/jnk5955/222983872155" target="_blank" rel="noopener noreferrer" aria-label="for a rest 1, 2 블로그 원문 보기">블로그 원문 보기 ↗</a>
 </li>
 <li>
   <div class="sl-main">
     <p class="sl-title">자연이 말해주는 것들</p>
     <p class="sl-meta">2022 · 장지에 채색 · 소장</p>
   </div>
-  <a href="https://blog.naver.com/jnk5955/222839363145" target="_blank" rel="noopener" aria-label="자연이 말해주는 것들 블로그 글 보기">블로그 글 보기</a>
+  <a href="https://m.blog.naver.com/jnk5955/222839363145" target="_blank" rel="noopener noreferrer" aria-label="자연이 말해주는 것들 블로그 원문 보기">블로그 원문 보기 ↗</a>
 </li>
         </ul>
       </div>
@@ -1926,7 +2029,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
         <a class="crow" href="https://instagram.com/j.art5955" target="_blank" rel="noopener">
           <span class="crow-main"><span class="cl">인스타그램</span><span class="cv2">@j.art5955<small>작업 소식과 신작</small></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
-        <a class="crow" href="https://blog.naver.com/jnk5955" target="_blank" rel="noopener">
+        <a class="crow" href="https://m.blog.naver.com/jnk5955" target="_blank" rel="noopener">
           <span class="crow-main"><span class="cl">네이버 블로그</span><span class="cv2">김지니 작가의 블로그<small>작품 아카이브와 전시 소식</small></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a class="crow" href="https://www.opengallery.co.kr/artist/A1200/" target="_blank" rel="noopener">
@@ -1978,8 +2081,9 @@ html.lb-open, html.lb-open body { overflow: hidden; }
         <div class="lb-actions">
           <a class="btn btn-solid" id="lb-mail" href="mailto:uknow5955@hanmail.net">이메일 문의</a>
           <a class="btn btn-line" id="lb-prompt" href="prompt:김지니 작가 홈페이지에서 본 작품에 대해 문의하고 싶어.">Pickle에게 묻기</a>
-          <a class="lb-post" id="lb-post" href="https://blog.naver.com/jnk5955" target="_blank" rel="noopener" hidden>블로그 글 보기</a>
+          <a class="lb-post" id="lb-post" href="https://m.blog.naver.com/jnk5955" target="_blank" rel="noopener noreferrer" hidden>블로그 글 보기</a>
         </div>
+        <p class="lb-post-url" id="lb-post-url" hidden></p>
       </div>
     </div>
   </div>
@@ -2016,6 +2120,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   var lbMail = document.getElementById('lb-mail');
   var lbPrompt = document.getElementById('lb-prompt');
   var lbPost = document.getElementById('lb-post');
+  var lbPostUrl = document.getElementById('lb-post-url');
   var lbClose = lb.querySelector('.lb-close');
   var lbPrev = lb.querySelector('.lb-prev');
   var lbNext = lb.querySelector('.lb-next');
@@ -2055,13 +2160,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
       lbMail.hidden = true;
       if (lbPrompt) lbPrompt.hidden = true;
       lbPost.textContent = '블로그 원문 보기';
-      if (d.post) {
-        lbPost.href = d.post;
-        lbPost.hidden = false;
-      } else {
-        lbPost.hidden = true;
-        lbPost.removeAttribute('href');
-      }
+      setPost(d.post);
       lbPrev.setAttribute('aria-label', '이전 전시');
       lbNext.setAttribute('aria-label', '다음 전시');
     } else {
@@ -2078,14 +2177,8 @@ html.lb-open, html.lb-open body { overflow: hidden; }
         lbDesc.hidden = true;
       }
 
-      if (d.post) {
-        lbPost.href = d.post;
-        lbPost.hidden = false;
-      } else {
-        lbPost.hidden = true;
-        lbPost.removeAttribute('href');
-      }
       lbPost.textContent = '블로그 글 보기';
+      setPost(d.post);
       lbMail.hidden = false;
       if (lbPrompt) lbPrompt.hidden = false;
 
@@ -2147,6 +2240,48 @@ html.lb-open, html.lb-open body { overflow: hidden; }
     p.addEventListener('click', function () {
       openLb(p, exhCards, 'exh');
     });
+  });
+
+  // 블로그 원문 링크는 카드 아래 정적 <a href> 로도 열린다.
+  // 미니앱(!IS_WEB)에서는 라이트박스 안 동적 href 가 열리지 않으므로,
+  // 카드 아래 고정 링크로 안내(토스트)하고 원문 주소를 함께 보여 준다.
+  function hasCardPostLink(el) {
+    if (mode === 'exh') return true;
+    try { return !!(el && el.closest && el.closest('.sold-item')); } catch (err) { return false; }
+  }
+
+  function setPost(url) {
+    var el = visible[cur];
+    if (url) {
+      lbPost.setAttribute('href', url);
+      lbPost.hidden = false;
+    } else {
+      lbPost.hidden = true;
+      lbPost.removeAttribute('href');
+    }
+    lbPost.setAttribute('data-card-link', (url && hasCardPostLink(el)) ? '1' : '0');
+    if (lbPostUrl) {
+      if (url && !IS_WEB) {
+        lbPostUrl.textContent = '원문 주소 · ' + url;
+        lbPostUrl.hidden = false;
+      } else {
+        lbPostUrl.textContent = '';
+        lbPostUrl.hidden = true;
+      }
+    }
+  }
+
+  lbPost.addEventListener('click', function (e) {
+    if (IS_WEB) return;
+    var url = lbPost.getAttribute('href');
+    if (!url) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (lbPost.getAttribute('data-card-link') === '1') {
+      showToast("카드 아래 '블로그 원문 보기'를 누르시면 바로 열려요");
+    } else {
+      showToast('원문 주소를 아래에 표시했어요 · ' + url.replace(/^https?:\/\//, ''));
+    }
   });
 
   lbClose.addEventListener('click', closeLb);
