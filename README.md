@@ -18,6 +18,12 @@
 | `robots.txt` | 검색 로봇 허용 및 사이트맵 위치 |
 | `sitemap.xml` | 검색엔진 제출용 사이트맵 |
 
+## 빌드 결과물 두 가지 (`tmp_build/build_site.py`)
+
+- **`artist-site/`** — 공개 웹(GitHub Pages) 배포용. 전시 사진은 `img/exh/exh-01.jpg`~`exh-17.jpg` 파일로 lazy 로드.
+- **`miniapp-site/`** — Pickle 미니앱(`4cda7e67-196a-43a5-997a-540b05120f09`) 업데이트용. 미니앱은 한 폴더에서 이미지 등 파일을 80개까지만 받아(작품 77장 + 전시 17장 = 94개 초과) 전시 사진이 잘리므로, 같은 빌드가 전시 사진 17장을 data URI로 인라인한 `miniapp-site/index.html`과 작품 이미지 77장(`miniapp-site/img/`)을 자동 생성한다.
+  - 미니앱 업데이트: `mini-app list`로 `seen` 확인 → `mini-app update 4cda7e67-196a-43a5-997a-540b05120f09 --file miniapp-site/index.html --seen <seen>`
+
 ## 검색엔진 등록
 
 - 네이버 서치어드바이저: https://searchadvisor.naver.com
