@@ -105,6 +105,11 @@ a{color:inherit}
 .opt:active .opt-box{transform:scale(.995);}
 .class-list.invalid .opt-box{border-color:#DCAD9D;}
 .tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:700;color:#7A4D12;background:linear-gradient(180deg,#F7E8C9,#F0DCB2);border:1px solid #E3C992;white-space:nowrap;letter-spacing:.01em;}
+.tag.weekend{color:#1E4A3B;background:linear-gradient(180deg,#E7F1EA,#D6E7DC);border-color:#B9D4C4;}
+.rule-note{display:flex;align-items:flex-start;gap:7px;margin:11px 0 0;padding:10px 12px;border-radius:12px;background:#FBF4E4;border:1px solid #EAD9B6;color:#5B4724;font-size:12.8px;font-weight:600;line-height:1.5;letter-spacing:-.005em;word-break:keep-all;}
+.rule-note.top{margin:0 0 11px;}
+.rule-note svg{flex:none;width:15px;height:15px;margin-top:2px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.rule-note b{color:var(--green);font-weight:800;}
 
 /* ---------- segmented (people) ---------- */
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
@@ -257,21 +262,11 @@ a{color:inherit}
         </div>
         <div class="class-list" id="classList" role="radiogroup" aria-labelledby="secClass" aria-describedby="err-cls">
           <label class="opt">
-            <input type="radio" name="cls" value="obong">
-            <span class="opt-box">
-              <span class="opt-mark" aria-hidden="true"></span>
-              <span class="opt-text">
-                <span class="opt-top"><span class="opt-name">복주머니 속 오봉도 원데이</span><span class="tag">오픈 특가</span></span>
-                <span class="opt-meta"><span class="ph">2.5시간 ·</span> <span class="ph">정가 <s>52,000원</s> →</span> <strong class="ph">오픈 특가 47,000원</strong></span>
-              </span>
-            </span>
-          </label>
-          <label class="opt">
             <input type="radio" name="cls" value="oneday">
             <span class="opt-box">
               <span class="opt-mark" aria-hidden="true"></span>
               <span class="opt-text">
-                <span class="opt-top"><span class="opt-name">원데이 클래스</span></span>
+                <span class="opt-top"><span class="opt-name">원데이 클래스</span><span class="tag weekend">평일 · 주말(토·일) 가능</span></span>
                 <span class="opt-meta"><span class="ph">아크릴 · 민화 · 색연필 중 선택 ·</span> <span class="ph">2~2.5시간 ·</span> <span class="ph">40,000원</span></span>
               </span>
             </span>
@@ -281,7 +276,7 @@ a{color:inherit}
             <span class="opt-box">
               <span class="opt-mark" aria-hidden="true"></span>
               <span class="opt-text">
-                <span class="opt-top"><span class="opt-name">정규반</span></span>
+                <span class="opt-top"><span class="opt-name">정규반</span><span class="tag">평일 진행</span></span>
                 <span class="opt-meta"><span class="ph">월 4회 · 주 1회 ·</span> <span class="ph">색연필·오일파스텔 12만 ·</span> <span class="ph">아크릴 13만 ·</span> <span class="ph">민화 14만</span></span>
               </span>
             </span>
@@ -291,13 +286,17 @@ a{color:inherit}
             <span class="opt-box">
               <span class="opt-mark" aria-hidden="true"></span>
               <span class="opt-text">
-                <span class="opt-top"><span class="opt-name">2027 수업 수요조사·상담</span></span>
+                <span class="opt-top"><span class="opt-name">수업 상담·문의</span></span>
                 <span class="opt-meta"><span class="ph">궁금한 수업 먼저 문의 ·</span> <span class="ph">희망 시간 편하게 상담</span></span>
               </span>
             </span>
           </label>
         </div>
         <p class="err" id="err-cls" hidden></p>
+        <p class="rule-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>평일 진행 · <b>주말(토·일)은 원데이 클래스만 가능해요</b></span>
+        </p>
       </section>
 
       <!-- 02 인원 -->
@@ -322,6 +321,10 @@ a{color:inherit}
           <h2 id="secWhen">희망 요일 · 시간대</h2>
           <span class="sub">복수 선택 가능</span>
         </div>
+        <p class="rule-note top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span><b>토·일은 원데이 클래스만 예약할 수 있어요.</b></span>
+        </p>
         <div class="chips" role="group" aria-label="희망 요일 및 시간대 (복수 선택 가능)">
           <label class="chip"><input type="checkbox" name="slot" value="평일 오전"><span class="chip-box">평일 오전</span></label>
           <label class="chip"><input type="checkbox" name="slot" value="평일 오후"><span class="chip-box">평일 오후</span></label>
@@ -415,10 +418,9 @@ a{color:inherit}
   var PHONE_RAW = '01063775957';
 
   var CLASS_INFO = {
-    obong:   '복주머니 속 오봉도 원데이 (2.5시간 · 오픈 특가 47,000원)',
     oneday:  '원데이 클래스 (아크릴/민화/색연필 · 2~2.5시간 · 40,000원)',
     regular: '정규반 (월 4회)',
-    consult: '2027 수업 수요조사·상담'
+    consult: '수업 상담·문의'
   };
 
   function $(sel, root){ return (root || document).querySelector(sel); }
