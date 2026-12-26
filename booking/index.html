@@ -129,6 +129,12 @@ a{color:inherit}
 .chip input:checked + .chip-box{background:var(--green);border-color:var(--green);color:#FAF6EC;box-shadow:0 4px 10px rgba(30,63,51,.18);}
 .chip input:checked + .chip-box::before{content:"✓";border-color:#E5D3AC;color:#F3E6C8;font-weight:800;}
 .chip input:focus-visible + .chip-box{outline:2px solid var(--gold);outline-offset:2px;}
+.chip-box .chip-time{display:inline-flex;align-items:center;line-height:1.2;}
+.chip.disabled{cursor:not-allowed;}
+.chip.disabled .chip-box{background:#F4F0E7;border-style:dashed;border-color:#D9CFBC;color:#9A9E97;box-shadow:none;}
+.chip.disabled .chip-box::before{border-color:#D8CFBD;background:#EFEAE0;}
+.chip.disabled .chip-time{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#B9B3A5;}
+.chip.disabled:active .chip-box{transform:none;}
 
 /* ---------- timetable summary ---------- */
 .tt{margin:0 0 13px;border:1px solid #DECDA9;border-radius:15px;background:#FCF8EE;overflow:hidden;}
@@ -149,10 +155,28 @@ a{color:inherit}
 .tt-day{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-top:2px;font-size:13px;font-weight:800;color:var(--green);line-height:1.3;letter-spacing:-.01em;white-space:nowrap;}
 .tt-day .oneday{display:inline-flex;align-items:center;height:15px;padding:0 5px;border-radius:999px;background:#F6E4BE;border:1px solid #E5C98E;color:#8A5A18;font-size:8.5px;font-weight:800;letter-spacing:-.02em;line-height:1;}
 .tt-times{display:flex;flex-wrap:wrap;gap:4px 5px;}
-.tt-time{display:inline-flex;align-items:center;min-height:23px;padding:1px 7px;border-radius:7px;background:#FFFDF8;border:1px solid #E3D3B2;font-size:11.5px;font-weight:700;color:#3A4B43;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.tt-time{display:inline-flex;align-items:center;gap:5px;min-height:23px;padding:1px 7px;border-radius:7px;background:#FFFDF8;border:1px solid #E3D3B2;font-size:11.5px;font-weight:700;color:#3A4B43;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
 .tt-row.wknd .tt-time{background:#F8F0E0;border-color:#DCC497;color:#5C4520;}
 .tt-foot{margin:6px 0 0;padding-top:8px;border-top:1px solid #E9DDC6;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#6C6553;line-height:1.4;letter-spacing:-.005em;word-break:keep-all;}
 .tt-foot::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold);}
+
+/* ---------- live seats (Google Sheet) ---------- */
+.tt-live{display:flex;align-items:center;gap:6px;margin:2px 0 7px;padding:0 1px;font-size:11px;font-weight:700;color:var(--green-2);letter-spacing:-.005em;line-height:1.4;}
+.tt-live-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold);animation:ttPulse 1.4s ease-out infinite;}
+.tt-live[data-state="ok"]{color:#2A5445;}
+.tt-live[data-state="ok"] .tt-live-dot{background:#2E7D5B;border-color:#256A4C;animation:none;box-shadow:0 0 0 3px rgba(46,125,91,.15);}
+.tt-live[data-state="fail"]{display:none;}
+@keyframes ttPulse{0%{box-shadow:0 0 0 0 rgba(138,109,70,.38);}70%{box-shadow:0 0 0 6px rgba(138,109,70,0);}100%{box-shadow:0 0 0 0 rgba(138,109,70,0);}}
+.seat{display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 6px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none;border:1px solid transparent;}
+.seat.ok{background:#E9F1EB;color:#245A43;border-color:#C2D7C9;}
+.seat.two{background:#FBF2DC;color:#71571F;border-color:#E6D1A2;}
+.seat.one{background:linear-gradient(180deg,#FCE2C0,#F6C98F);color:#8A4508;border-color:#E5A04D;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);}
+.seat.full{background:#F9DFD8;color:#9B2C1B;border-color:#E1A697;}
+.tt-time .seat{height:16px;padding:0 5px;font-size:9px;}
+.tt-time.is-full,.tt-row.wknd .tt-time.is-full{background:#FAEEEB;border-color:#E6C2B9;}
+.tt-time.is-full .tt-time-txt{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#C79E93;color:#8F8A80;}
+.tt-row.wknd .tt-time.is-full .tt-time-txt{color:#907D68;}
+.tt-time.is-one,.tt-row.wknd .tt-time.is-one{background:#FFF6E6;border-color:#E7B878;}
 
 /* ---------- day & time chips ---------- */
 .day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
@@ -178,6 +202,8 @@ a{color:inherit}
 .d-pill{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:26px;padding:0 8px;border-radius:8px;background:var(--green);color:#FBF7EC;font-size:13px;font-weight:800;line-height:1;box-shadow:0 3px 7px rgba(30,63,51,.18);}
 .tslot-cap{font-size:12px;font-weight:700;color:var(--gold-ink);letter-spacing:-.005em;}
 .tslot-cap b{color:var(--green);font-weight:800;}
+.tslot-cap .cap-full{margin-left:6px;font-size:11px;font-weight:800;color:#9B2C1B;letter-spacing:-.01em;}
+.tslot-alldone{margin:2px 0 0;padding:10px 12px;border:1.5px dashed #E1B7AB;border-radius:12px;background:#FCF3F0;font-size:12.5px;font-weight:700;color:#8E3A2A;text-align:center;line-height:1.5;letter-spacing:-.005em;word-break:keep-all;}
 .tslot .chips{gap:6px;}
 .tslot .chip-box{min-height:40px;padding:0 12px 0 10px;font-size:13.5px;font-variant-numeric:tabular-nums;background:#FFFEFB;}
 .when-field.mini{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
@@ -282,7 +308,7 @@ a{color:inherit}
   .hero-eyebrow .ln{width:16px;}
 }
 @media (prefers-reduced-motion:reduce){
-  *{transition:none !important;scroll-behavior:auto !important;}
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
 }
 </style>
 </head>
@@ -387,6 +413,7 @@ a{color:inherit}
             <svg class="tt-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div class="tt-body">
+            <p class="tt-live" id="ttLive" data-state="loading" aria-live="polite"><span class="tt-live-dot" aria-hidden="true"></span><span class="tt-live-text" id="ttLiveText">실시간 잔여석 연동 중</span></p>
             <ul class="tt-list" id="ttList"></ul>
             <p class="tt-foot">표에 없는 시간은 아래 직접 입력란에 적어 주세요</p>
           </div>
@@ -532,6 +559,257 @@ a{color:inherit}
   var errCls = $('#err-cls'), errName = $('#err-name'), errPhone = $('#err-phone');
   var dayHint = $('#dayHint'), dayGrid = $('#dayGrid'), tslots = $('#tslots'), tslotsEmpty = $('#tslotsEmpty');
 
+  /* =========================================================
+     실시간 잔여석 — 'j.painting 잔여석 관리' Google Sheet (공개 뷰어)
+     · gviz JSONP(script 태그) 우선, 실패 시 fetch 폴백
+       (gviz 응답에 CORS 허용 헤더가 없어 fetch 단독은 브라우저에서 막힘)
+     · 매칭 키: 공백을 모두 제거한 '월|14:30-16:30'
+     ========================================================= */
+  var SEAT_SHEET_ID = '15Pphd4uGDpgvuScrMRoU_CSM4VoU3RhzVvQf-4waOD8';
+  var SEAT_SHEET_NAME = '잔여석';
+  var SEATS = null;      /* { '월|14:30-16:30': { rem: 3, state: '잔여 3석', kind: '정규·원데이' } } */
+  var SEAT_STAMP = '';   /* 'HH:MM' */
+  var seatSeq = 0, jsonpSeq = 0, seatBusy = false, seatLastAt = 0;
+
+  function normKey(v){ return String(v == null ? '' : v).replace(/\s+/g, ''); }
+  function dayKey(v){ return normKey(v).replace(/요일$/, ''); }
+  function seatKey(day, time){ return dayKey(day) + '|' + normKey(time); }
+  function seatOf(day, time){ return SEATS ? (SEATS[seatKey(day, time)] || null) : null; }
+  function seatCls(rem){ return rem <= 0 ? 'full' : rem === 1 ? 'one' : rem === 2 ? 'two' : 'ok'; }
+  function seatText(rem, short){
+    if (rem <= 0) return '마감';
+    return short ? (rem + '석') : ('잔여 ' + rem + '석');
+  }
+  function numVal(v){
+    if (v === null || v === undefined || v === '') return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
+  }
+
+  /* gviz table → { '요일|시간': {rem, state, kind} } (컬럼은 라벨 우선, 없으면 A~H 순서) */
+  function parseSeatTable(payload){
+    var table = payload && payload.table;
+    if (!table || !table.rows) return null;
+    var labels = (table.cols || []).map(function(c){ return normKey(c && c.label); });
+    function col(label, fallback){ var i = labels.indexOf(label); return i >= 0 ? i : fallback; }
+    var iDay = col('요일', 0), iTime = col('시간', 1), iKind = col('구분', 2), iCap = col('정원', 3),
+        iBooked = col('예약인원', 4), iRem = col('잔여석', 5), iState = col('상태', 6);
+    var map = {}, count = 0;
+    table.rows.forEach(function(r){
+      var cells = (r && r.c) || [];
+      function v(i){ return cells[i] && cells[i].v !== undefined ? cells[i].v : null; }
+      var day = dayKey(v(iDay));
+      var time = normKey(v(iTime));
+      if (!day || !time || !/^[월화수목금토일]$/.test(day)) return;
+      var rem = numVal(v(iRem));
+      if (rem === null){
+        var cap = numVal(v(iCap));
+        if (cap !== null) rem = cap - (numVal(v(iBooked)) || 0);
+      }
+      var state = normKey(v(iState));
+      if (/마감|만석|full/i.test(state)) rem = 0;
+      if (rem === null && state){
+        var sm = state.match(/(\d+)\s*석/);
+        if (sm) rem = Number(sm[1]);
+      }
+      if (rem === null) return;
+      map[day + '|' + time] = { rem: Math.max(0, Math.floor(rem)), state: state, kind: normKey(v(iKind)) };
+      count++;
+    });
+    return count ? map : null;
+  }
+
+  function parseGvizText(text){
+    if (!text) return null;
+    var s = String(text);
+    var i = s.indexOf('{'), j = s.lastIndexOf('}');
+    if (i < 0 || j <= i) return null;
+    try { return JSON.parse(s.slice(i, j + 1)); } catch (e){ return null; }
+  }
+
+  function seatUrl(responseHandler){
+    var u = 'https://docs.google.com/spreadsheets/d/' + SEAT_SHEET_ID + '/gviz/tq?tqx=out:json';
+    if (responseHandler) u += ';responseHandler:' + responseHandler;
+    u += '&sheet=' + encodeURIComponent(SEAT_SHEET_NAME) + '&_=' + Date.now();
+    return u;
+  }
+
+  function jsonpRequest(url, name, onOk, onErr){
+    var s = document.createElement('script');
+    var settled = false;
+    function cleanup(){
+      if (s.parentNode) s.parentNode.removeChild(s);
+      try { delete window[name]; } catch (e){ window[name] = undefined; }
+    }
+    window[name] = function(payload){
+      if (settled) return;
+      settled = true;
+      cleanup();
+      onOk(payload);
+    };
+    s.onerror = function(){
+      if (settled) return;
+      settled = true;
+      cleanup();
+      onErr();
+    };
+    s.onload = function(){
+      /* 스크립트는 로드됐는데 핸들러가 안 불린 경우 */
+      setTimeout(function(){
+        if (settled) return;
+        settled = true;
+        cleanup();
+        onErr();
+      }, 800);
+    };
+    s.async = true;
+    s.src = url;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function timeStamp(d){ return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+  var ttLiveEl = $('#ttLive'), ttLiveTextEl = $('#ttLiveText');
+  function setLive(state){
+    if (!ttLiveEl) return;
+    ttLiveEl.setAttribute('data-state', state);
+    if (ttLiveTextEl && state !== 'fail'){
+      ttLiveTextEl.textContent = state === 'loading'
+        ? '실시간 잔여석 연동 중'
+        : ('실시간 잔여석 반영됨' + (SEAT_STAMP ? ' · ' + SEAT_STAMP + ' 기준' : ''));
+    }
+  }
+
+  function loadSeats(){
+    if (seatBusy) return;
+    seatBusy = true;
+    var token = ++seatSeq;
+    if (!SEATS) setLive('loading');
+    var finished = false;
+    var guard = setTimeout(function(){ finish(false); }, 9000);
+
+    function finish(ok, payload){
+      if (finished) return;
+      finished = true;
+      clearTimeout(guard);
+      seatBusy = false;
+      seatLastAt = Date.now();
+      if (token !== seatSeq) return;
+      var map = ok ? parseSeatTable(payload) : null;
+      if (map) onSeats(map);
+      else onSeatsFail();
+    }
+
+    var cbName = '__jpSeats' + (++jsonpSeq) + '_' + token;
+    jsonpRequest(seatUrl(cbName), cbName, function(payload){
+      finish(true, payload);
+    }, function(){
+      /* JSONP 스크립트 로드 실패 → 일반 fetch 폴백 (google.visualization.Query.setResponse(...) 파싱) */
+      if (typeof window.fetch !== 'function'){ finish(false); return; }
+      try {
+        window.fetch(seatUrl(null), {cache: 'no-store'}).then(function(res){
+          if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+          return res.text();
+        }).then(function(text){
+          finish(true, parseGvizText(text));
+        }).catch(function(){
+          finish(false);
+        });
+      } catch (e){ finish(false); }
+    });
+  }
+
+  function onSeats(map){
+    var changed = JSON.stringify(map) !== JSON.stringify(SEATS);
+    SEATS = map;
+    SEAT_STAMP = timeStamp(new Date());
+    if (changed) applySeatUI();
+    setLive('ok');
+  }
+
+  function onSeatsFail(){
+    if (SEATS){ setLive('ok'); return; }   /* 이미 받은 잔여석이 있으면 유지 */
+    setLive('fail');                        /* 실패 시 조용히 기본 시간표만 유지 */
+  }
+
+  function applySeatUI(){
+    renderTimetable();
+    updateTimeChips();
+    updateSlotCaps();
+    render();
+  }
+
+  /* 요일별 시간 선택 칩에 배지·마감 비활성 반영 */
+  function updateTimeChips(){
+    var released = [];
+    $$('#tslots label.tchip').forEach(function(lab){
+      var inp = $('input[name="tslot"]', lab);
+      if (!inp) return;
+      var day = inp.getAttribute('data-day');
+      var time = inp.getAttribute('data-time');
+      var box = $('.chip-box', lab);
+      var badge = box ? $('.seat', box) : null;
+      if (!box) return;
+      if (!badge){ badge = mk('span', 'seat'); box.appendChild(badge); }
+      var seat = seatOf(day, time);
+      if (seat){
+        badge.className = 'seat ' + seatCls(seat.rem);
+        badge.textContent = seatText(seat.rem, false);
+        badge.hidden = false;
+      } else {
+        badge.className = 'seat';
+        badge.textContent = '';
+        badge.hidden = true;
+      }
+      var full = !!seat && seat.rem <= 0;
+      if (full){
+        if (inp.checked){ inp.checked = false; released.push(day + ' ' + time); }
+        inp.disabled = true;
+        inp.setAttribute('aria-disabled', 'true');
+        lab.classList.add('disabled');
+      } else {
+        inp.disabled = false;
+        inp.removeAttribute('aria-disabled');
+        lab.classList.remove('disabled');
+      }
+    });
+    if (released.length){
+      showToast('선택했던 시간대가 마감되어 선택이 해제됐어요. 다른 시간을 골라 주세요.', 'warn', 3400);
+    }
+  }
+
+  /* 요일 그룹 머리글: 가능한 시간대 N개 (+ 마감 M개) */
+  function updateSlotCaps(){
+    DAY_ORDER.forEach(function(day){
+      var g = document.getElementById('tslot-' + day);
+      if (!g) return;
+      var total = SCHEDULE[day].length;
+      var fullCount = 0;
+      SCHEDULE[day].forEach(function(t){
+        var s = seatOf(day, t);
+        if (s && s.rem <= 0) fullCount++;
+      });
+      var avail = total - fullCount;
+      var cap = $('.tslot-cap', g);
+      if (cap){
+        cap.innerHTML = (WEEKEND[day] ? '원데이 시간대 ' : '가능한 시간대 ') + '<b>' + avail + '개</b>';
+        if (SEATS && fullCount > 0){
+          var extra = mk('span', 'cap-full', '마감 ' + fullCount + '개');
+          cap.appendChild(extra);
+        }
+      }
+      var done = $('.tslot-alldone', g);
+      var allFull = !!SEATS && total > 0 && fullCount === total;
+      if (allFull && !done){
+        done = mk('p', 'tslot-alldone', '이 요일은 선택할 수 있는 시간대가 모두 마감됐어요. 다른 요일을 골라 주세요.');
+        g.appendChild(done);
+      }
+      if (done) done.hidden = !allFull;
+    });
+  }
+
   function mk(tag, cls, text){
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -539,20 +817,52 @@ a{color:inherit}
     return n;
   }
 
-  /* ---- timetable summary rows ---- */
-  function buildTimetable(){
+  /* ---- timetable summary rows (실시간 잔여석 배지 포함) ---- */
+  function renderTimetable(){
     var list = $('#ttList');
     if (!list) return;
+    list.innerHTML = '';
     TT_ROWS.forEach(function(row){
       var li = mk('li', 'tt-row' + (row.wknd ? ' wknd' : ''));
       var day = mk('span', 'tt-day', row.label);
       if (row.wknd) day.appendChild(mk('span', 'oneday', '원데이'));
       var times = mk('span', 'tt-times');
-      SCHEDULE[row.days[0]].forEach(function(t){ times.appendChild(mk('span', 'tt-time', t)); });
+      SCHEDULE[row.days[0]].forEach(function(t){
+        var cell = mk('span', 'tt-time');
+        cell.appendChild(mk('span', 'tt-time-txt', t));
+        appendSeatBadges(cell, row.days, t);
+        times.appendChild(cell);
+      });
       li.appendChild(day);
       li.appendChild(times);
       list.appendChild(li);
     });
+  }
+
+  /* 요약 시간표 셀: 같은 줄의 요일(월·화) 잔여석이 같으면 배지 1개, 다르면 요일별로 표시 */
+  function appendSeatBadges(cell, days, time){
+    if (!SEATS) return;
+    var found = [];
+    days.forEach(function(d){
+      var s = seatOf(d, time);
+      if (s) found.push({ day: d, seat: s });
+    });
+    if (!found.length) return;
+    var same = found.length === days.length && found.every(function(x){ return x.seat.rem === found[0].seat.rem; });
+    if (same){
+      var rem = found[0].seat.rem;
+      cell.appendChild(mk('span', 'seat ' + seatCls(rem), seatText(rem, false)));
+      if (rem <= 0) cell.classList.add('is-full');
+      else if (rem === 1) cell.classList.add('is-one');
+    } else {
+      found.forEach(function(x){
+        var r = x.seat.rem;
+        var txt = days.length > 1 ? (x.day + ' ' + seatText(r, r > 0)) : seatText(r, false);
+        cell.appendChild(mk('span', 'seat ' + seatCls(r), txt));
+      });
+      if (found.every(function(x){ return x.seat.rem <= 0; })) cell.classList.add('is-full');
+      else if (found.some(function(x){ return x.seat.rem === 1; })) cell.classList.add('is-one');
+    }
   }
 
   /* ---- per-day time chip groups (hidden until day is chosen) ---- */
@@ -579,7 +889,12 @@ a{color:inherit}
         inp.setAttribute('data-day', day);
         inp.setAttribute('data-time', time);
         lab.appendChild(inp);
-        lab.appendChild(mk('span', 'chip-box', time));
+        var box = mk('span', 'chip-box');
+        box.appendChild(mk('span', 'chip-time', time));
+        var badge = mk('span', 'seat');
+        badge.hidden = true;
+        box.appendChild(badge);
+        lab.appendChild(box);
         chips.appendChild(lab);
       });
       g.appendChild(chips);
@@ -905,11 +1220,35 @@ a{color:inherit}
     });
   }
 
-  buildTimetable();
+  /* ---- 마감된 시간대 칩: 클릭 시 안내 토스트, 선택 불가 ---- */
+  if (tslots){
+    tslots.addEventListener('click', function(e){
+      var node = e.target;
+      while (node && node !== tslots && !(node.classList && node.classList.contains('tchip'))) node = node.parentNode;
+      if (node && node !== tslots && node.classList.contains('disabled')){
+        e.preventDefault();
+        showToast('마감된 시간대예요. 다른 시간을 골라 주세요.', 'warn', 2800);
+      }
+    });
+  }
+
+  renderTimetable();
   buildTimeGroups();
   applyClassRules();
   syncTimeGroups();
+  updateSlotCaps();
   render();
+  loadSeats();
+
+  /* 잔여석 자동 새로고침 — 탭으로 돌아오거나 90초마다 (마지막 요청 후 45초 이상 지났을 때만) */
+  function maybeRefreshSeats(){
+    if (document.hidden) return;
+    if (Date.now() - seatLastAt < 45000) return;
+    loadSeats();
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) maybeRefreshSeats(); });
+  window.addEventListener('focus', maybeRefreshSeats);
+  setInterval(function(){ if (!document.hidden) maybeRefreshSeats(); }, 90000);
 
   /* exposed for QA only */
   window.__jpaintingBooking = {
@@ -918,7 +1257,11 @@ a{color:inherit}
     getSmsHref: function(){ return smsHref(buildMessage(readState())); },
     SCHEDULE: SCHEDULE,
     DAY_ORDER: DAY_ORDER,
-    isIOS: isIOS
+    isIOS: isIOS,
+    getSeats: function(){ return SEATS; },
+    seatKey: seatKey,
+    refreshSeats: function(){ seatLastAt = 0; loadSeats(); },
+    seatSource: 'gviz-jsonp'
   };
 })();
 </script>
