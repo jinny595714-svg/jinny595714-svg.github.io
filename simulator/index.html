@@ -242,22 +242,45 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-color-scheme: dark) { .tinyhint button { color: #12201A; } }
 
 /* ---------- 저장 줄 ---------- */
-.savebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; min-width: 0; }
+.savebar { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; margin-top: 10px; flex-wrap: wrap; min-width: 0; }
 .combo { flex: 1 1 170px; min-width: 0; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.45; letter-spacing: -0.02em; }
 .combo b { color: var(--ink); font-weight: 600; }
+.saveactions { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .save { flex: 0 0 auto; }
 .pbtn {
   min-height: 46px; padding: 0 18px; border-radius: 12px; border: 0;
   background: var(--green); color: #F7F4EC; font-weight: 600; font-size: 0.94rem; letter-spacing: -0.01em;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
-  box-shadow: 0 6px 16px rgba(30, 63, 51, .24); transition: transform .1s ease, background .2s ease;
+  box-shadow: 0 6px 16px rgba(30, 63, 51, .24); transition: transform .1s ease, background .2s ease, opacity .2s ease;
 }
 .pbtn:active { transform: translateY(1px) scale(0.99); background: var(--green-2); }
 .pbtn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.pbtn:disabled { cursor: progress; opacity: .82; box-shadow: 0 3px 10px rgba(30, 63, 51, .16); transform: none; }
+.pbtn:disabled:active { transform: none; background: var(--green); }
+/* 저장 준비 중 — 화살표 아이콘 자리에 작은 회전 표시 */
+.pbtn.is-busy svg { display: none; }
+.pbtn.is-busy::before {
+  content: ''; width: 16px; height: 16px; flex: 0 0 auto; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: pspin .8s linear infinite;
+}
+@keyframes pspin { to { transform: rotate(360deg); } }
+/* 보조 버튼 — 이 조합 링크 복사 */
+.gbtn {
+  min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink-soft); font-weight: 600; font-size: 0.86rem; letter-spacing: -0.02em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .1s ease;
+}
+.gbtn:active { transform: scale(0.98); background: var(--paper-2); }
+.gbtn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+@media (max-width: 520px) {
+  .saveactions { width: 100%; }
+  .saveactions .pbtn, .saveactions .gbtn { flex: 1 1 auto; }
+}
 @media (prefers-color-scheme: dark) {
   .pbtn { color: #12201A; }
 }
-.status { flex: 1 1 100%; min-height: 0; font-size: 0.8rem; color: var(--muted); letter-spacing: -0.02em; }
+.status { flex: 1 1 100%; min-height: 0; font-size: 0.8rem; color: var(--muted); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .status:empty { display: none; }
 
 /* ---------- 패널 공통 ---------- */
@@ -268,6 +291,8 @@ h1, h2, h3, p { margin: 0; }
 .ctl { padding: 11px 12px 13px; margin-top: 10px; }
 .ctl-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
 .ctl-h small { font-weight: 500; font-size: 0.74rem; color: var(--muted); letter-spacing: -0.01em; }
+.rowlabel { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 10px 2px 5px; font-size: 0.8rem; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
+.rowlabel small { font-weight: 500; font-size: 0.72rem; color: var(--muted); letter-spacing: -0.02em; }
 
 .seg { display: flex; gap: 6px; }
 .seg button {
@@ -421,6 +446,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+  .pbtn.is-busy::before { animation: none !important; }
 }
 </style>
 </head>
@@ -460,10 +486,16 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 
   <div class="savebar">
     <p class="combo" id="combo" aria-live="polite"></p>
-    <button class="pbtn save" id="saveBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-      이 조합 이미지로 저장
-    </button>
+    <div class="saveactions">
+      <button class="pbtn save" id="saveBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+        <span id="saveLabel">이 조합 이미지로 저장</span>
+      </button>
+      <button class="gbtn" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.2 4.2 0 0 0 6 .4l2.6-2.6a4.2 4.2 0 0 0-6-6L11.3 6.6"/><path d="M14 10.5a4.2 4.2 0 0 0-6-.4l-2.6 2.6a4.2 4.2 0 0 0 6 6l1.3-1.3"/></svg>
+        이 조합 링크 복사
+      </button>
+    </div>
     <p class="status" id="status" role="status"></p>
   </div>
 
@@ -506,10 +538,16 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 
     <div class="ctl">
       <h2 class="ctl-h">위치 <small>벽에서 좌우로 드래그해도 움직여요</small></h2>
-      <div class="seg" id="posSeg" role="group" aria-label="벽면 내 위치">
+      <div class="seg" id="posSeg" role="group" aria-label="벽면 내 좌우 위치">
         <button type="button" data-pos="0" aria-pressed="false">좌</button>
         <button type="button" data-pos="0.5" aria-pressed="true">중앙</button>
         <button type="button" data-pos="1" aria-pressed="false">우</button>
+      </div>
+      <p class="rowlabel">높이 <small>벽면 안전 영역 안에서만 움직여요</small></p>
+      <div class="seg" id="posYSeg" role="group" aria-label="벽면 내 높이 위치">
+        <button type="button" data-posy="0" aria-pressed="false">위</button>
+        <button type="button" data-posy="0.5" aria-pressed="true">중앙</button>
+        <button type="button" data-posy="1" aria-pressed="false">아래</button>
       </div>
     </div>
 
@@ -682,8 +720,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   WORKS.forEach(function (w) { WORK_BY[w.id] = w; });
 
   /* v3에서 저장 키를 새로 시작 — 첫 화면은 식물 가득한 베란다 · 슬림 화이트 · 비밀정원 · 원본 벽 · 전체 컷 */
-  var LS = { room: 'spaceSim.v3.room', work: 'spaceSim.v3.work', frame: 'spaceSim.v3.frame', scale: 'spaceSim.v3.scale', posX: 'spaceSim.v3.posX', wall: 'spaceSim.v3.wall', view: 'spaceSim.v3.view' };
-  var state = { room: 'veranda', work: '01', frame: 'white', scale: 1, posX: 0.5, wall: 'orig', view: 'full' };
+  var LS = { room: 'spaceSim.v3.room', work: 'spaceSim.v3.work', frame: 'spaceSim.v3.frame', scale: 'spaceSim.v3.scale', posX: 'spaceSim.v3.posX', posY: 'spaceSim.v3.posY', wall: 'spaceSim.v3.wall', view: 'spaceSim.v3.view' };
+  var state = { room: 'veranda', work: '01', frame: 'white', scale: 1, posX: 0.5, posY: 0.5, wall: 'orig', view: 'full' };
 
   /* 저장된 마지막 선택을 읽기만 한다(초기 로드에서 덮어쓰지 않음) */
   try {
@@ -692,11 +730,33 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var sf = localStorage.getItem(LS.frame); if (sf && FRAME_STYLE[sf]) state.frame = sf;
     var ss = parseFloat(localStorage.getItem(LS.scale)); if (isFinite(ss)) state.scale = Math.min(1.6, Math.max(0.5, ss));
     var sp = parseFloat(localStorage.getItem(LS.posX)); if (isFinite(sp)) state.posX = Math.min(1, Math.max(0, sp));
+    var spy = parseFloat(localStorage.getItem(LS.posY)); if (isFinite(spy)) state.posY = Math.min(1, Math.max(0, spy));
     var slw = localStorage.getItem(LS.wall); if (slw && WALL_BY[slw]) state.wall = slw;
     var slv = localStorage.getItem(LS.view); if (slv === 'full' || slv === 'close') state.view = slv;
   } catch (e) {}
 
   function save(key, val) { try { localStorage.setItem(LS[key], String(val)); } catch (e) {} }
+
+  /* 공유 링크 — 지금 조합을 그대로 담아 https://jinny595714-svg.github.io/simulator/ 로 연다.
+     ?room=&work=&wall=&frame=&scale=&posX=&posY= 가 있으면 localStorage 값보다 우선 적용하고,
+     그 조합을 저장값으로도 남겨(이후 조정이 다른 조합과 섞이지 않게) 전체 컷부터 보여 준다. */
+  var SHARE_BASE = 'https://jinny595714-svg.github.io/simulator/';
+  function applyUrlParams() {
+    var q = null;
+    try { q = new URLSearchParams(window.location.search || ''); } catch (e) {}
+    if (!q) return false;
+    var v, n, changed = false;
+    v = q.get('room'); if (v && ROOM_BY[v]) { state.room = v; save('room', v); changed = true; }
+    v = q.get('work'); if (v && WORK_BY[v]) { state.work = v; save('work', v); changed = true; }
+    v = q.get('wall'); if (v && WALL_BY[v]) { state.wall = v; save('wall', v); changed = true; }
+    v = q.get('frame'); if (v && FRAME_STYLE[v]) { state.frame = v; save('frame', v); changed = true; }
+    v = q.get('scale'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.scale = Math.min(1.6, Math.max(0.5, n)); save('scale', state.scale); changed = true; } }
+    v = q.get('posX'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.posX = Math.min(1, Math.max(0, n)); save('posX', state.posX); changed = true; } }
+    v = q.get('posY'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.posY = Math.min(1, Math.max(0, n)); save('posY', state.posY); changed = true; } }
+    if (changed) { state.view = 'full'; save('view', 'full'); }   /* 링크로 처음 열 때는 새 조합 전체를 먼저 보여 준다 */
+    return changed;
+  }
+  applyUrlParams();
 
   var el = {
     rooms: document.getElementById('rooms'), stage: document.getElementById('stage'),
@@ -705,11 +765,11 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     chip: document.getElementById('roomchip'), art: document.getElementById('art'), artimg: document.getElementById('artimg'),
     viewSeg: document.getElementById('viewSeg'), tinyHint: document.getElementById('tinyHint'), tinyBtn: document.getElementById('tinyBtn'),
     wallSeg: document.getElementById('wallSeg'), wallShow: document.getElementById('wallShow'),
-    combo: document.getElementById('combo'), saveBtn: document.getElementById('saveBtn'), status: document.getElementById('status'),
+    combo: document.getElementById('combo'), saveBtn: document.getElementById('saveBtn'), saveLabel: document.getElementById('saveLabel'), shareBtn: document.getElementById('shareBtn'), status: document.getElementById('status'),
     recs: document.getElementById('recs'), recsTitle: document.getElementById('recsTitle'),
     frameSeg: document.getElementById('frameSeg'), scaleSeg: document.getElementById('scaleSeg'), scaleRange: document.getElementById('scaleRange'),
     scaleShow: document.getElementById('scaleShow'), sizeRead: document.getElementById('sizeRead'), fitNote: document.getElementById('fitNote'), sizeNote: document.getElementById('sizeNote'),
-    centerRead: document.getElementById('centerRead'), hangTip: document.getElementById('hangTip'), posSeg: document.getElementById('posSeg'),
+    centerRead: document.getElementById('centerRead'), hangTip: document.getElementById('hangTip'), posSeg: document.getElementById('posSeg'), posYSeg: document.getElementById('posYSeg'),
     infoTitle: document.getElementById('infoTitle'), infoMeta: document.getElementById('infoMeta'), infoNote: document.getElementById('infoNote'),
     infoDesc: document.getElementById('infoDesc'), infoTags: document.getElementById('infoTags'), infoLink: document.getElementById('infoLink'),
     strip: document.getElementById('strip'), stripHint: document.getElementById('stripHint')
@@ -830,8 +890,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       b.dataset.room = r.key; b.textContent = r.short || r.name;
       b.addEventListener('click', function () {
         if (state.room === r.key) return;
-        state.room = r.key; state.posX = 0.5;
-        save('room', r.key); save('posX', state.posX);
+        state.room = r.key; state.posX = 0.5; state.posY = 0.5;
+        state.view = 'full';     /* 확대 컷이어도 방을 바꾸면 전체 컷으로 돌아가 새 공간의 가구와 분위기를 먼저 보여 준다 */
+        save('room', r.key); save('posX', state.posX); save('posY', state.posY); save('view', state.view);
         el.status.textContent = '';
         renderAll();
         syncBackground();
@@ -915,10 +976,26 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 
   function selectWork(id) {
     if (!WORK_BY[id]) return;
-    state.work = id; state.posX = 0.5;
-    save('work', id); save('posX', state.posX);
+    state.work = id; state.posX = 0.5; state.posY = 0.5;
+    save('work', id); save('posX', state.posX); save('posY', state.posY);
     el.status.textContent = '';
     renderAll();
+    scrollStageIntoView();
+  }
+
+  /* 추천 작품·작품 고르기에서 작품을 누르면 — 무대가 화면 밖이거나 일부만 보일 때 무대 상단이 보이게 부드럽게 올린다 */
+  function scrollStageIntoView() {
+    var r = el.stage.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (!vh) return;
+    if (r.top >= 0 && r.bottom <= vh) return;     /* 이미 무대 전체가 보이면 그대로 둔다 */
+    var offset = Math.min(100, Math.max(12, (vh - r.height) / 2));   /* 무대 위 '전체 컷 / 확대 컷' 줄과 방 칩까지 보이는 여유 */
+    var cur = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var y = Math.max(0, cur + r.top - offset);
+    var smooth = true;
+    try { smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' }); }
+    catch (e) { window.scrollTo(0, y); }
   }
 
   function isSmallWork(wk) { return wk.w <= 35 && wk.h <= 35; }
@@ -998,7 +1075,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var artW = wk.w * eff * pxCm, artH = wk.h * eff * pxCm;
     var outerW = artW + 2 * framePx, outerH = artH + 2 * framePx;
     var freeX = Math.max(0, bw - outerW), freeY = Math.max(0, bh - outerH);
-    var left = bx + freeX * state.posX, top = by + freeY * 0.5;
+    var left = bx + freeX * state.posX, top = by + freeY * state.posY;
     var centerCm = (room.floorY / 100 * H - (top + outerH / 2)) / pxCm;
     var aboveFurnCm = ((b.y + b.h) / 100 * H - (top + outerH / 2)) / pxCm;
 
@@ -1141,6 +1218,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     Array.prototype.forEach.call(el.posSeg.querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.pos === bucket ? 'true' : 'false');
     });
+    var bucketY = state.posY < 0.25 ? '0' : (state.posY > 0.75 ? '1' : '0.5');
+    Array.prototype.forEach.call(el.posYSeg.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.posy === bucketY ? 'true' : 'false');
+    });
   }
 
   /* ---------- 조작 이벤트 ---------- */
@@ -1177,6 +1258,45 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   el.posSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-pos]'); if (!b) return;
     state.posX = parseFloat(b.dataset.pos); save('posX', state.posX); el.status.textContent = ''; layout();
+  });
+
+  /* 위·아래(높이) — 벽면 안전 영역(box.y ~ box.y+h) 안에서만 움직인다 */
+  el.posYSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-posy]'); if (!b) return;
+    state.posY = Math.min(1, Math.max(0, parseFloat(b.dataset.posy)));
+    save('posY', state.posY); el.status.textContent = ''; layout();
+  });
+
+  /* 조합 링크 복사 — 지금 화면의 조합을 GitHub Pages 주소의 쿼리로 만든다 */
+  function shareUrl() {
+    function num(n) { return String(Math.round(n * 1000) / 1000); }
+    return SHARE_BASE + '?room=' + encodeURIComponent(state.room) + '&work=' + encodeURIComponent(state.work) +
+      '&wall=' + encodeURIComponent(state.wall) + '&frame=' + encodeURIComponent(state.frame) +
+      '&scale=' + num(state.scale) + '&posX=' + num(state.posX) + '&posY=' + num(state.posY);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '0'; ta.style.top = '0'; ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  el.shareBtn.addEventListener('click', function () {
+    var url = shareUrl();
+    function done() { el.status.textContent = '조합 링크가 복사됐어요!'; }
+    function fail() { el.status.textContent = '링크를 복사하지 못했어요. 이 주소를 길게 눌러 복사해 주세요 — ' + url; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { if (legacyCopy(url)) done(); else fail(); });
+    } else if (legacyCopy(url)) {
+      done();
+    } else {
+      fail();
+    }
   });
 
   /* 좌우 드래그 (전체 컷에서만) */
@@ -1390,7 +1510,15 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     return c;
   }
 
-  var exporting = false;
+  var exporting = false, SAVE_LABEL = '이 조합 이미지로 저장';
+
+  /* 저장 버튼 로딩 표시 — 이미지 준비·캔버스 렌더 동안 버튼을 잠그고 '이미지 만드는 중…' 으로 바꾼다 */
+  function setSaveBusy(busy) {
+    el.saveBtn.disabled = !!busy;
+    el.saveBtn.classList.toggle('is-busy', !!busy);
+    if (busy) el.saveBtn.setAttribute('aria-busy', 'true'); else el.saveBtn.removeAttribute('aria-busy');
+    el.saveLabel.textContent = busy ? '이미지 만드는 중…' : SAVE_LABEL;
+  }
 
   function doExport() {
     var room = ROOM_BY[state.room], wk = WORK_BY[state.work];
@@ -1408,11 +1536,22 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       el.status.textContent = '이 환경에서는 이미지 저장이 막혀 있어요. 화면 캡처를 이용해 주세요.';
     }
     exporting = false;
+    setSaveBusy(false);
+  }
+
+  /* 이미지가 이미 준비돼 있어도 '만드는 중' 글자가 먼저 그려진 뒤 렌더가 시작되도록 두 프레임 쉰다 */
+  function afterPaint(fn) {
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { setTimeout(fn, 40); }); });
+    } else {
+      setTimeout(fn, 60);
+    }
   }
 
   el.saveBtn.addEventListener('click', function () {
     if (exporting) return;
     exporting = true;
+    setSaveBusy(true);
     var room = ROOM_BY[state.room], wk = WORK_BY[state.work];
     el.status.textContent = '';
     Promise.all([
@@ -1420,9 +1559,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       loadLit(workCache, wk.img),
       imgReady(el.artimg)
     ]).then(function () {
-      doExport();
+      afterPaint(doExport);
     }).catch(function () {
       exporting = false;
+      setSaveBusy(false);
       el.status.textContent = '이미지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
     });
   });
