@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141B17" media="(prefers-color-scheme: dark)">
+<title>김지니 공간 시뮬레이터</title>
+<meta name="description" content="김지니 작가의 장지에 채색 작품을 실제 크기 그대로 베란다·거실·안방·아이방·주방·서재 벽에 걸어 보는 공간 시뮬레이터 — 벽지 색, 액자, 확대 컷">
+<style>
+/*
+  이 페이지가 될 수 있는 것 세 가지:
+  1) 갤러리 벽면 — 작품이 실제 크기로 걸린 벽과 그 앞의 가구, 벽 옆의 작은 라벨.
+  2) 인테리어 스타일링 보드 — 잡지 화보처럼 공간 사진 위에 작품을 얹어 보는 페이지.
+  3) 화실의 장지 작업대 — 한지 톤 바탕 위에 도구를 펼쳐 놓은 책상.
+
+  이 요청에 맞는 것: 갤러리 벽면. 화면 대부분을 차지하는 '벽'(공간 사진) 위에 작품이
+  실제 비율로 걸리고, 조작 패널은 벽 옆에 붙은 라벨·캡션처럼 얇은 선과 작은 글씨로 조용히 선다.
+  바탕색: #F2EFE8 (갤러리 벽의 웜 오프화이트, 장지 톤) / 딥그린 #1E3F33 (버튼·선택) /
+  카드 #FAF8F2 — 기존 '김지니 작가 포트폴리오' 미니앱과 같은 토큰.
+  타이포: 제목·작품명 Hahmlet(+숫자 Bodoni Moda), 본문 Pretendard.
+*/
+
+:root {
+  --paper: #F2EFE8;
+  --paper-2: #EAE5DA;
+  --card: #FAF8F2;
+  --mat: #FCFBF7;
+  --ink: #1B2A24;
+  --ink-soft: #3F5148;
+  --muted: #56685E;
+  --green: #1E3F33;
+  --green-2: #2F5D4A;
+  --sage: #86A493;
+  --line: #D3DCD4;
+  --line-soft: #E1E7E1;
+  --tag-bg: #E4EDE7;
+  --tag-ink: #1E3F33;
+  --shadow: 27, 42, 36;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141B17;
+    --paper-2: #1A2420;
+    --card: #1C2722;
+    --mat: #1E2A25;
+    --ink: #EDE8DC;
+    --ink-soft: #CDD6CF;
+    --muted: #9FB0A5;
+    --green: #A8CDB8;
+    --green-2: #8FBFA4;
+    --sage: #6F8C7B;
+    --line: #2F3F36;
+    --line-soft: #26332C;
+    --tag-bg: #24352C;
+    --tag-ink: #CFE4D7;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--green-2); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--green); color: var(--paper); }
+
+.shell {
+  width: min(100% - 24px, 1400px);
+  margin-inline: auto;
+  padding: calc(10px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- 머리말 ---------- */
+.top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 2px 2px 4px; }
+.brand { display: inline-flex; align-items: baseline; gap: 8px; margin: 0; line-height: 1; }
+.brand b { font-family: 'Hahmlet', serif; font-weight: 600; font-size: 1.18rem; letter-spacing: -0.02em; }
+.brand i { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 0.9rem; color: var(--muted); }
+.tagline { font-size: 0.82rem; color: var(--muted); letter-spacing: -0.02em; }
+
+/* ---------- 공간 탭 ---------- */
+.rooms { display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px 10px; scrollbar-width: none; min-width: 0; }
+.rooms::-webkit-scrollbar { display: none; }
+.room {
+  flex: 0 0 auto; min-height: 44px; padding: 0 15px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper-2); color: var(--ink-soft);
+  font-weight: 600; font-size: 0.94rem; letter-spacing: -0.01em;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .1s ease;
+}
+.room[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #F7F4EC; }
+.room:active { transform: scale(0.97); }
+@media (prefers-color-scheme: dark) {
+  .room[aria-selected="true"] { color: #12201A; }
+}
+
+/* ---------- 무대 위 토글 줄 ---------- */
+.stagewrap { min-width: 0; }
+.stagebar { display: flex; align-items: center; gap: 8px; margin: 0 2px 6px; min-width: 0; }
+.segmini { display: flex; flex: 1 1 auto; gap: 4px; padding: 3px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line-soft); min-width: 0; }
+.segmini button {
+  flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 13px; border-radius: 999px; border: 0; background: transparent; color: var(--ink-soft);
+  font-size: 0.9rem; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .2s ease, color .2s ease, transform .1s ease;
+}
+.segmini button:active { transform: scale(0.97); }
+.segmini button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(var(--shadow), .16), 0 0 0 1px var(--line); }
+@media (min-width: 640px) {
+  .segmini { flex: 0 1 320px; }
+}
+
+/* ---------- 무대(벽면) ---------- */
+.stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
+  background: #DCD6CB; touch-action: pan-y; cursor: grab;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  box-shadow: 0 14px 34px rgba(var(--shadow), .18), 0 0 0 1px rgba(var(--shadow), .08);
+  isolation: isolate;
+}
+.stage.dragging { cursor: grabbing; }
+.stage[data-view="close"] { cursor: default; }
+/* 배경은 항상 평범한 <img> 로 먼저 그려진다 — canvas·필터·블렌드가 실패해도 방과 가구는 무조건 보인다.
+   확대 컷은 이 래퍼를 transform 으로만 당긴다(will-change 없음: iOS 합성 레이어 클리핑 버그 회피). */
+.bgwrap {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  transform-origin: 0 0;
+  transition: transform .42s cubic-bezier(.2, .7, .2, 1);
+}
+.stage[data-view="full"] .bgwrap { transform: none !important; }
+.bgimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; object-fit: cover; }
+
+/* 벽지 색 — 원본일 때는 display:none (배경을 절대 가리지 않음).
+   mask_<room>.png 는 RGB=벽면 정규화 휘도, A=벽면 알파.
+   background-color x background-image(mask RGB) = multiply, 알파는 mask-image 로 벽면에만. */
+.tint {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; pointer-events: none;
+  background-repeat: no-repeat; background-position: 0 0; background-size: 100% 100%;
+  -webkit-background-blend-mode: multiply; background-blend-mode: multiply;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+
+.roomchip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  margin: 0 2px 6px; padding: 4px 11px; border-radius: 999px;
+  background: var(--paper-2); color: var(--ink-soft);
+  font-size: 0.76rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.roomchip i { font-style: normal; color: var(--muted); font-weight: 500; }
+
+/* 240cm 높이 눈금 가이드 — 벽면 마스크로 잘려 가구 뒤로 지나간 것처럼 보임 */
+.guide {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none;
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  opacity: 1; transition: opacity .3s ease;
+}
+.stage[data-view="close"] .guide { opacity: 0; }
+.glabel {
+  position: absolute; z-index: 2; pointer-events: none; margin: 0;
+  font-family: 'Bodoni Moda', 'Pretendard', Georgia, serif; font-weight: 600; letter-spacing: 0.01em; line-height: 1;
+  color: rgba(27, 42, 36, .88);
+  text-shadow: 0 0 1px rgba(255, 255, 255, .95), 0 0 2px rgba(255, 255, 255, .9), 0 0 4px rgba(255, 255, 255, .8), 0 0 6px rgba(255, 255, 255, .55);
+  opacity: 1; transition: opacity .3s ease;
+}
+.stage[data-view="close"] .glabel { opacity: 0; }
+
+/* 걸린 작품 — 레퍼런스처럼 맑고 얇은 2층 그림자 */
+.art {
+  position: absolute; z-index: 4; display: block;
+  transition: left .3s cubic-bezier(.2, .7, .2, 1), top .3s cubic-bezier(.2, .7, .2, 1), width .3s ease, height .3s ease;
+}
+.stage.dragging .art { transition: none; }
+.art .glass { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
+.art .artimg { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* 프레임 4종 — 모두 날렵한 실제 두께 (무프레임 · 슬림 화이트 1.4cm · 밝은 원목 1.8cm · 짙은 월넛 1.8cm) */
+.art[data-frame="none"] { padding: 0; background: transparent; }
+.art[data-frame="white"], .art[data-frame="oak"], .art[data-frame="walnut"] {
+  padding: var(--frp, 4px);
+  background: linear-gradient(var(--fga, 135deg), var(--f1) 0%, var(--f2) 46%, var(--f3) 54%, var(--f4) 100%);
+}
+.art[data-frame="white"] { --f1: #FFFFFF; --f2: #F6F4EF; --f3: #E9E6DF; --f4: #FCFBF8; }
+.art[data-frame="oak"]    { --f1: #E8CDA5; --f2: #CDA572; --f3: #B98E5B; --f4: #DDB98B; }
+.art[data-frame="walnut"] { --f1: #7A5940; --f2: #533928; --f3: #3B291C; --f4: #644732; }
+.art[data-frame="white"] .glass { box-shadow: 0 0 0 1px rgba(46, 39, 30, .30); }
+
+/* 안쪽 인셋 그림자 — 아주 얇고 부드럽게 (원작을 가리지 않도록) */
+.glass::after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; }
+.stage[data-light="left"] .glass::after { box-shadow: inset -1px -1px 2px rgba(16, 12, 8, .20), inset 1px 1px 0 rgba(255, 255, 255, .10); }
+.stage[data-light="right"] .glass::after { box-shadow: inset 1px -1px 2px rgba(16, 12, 8, .20), inset -1px 1px 0 rgba(255, 255, 255, .10); }
+.stage[data-light="top"] .glass::after { box-shadow: inset 0 -1px 2px rgba(16, 12, 8, .20), inset 0 1px 0 rgba(255, 255, 255, .10); }
+
+/* 무프레임(스트레처 캔버스) — 옆면 1.5px 두께의 밝고 어두운 엣지 + 1px 외곽선 */
+.art[data-frame="none"] .glass::after { box-shadow: inset 0 0 0 1px rgba(22, 16, 10, .22), inset -1.4px -1.4px 0 rgba(0, 0, 0, .26), inset 1.2px 1.2px 0 rgba(255, 255, 255, .16); }
+.stage[data-light="right"] .art[data-frame="none"] .glass::after { box-shadow: inset 0 0 0 1px rgba(22, 16, 10, .22), inset 1.4px -1.4px 0 rgba(0, 0, 0, .26), inset -1.2px 1.2px 0 rgba(255, 255, 255, .16); }
+.stage[data-light="top"] .art[data-frame="none"] .glass::after { box-shadow: inset 0 0 0 1px rgba(22, 16, 10, .22), inset 0 -1.6px 0 rgba(0, 0, 0, .28), inset 0 1.2px 0 rgba(255, 255, 255, .18); }
+
+/* 작은 작품 힌트 */
+.tinyhint {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin: 8px 2px 0; padding: 7px 8px 7px 12px; border-radius: 12px;
+  background: var(--tag-bg); color: var(--tag-ink); font-size: 0.82rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4;
+}
+.tinyhint[hidden] { display: none; }
+.tinyhint span { flex: 1 1 150px; min-width: 0; }
+.tinyhint button {
+  flex: 0 0 auto; min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--green);
+  background: var(--green); color: #F7F4EC; font-size: 0.8rem; font-weight: 600; letter-spacing: -0.02em; cursor: pointer;
+}
+.tinyhint button:active { transform: scale(0.97); }
+@media (prefers-color-scheme: dark) { .tinyhint button { color: #12201A; } }
+
+/* ---------- 저장 줄 ---------- */
+.savebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; min-width: 0; }
+.combo { flex: 1 1 170px; min-width: 0; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.45; letter-spacing: -0.02em; }
+.combo b { color: var(--ink); font-weight: 600; }
+.save { flex: 0 0 auto; }
+.pbtn {
+  min-height: 46px; padding: 0 18px; border-radius: 12px; border: 0;
+  background: var(--green); color: #F7F4EC; font-weight: 600; font-size: 0.94rem; letter-spacing: -0.01em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(30, 63, 51, .24); transition: transform .1s ease, background .2s ease;
+}
+.pbtn:active { transform: translateY(1px) scale(0.99); background: var(--green-2); }
+.pbtn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+@media (prefers-color-scheme: dark) {
+  .pbtn { color: #12201A; }
+}
+.status { flex: 1 1 100%; min-height: 0; font-size: 0.8rem; color: var(--muted); letter-spacing: -0.02em; }
+.status:empty { display: none; }
+
+/* ---------- 패널 공통 ---------- */
+.ctl, .info, .rec {
+  background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px;
+}
+.ctrls { min-width: 0; }
+.ctl { padding: 11px 12px 13px; margin-top: 10px; }
+.ctl-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
+.ctl-h small { font-weight: 500; font-size: 0.74rem; color: var(--muted); letter-spacing: -0.01em; }
+
+.seg { display: flex; gap: 6px; }
+.seg button {
+  flex: 1 1 0; min-width: 0; min-height: 44px; padding: 4px 4px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft);
+  font-size: 0.86rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .1s ease;
+}
+.seg button:active { transform: scale(0.98); }
+.seg button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #F7F4EC; }
+@media (prefers-color-scheme: dark) {
+  .seg button[aria-pressed="true"] { color: #12201A; }
+}
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18) inset; background: var(--c); }
+@media (max-width: 430px) {
+  #frameSeg button { font-size: 0.8rem; gap: 0; }
+  #frameSeg .sw { display: none; }
+}
+
+/* 벽지 색 스와치 */
+.walls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.wallbtn {
+  min-height: 62px; padding: 7px 2px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .1s ease;
+}
+.wallbtn:active { transform: scale(0.97); }
+.wallbtn .dot {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .14) inset, 0 1px 3px rgba(0, 0, 0, .16);
+}
+.wallbtn .nm { font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); letter-spacing: -0.03em; line-height: 1.15; text-align: center; white-space: nowrap; }
+.wallbtn[aria-pressed="true"] { border-color: var(--green); box-shadow: 0 0 0 1.5px var(--green); background: var(--card); }
+.wallbtn[aria-pressed="true"] .nm { color: var(--ink); }
+.wallbtn[data-wall="orig"] .dot { background: conic-gradient(from 210deg, var(--c), #FFFFFF 42%, var(--c) 70%, #2E2A24 100%); }
+.wallbtn small { display: block; font-size: 0.62rem; font-weight: 500; color: var(--muted); line-height: 1; margin-top: -2px; }
+@media (max-width: 380px) { .wallbtn .nm { font-size: 0.68rem; } }
+
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; accent-color: var(--green); cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%;
+  background: var(--green); border: 3px solid var(--card); box-shadow: 0 2px 6px rgba(var(--shadow), .3);
+}
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--green); border: 3px solid var(--card); }
+
+.readout { font-size: 0.86rem; color: var(--ink-soft); margin-top: 2px; letter-spacing: -0.02em; line-height: 1.5; }
+.readout b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fitnote { font-size: 0.78rem; color: var(--green-2); margin-top: 3px; letter-spacing: -0.02em; }
+.sizenote { font-size: 0.78rem; color: var(--green-2); margin-top: 2px; letter-spacing: -0.02em; }
+.tip { font-size: 0.79rem; color: var(--muted); margin-top: 5px; line-height: 1.5; letter-spacing: -0.02em; }
+
+/* ---------- 공간 추천 ---------- */
+.recs { min-width: 0; margin-top: 14px; order: 5; }
+.stripwrap { order: 4; }
+.ctrls { order: 6; }
+.info { order: 7; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.sec-h h2 { font-family: 'Hahmlet', serif; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; }
+.sec-h span { font-size: 0.78rem; color: var(--muted); letter-spacing: -0.02em; }
+.recs-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; scrollbar-width: none; min-width: 0; }
+.recs-row::-webkit-scrollbar { display: none; }
+.rec {
+  flex: 0 0 min(78%, 270px); scroll-snap-align: start; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 7px; padding: 10px; min-height: 44px;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .1s ease;
+}
+.rec:active { transform: scale(0.985); }
+.rec[aria-pressed="true"] { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) inset; }
+.rec-top { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.rec-thumb { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 8px; background: var(--paper-2); display: flex; align-items: center; justify-content: center; padding: 4px; }
+.rec-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 2px 5px rgba(28, 22, 14, .2); }
+.rec-name { min-width: 0; }
+.rec-name b { display: block; font-size: 0.9rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-name span { display: block; font-size: 0.75rem; color: var(--muted); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.rec-why { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; letter-spacing: -0.02em; }
+
+/* ---------- 작품 스트립 ---------- */
+.stripwrap { min-width: 0; margin-top: 14px; }
+.strip { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; min-width: 0; }
+.strip::-webkit-scrollbar { height: 6px; }
+.strip::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+.wcard { flex: 0 0 auto; width: 116px; scroll-snap-align: start; border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+.wthumb { position: relative; width: 116px; height: 116px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: center; padding: 9px; overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.wthumb img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 3px 8px rgba(28, 22, 14, .22); }
+.wcard[aria-pressed="true"] .wthumb { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); background: var(--paper); }
+.wcard[aria-pressed="true"] .wthumb::after {
+  content: '걸림'; position: absolute; right: 6px; top: 6px; padding: 1px 6px; border-radius: 999px;
+  background: var(--green); color: #F7F4EC; font-size: 0.64rem; font-weight: 700; letter-spacing: 0;
+}
+@media (prefers-color-scheme: dark) { .wcard[aria-pressed="true"] .wthumb::after { color: #12201A; } }
+.wtitle { font-size: 0.82rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wmeta { font-size: 0.72rem; color: var(--muted); line-height: 1.35; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* ---------- 작품 정보 카드 ---------- */
+.info { padding: 14px 14px 12px; margin-top: 10px; }
+.info-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.info h3 { font-family: 'Hahmlet', serif; font-weight: 600; font-size: 1.24rem; letter-spacing: -0.015em; line-height: 1.35; margin: 0; }
+.badge { flex: 0 0 auto; margin-top: 3px; padding: 2px 8px; border-radius: 6px; background: var(--green); color: #F7F4EC; font-size: 0.68rem; font-weight: 700; letter-spacing: 0; }
+@media (prefers-color-scheme: dark) { .badge { color: #12201A; } }
+.info-meta { margin-top: 5px; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.55; letter-spacing: -0.02em; }
+.info-meta .num { font-family: 'Bodoni Moda', 'Hahmlet', serif; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.info-note { margin-top: 2px; font-size: 0.75rem; color: var(--muted); letter-spacing: -0.02em; }
+.info-desc { margin-top: 9px; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.65; letter-spacing: -0.02em; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 0; padding: 0; list-style: none; }
+.tags li { font-size: 0.76rem; padding: 3px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-ink); font-weight: 600; letter-spacing: -0.02em; }
+.postlink { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-top: 6px; font-size: 0.88rem; font-weight: 600; color: var(--green-2); text-decoration: none; letter-spacing: -0.01em; }
+.postlink:hover { text-decoration: underline; }
+
+/* ---------- 태블릿 ---------- */
+@media (min-width: 640px) {
+  .shell { width: min(100% - 40px, 840px); }
+  .rec { flex-basis: 270px; }
+}
+
+/* ---------- 넓은 화면 (태블릿 가로 · PC) ---------- */
+@media (min-width: 980px) {
+  .shell {
+    width: min(100% - 48px, 1380px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 392px;
+    grid-template-areas:
+      "top     top"
+      "rooms   ctrls"
+      "stage   ctrls"
+      "savebar ctrls"
+      "recs    info"
+      "strip   info";
+    column-gap: 28px;
+    align-items: start;
+    padding-top: 16px;
+  }
+  .top { grid-area: top; padding-bottom: 2px; }
+  .rooms { grid-area: rooms; flex-wrap: wrap; overflow: visible; }
+  .stagewrap { grid-area: stage; }
+  .savebar { grid-area: savebar; }
+  .recs { grid-area: recs; margin-top: 12px; }
+  .stripwrap { grid-area: strip; margin-top: 10px; }
+  .ctrls { grid-area: ctrls; position: sticky; top: 14px; }
+  .info { grid-area: info; }
+  .recs-row { overflow: visible; flex-wrap: wrap; padding-bottom: 2px; }
+  .rec { flex: 1 1 100%; }
+  .stage { border-radius: 18px; }
+}
+@media (min-width: 1280px) {
+  .recs-row .rec { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="top">
+    <h1 class="brand"><b>김지니</b><i>Space Studio</i></h1>
+    <p class="tagline">작품을 실제 크기 그대로 베란다·거실·안방·아이방·주방·서재 벽에 걸어 보세요</p>
+  </header>
+
+  <nav class="rooms" id="rooms" role="tablist" aria-label="공간 선택"></nav>
+
+  <section class="stagewrap" aria-label="공간 미리보기">
+    <div class="stagebar">
+      <div class="segmini" id="viewSeg" role="group" aria-label="화면 구도">
+        <button type="button" data-view="full" aria-pressed="true">전체 컷</button>
+        <button type="button" data-view="close" aria-pressed="false">확대 컷</button>
+      </div>
+    </div>
+    <p class="roomchip" id="roomchip"></p>
+    <div class="stage" id="stage" data-light="left" data-view="full">
+      <div class="bgwrap" id="bgwrap">
+        <img class="bgimg" id="bgimg" src="bg_veranda.jpg" alt="" draggable="false" decoding="async">
+        <div class="tint" id="tint" aria-hidden="true"></div>
+      </div>
+      <div class="guide" id="guide" aria-hidden="true"></div>
+      <div class="glabel" id="glabel" aria-hidden="true">240cm</div>
+      <div class="art" id="art" data-frame="white">
+        <div class="glass">
+          <img class="artimg" id="artimg" src="w01.jpg" alt="" draggable="false">
+        </div>
+      </div>
+    </div>
+    <p class="tinyhint" id="tinyHint" hidden><span>작은 작품이에요 · 확대 컷으로 크게 볼 수 있어요</span><button type="button" id="tinyBtn">확대 컷으로 보기</button></p>
+  </section>
+
+  <div class="savebar">
+    <p class="combo" id="combo" aria-live="polite"></p>
+    <button class="pbtn save" id="saveBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+      이 조합 이미지로 저장
+    </button>
+    <p class="status" id="status" role="status"></p>
+  </div>
+
+  <section class="recs" aria-labelledby="recsTitle">
+    <div class="sec-h"><h2 id="recsTitle">추천 작품</h2><span id="recsHint">눌러서 바로 걸어 보기</span></div>
+    <div class="recs-row" id="recs"></div>
+  </section>
+
+  <section class="ctrls" aria-label="걸기 설정">
+
+    <div class="ctl">
+      <h2 class="ctl-h">벽지 색 <small id="wallShow">원본</small></h2>
+      <div class="walls" id="wallSeg" role="group" aria-label="벽지 색 선택"></div>
+    </div>
+
+    <div class="ctl">
+      <h2 class="ctl-h">액자 <small>얇은 프레임 4종</small></h2>
+      <div class="seg" id="frameSeg" role="group" aria-label="액자 선택">
+        <button type="button" data-frame="none" aria-pressed="false"><span class="sw" style="--c:#C9BBA6"></span>무프레임</button>
+        <button type="button" data-frame="white" aria-pressed="true"><span class="sw" style="--c:#F6F4EE"></span>슬림 화이트</button>
+        <button type="button" data-frame="oak" aria-pressed="false"><span class="sw" style="--c:#C49C6A"></span>밝은 원목</button>
+        <button type="button" data-frame="walnut" aria-pressed="false"><span class="sw" style="--c:#4B3223"></span>짙은 월넛</button>
+      </div>
+    </div>
+
+    <div class="ctl">
+      <h2 class="ctl-h">크기 <small id="scaleShow">1.00×</small></h2>
+      <div class="seg" id="scaleSeg" role="group" aria-label="크기 배율">
+        <button type="button" data-scale="1" aria-pressed="true">실제 비율</button>
+        <button type="button" data-scale="1.3" aria-pressed="false">1.3×</button>
+        <button type="button" data-scale="1.6" aria-pressed="false">1.6×</button>
+      </div>
+      <input type="range" id="scaleRange" min="0.5" max="1.6" step="0.05" value="1" aria-label="작품 배율 조절">
+      <p class="readout" id="sizeRead"></p>
+      <p class="fitnote" id="fitNote" hidden></p>
+      <p class="sizenote" id="sizeNote" hidden></p>
+      <p class="readout" id="centerRead"></p>
+      <p class="tip" id="hangTip"></p>
+    </div>
+
+    <div class="ctl">
+      <h2 class="ctl-h">위치 <small>벽에서 좌우로 드래그해도 움직여요</small></h2>
+      <div class="seg" id="posSeg" role="group" aria-label="벽면 내 위치">
+        <button type="button" data-pos="0" aria-pressed="false">좌</button>
+        <button type="button" data-pos="0.5" aria-pressed="true">중앙</button>
+        <button type="button" data-pos="1" aria-pressed="false">우</button>
+      </div>
+    </div>
+
+  </section>
+
+  <article class="info" id="info" aria-live="polite">
+    <div class="info-head">
+      <h3 id="infoTitle"></h3>
+      <span class="badge" id="infoBadge">판매 중</span>
+    </div>
+    <p class="info-meta" id="infoMeta"></p>
+    <p class="info-note" id="infoNote" hidden></p>
+    <p class="info-desc" id="infoDesc"></p>
+    <ul class="tags" id="infoTags"></ul>
+    <a class="postlink" id="infoLink" href="#" target="_blank" rel="noopener">작가 블로그에서 원문 보기 <span aria-hidden="true">↗</span></a>
+  </article>
+
+  <section class="stripwrap" aria-labelledby="stripTitle">
+    <div class="sec-h"><h2 id="stripTitle">작품 고르기</h2><span id="stripHint"></span></div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 측정값: 배경 1280×800(16:10) 기준, 5% 격자 크롭으로 픽셀 실측.
+     box = 작품을 걸 수 있는 벽면 안전 영역(%), refCm·refPct = 기준 가구의 실측 폭(cm)과 화면 가로 비율(%),
+     wallCm·wallHcm = 그 비율로 환산한 box의 실제 크기(cm), floorY = 벽과 바닥이 만나는 높이(%), ceilY = 천장선(%).
+     guideX = 240cm 눈금선 가로 위치(스테이지 비율). ref = 마스크 제작 때 쓴 원본 벽 휘도 평균(참고용; 정규화 휘도는 이미 mask RGB 에 구워져 있음).
+     mask = 벽면만 분리한 512×320 RGBA 마스크(RGB=정규화 휘도 w=clamp((원본휘도/ref)^0.9), A=벽면 범위). 벽지 색 = 색 × mask RGB(multiply), mask 알파로 벽면에만. origWall = 원본 벽 평균색(스와치용).
+     light = 창문(빛) 방향과 그림자·채광 값. dir 'left'면 빛이 왼쪽에서 와 그림자가 오른쪽 아래로 진다. */
+  var ROOMS = [
+    {
+      key: 'veranda', name: '베란다 · 플랜테리어', short: '베란다', img: 'bg_veranda.jpg', mask: 'mask_veranda.png',
+      ref: 194.8, origWall: '#C7C2B7', ceilY: 5.25, guideX: 0.845, furnY: 0.60,
+      refLabel: '라탄 체어 폭 72cm 기준', refCm: 72, refPct: 18.6,
+      box: { x: 30.5, y: 4, w: 31, h: 58 }, wallCm: 120.0, wallHcm: 140.3, floorY: 86.5,
+      light: { dir: 'left', rgb: '64,48,32' },
+      tip: '라탄 체어 등받이에서 20~30cm 위에 화면 아래를 두면 식물들과 자연스럽게 이어져요. 화면 중심은 바닥에서 120~135cm가 알맞아요.',
+      recs: [
+        { id: '01', why: '초록 정원 한가운데 놓인 테이블 — 식물 가득한 베란다 벽의 주인공으로, 작은 숲을 집 안에 들여놓은 느낌이에요.' },
+        { id: '11', why: '초록 창문과 빈 어항 이야기 — 초록이 그리운 플랜테리어 벽에 가장 자연스럽게 스며들어요.' },
+        { id: '14', why: '잎 사이에 숨은 한옥 한 채 — 60.6×90.9 세로 화면이 화분들 사이 빈 벽을 아담하게 채워 줘요.' }
+      ]
+    },
+    {
+      key: 'living', name: '거실 · 미드센추리', short: '거실', img: 'bg_living.jpg', mask: 'mask_living.png',
+      ref: 139.0, origWall: '#958978', ceilY: 0.8, guideX: 0.931, furnY: 0.585,
+      refLabel: '올리브 소파 폭 220cm 기준', refCm: 220, refPct: 52.4,
+      box: { x: 8, y: 3, w: 75, h: 54.5 }, wallCm: 314.9, wallHcm: 143.0, floorY: 81.9,
+      light: { dir: 'left', rgb: '26,18,11' },
+      tip: '소파 등받이 위 20~25cm에 화면 중심이 오면 안정적이에요. 앉았을 때 눈높이보다 살짝 위가 좋아요.',
+      recs: [
+        { id: '01', why: '짙은 올리브 소파 위로 초록 정원이 이어지듯 — 미드센추리 거실의 주인공이 돼요.' },
+        { id: '11', why: '올리브빛 벽과 초록 창문이 한 톤으로 이어져, 황금빛 오후 햇살 아래 가장 깊어 보여요.' },
+        { id: '05', why: '달빛 스민 물빛 45.5×50.5 — 브라스 램프 불빛 옆에 걸면 거실이 한결 차분해져요.' }
+      ]
+    },
+    {
+      key: 'master', name: '안방 · 다크 세이지', short: '안방', img: 'bg_master.jpg', mask: 'mask_master.png',
+      ref: 83.6, origWall: '#555548', ceilY: 6.5, guideX: 0.86, furnY: 0.53,
+      refLabel: '킹 침대 헤드보드 폭 190cm 기준', refCm: 190, refPct: 52.3,
+      box: { x: 13.5, y: 7, w: 74.5, h: 45 }, wallCm: 270.6, wallHcm: 102.2, floorY: 76.8,
+      light: { dir: 'left', rgb: '5,7,5' },
+      tip: '침대 헤드보드 위 20~30cm에 화면 중심을 두면 편안하고 차분해 보여요.',
+      recs: [
+        { id: '13', why: '풀밭 위 하얀 침구 — 차콜·오트밀 린넨 침구와 밤의 안방에 가장 어울려요.' },
+        { id: '05', why: '깊은 물빛이 뮤트 세이지 벽 위에서 한층 고급스럽게 살아나요.' },
+        { id: '03', why: '작은 정사각 20×20 — 협탁 위 좁은 벽에 포인트로 좋아요.' }
+      ]
+    },
+    {
+      key: 'kids', name: '아이방 · 버터크림', short: '아이방', img: 'bg_kids.jpg', mask: 'mask_kids.png',
+      ref: 186.6, origWall: '#CCB899', ceilY: 0.8, guideX: 0.86, furnY: 0.63,
+      refLabel: '라탄 침대 폭 190cm 기준', refCm: 190, refPct: 53.7,
+      box: { x: 19.5, y: 2, w: 67, h: 53.5 }, wallCm: 237.1, wallHcm: 118.3, floorY: 85,
+      light: { dir: 'right', rgb: '88,62,36' },
+      tip: '아이 눈높이에 가깝게, 침대·책장 위 20~30cm에 걸어 보세요.',
+      recs: [
+        { id: '12', why: '알록달록 풍선과 나무 흔들의자 — 버터크림 벽과 라탄 침대 사이에서 아이의 상상이 시작돼요.' },
+        { id: '04', why: '초록에 둘러싸인 수영장, 20×20 아담한 사이즈 — 줄무늬 침구와 파스텔 톤이 잘 어울려요.' },
+        { id: '02', why: '사막의 선인장과 작은 수영장 — 책장 옆에 놓아도 좋은 아담한 크기예요.' }
+      ]
+    },
+    {
+      key: 'kitchen', name: '주방 · 다이닝 (카페 무드)', short: '주방', img: 'bg_kitchen.jpg', mask: 'mask_kitchen.png',
+      ref: 173.3, origWall: '#B5AC9E', ceilY: 0.8, guideX: 0.93, furnY: 0.675,
+      refLabel: '6인 타원 식탁 폭 200cm 기준', refCm: 200, refPct: 50.0,
+      box: { x: 18.5, y: 1.5, w: 80, h: 53.5 }, wallCm: 320.0, wallHcm: 133.8, floorY: 85.5,
+      light: { dir: 'left', rgb: '40,31,22' },
+      tip: '식탁 위, 의자 등받이에서 30cm 이상 띄우면 답답하지 않아요.',
+      recs: [
+        { id: '15', why: '따뜻한 꽃 색감이 짙은 월넛 식탁과 어우러져 다이닝 자리를 화사하게 해요. 1.6×로 키우면 더 또렷해요.' },
+        { id: '20', why: '식탁 위 긴 가로 벽면에 잘 맞는 28.5cm 가로 작품이에요.' },
+        { id: '19', why: '초록이 스며든 공간 — 크림 벽과 월넛 식탁 사이에 걸면 다이닝이 한 폭의 풍경이 돼요.' }
+      ]
+    },
+    {
+      key: 'study', name: '서재 · 작업실 · 갤러리', short: '서재', img: 'bg_study.jpg', mask: 'mask_study.png',
+      ref: 68.2, origWall: '#3D464A', ceilY: 0.8, guideX: 0.77, furnY: 0.62,
+      refLabel: '빈티지 오크 책상 폭 140cm 기준', refCm: 140, refPct: 33.0,
+      box: { x: 14, y: 2, w: 69.5, h: 42 }, wallCm: 294.9, wallHcm: 111.4, floorY: 79.5,
+      light: { dir: 'right', rgb: '4,6,9' },
+      tip: '책상 위 소품보다 높게, 화면 아래를 책상 위 20~30cm 이상 띄워 걸어 보세요.',
+      recs: [
+        { id: '19', why: '딥 슬레이트 벽 위 초록 — 황동 램프 불빛 아래 유독 깊어 보여요.' },
+        { id: '07', why: '계단을 오르는 쉼 — 책상에 앉아 올려다보면 마음이 잠시 멈춰요.' },
+        { id: '14', why: '초록 속에 숨은 집 — 슬레이트 벽 위에서 한옥의 고요함이 더 깊어져요.' }
+      ]
+    }
+  ];
+
+  /* 벽지 색 스와치 — 원본 + 6가지 (요청 5색 + 버터크림) */
+  var WALLS = [
+    { key: 'orig', name: '원본', hex: null },
+    { key: 'white', name: '화이트', hex: '#F8F7F4' },
+    { key: 'ivory', name: '웜 아이보리', hex: '#EFE7D8' },
+    { key: 'butter', name: '버터크림', hex: '#F0E6C8' },
+    { key: 'greige', name: '그레이지', hex: '#CFC7BC' },
+    { key: 'sage', name: '세이지 그린', hex: '#8E9B8F' },
+    { key: 'slate', name: '딥 슬레이트', hex: '#4A5860' }
+  ];
+  var WALL_BY = {};
+  WALLS.forEach(function (w) { WALL_BY[w.key] = w; });
+
+  /* w·h: 사진 비율에 맞춘 화면 표시 가로·세로(cm). listed: 작가가 공개한 표기(작품 크기 그대로). */
+  var WORKS = [
+    { id: '01', title: '비밀정원', year: 2026, listed: '91.9 × 116.9', w: 91.9, h: 116.9, img: 'w01.jpg', post: 'https://blog.naver.com/jnk5955/224202928809', rooms: ['veranda', 'living', 'master'],
+      desc: '초록으로 둘러싸인 정원 속 한가운데 놓인 테이블은 사람들이 마주 앉아 말없이도 생각과 감정을 공유하던 자리이다. 그림 속 어항은 욕심된 생각보단 비워 내자는 의미이다.' },
+    { id: '11', title: '그림 속에 앉다 — 초록의 위로', year: 2025, listed: '91.9 × 116.9', w: 91.9, h: 116.9, img: 'w02.jpg', post: 'https://blog.naver.com/jnk5955/224174619257', rooms: ['veranda', 'living', 'study'],
+      desc: '초록 창문은 창이면서 동시에 또 하나의 세계로, 안과 밖의 경계가 흐려진 공간이다. 마치 물멍과 초록 힐링의 위로를 전달하는 것이다. 빈 어항은 새장 밖으로 나온 새처럼 자유롭게 세상을 다니라는 의미로써 어떤 구속 없이 살아갔으면 하는 바람이다.' },
+    { id: '12', title: '생각이 쉬어가는 자리', year: 2025, listed: '90.9 × 72.7', w: 72.7, h: 90.9, img: 'w03.jpg', post: 'https://blog.naver.com/jnk5955/224189547519', rooms: ['kids', 'study'],
+      desc: '의자에 묶인 풍선들은 가볍게 떠오른 생각들이지만, 쉽게 흘려보내지 않고 신중하게 바라보려는 마음의 깊이다. 가볍지만 가볍지 않은 생각들. 이곳에 머무는 동안, 생각은 잠시 흔들리며 숨을 고른다.' },
+    { id: '14', title: '초록 속에 숨은 집', year: 2025, listed: '60.6 × 90.9', w: 60.6, h: 90.9, img: 'w04.jpg', post: 'https://blog.naver.com/jnk5955/223996569692', rooms: ['veranda', 'living', 'study'],
+      desc: '소란스러운 현실의 공간에서 나와, 조용하고 평온한 공간을 찾고자 한다. 아무도 알 수 없는 자연 깊은 곳으로 말이다. 조용하고 평온함이 존재하는 공간이 한옥이라 생각한다.' },
+    { id: '19', title: '자연의 공간 속에서', year: 2024, listed: '60.6 × 72.2', w: 60.6, h: 72.2, img: 'w05.jpg', post: 'https://blog.naver.com/jnk5955/223409687522', rooms: ['veranda', 'study', 'living'],
+      desc: '일상과 자연이 공존하는 공간은? 그린색의 초록이 우리 곁으로 가깝게 만나 공간에 어울려지며 스며드는 공간 속 하나의 위로를 전하고 싶다.' },
+    { id: '18', title: '자연에서 나누는 대화들', year: 2025, listed: '65.1 × 45.1', w: 43.5, h: 65.1, img: 'w06.jpg', post: 'https://blog.naver.com/jnk5955/223764906900', rooms: ['veranda', 'kids', 'living'],
+      desc: '자연 속 플라밍고. 플라밍고는 아름다움을 상징하는 동물이다. 그러한 동물이 우리의 일상 속 장소 베란다 풍경을 가져왔다. 이러한 풍경은 지친 현실에서 유토피아적 생동감이 넘치는 공간으로, 플라밍고처럼 우리 자신이 드넓고 여유 있는 삶을 느꼈으면 한다.' },
+    { id: '05', title: '물빛에 머무는 시간', year: 2026, listed: '45.5 × 50.5', w: 45.5, h: 50.5, img: 'w07.jpg', post: 'https://blog.naver.com/jnk5955/224152476495', rooms: ['master', 'living'],
+      desc: '달빛이 물 위에 스며들며 물빛과 하나가 되는 순간, 풍경은 경계 없는 빛의 공간으로 변합니다. 이 작품은 달빛과 물빛이 겹쳐 만들어낸 고요한 장면을 통해, 마음이 천천히 가라앉고 깊어지는 쉼의 시간을 이야기합니다.' },
+    { id: '13', title: '잠든 순간의 휴식', year: 2025, listed: '31.8 × 40.9', w: 31.8, h: 40.9, img: 'w08.jpg', post: 'https://blog.naver.com/jnk5955/224165436809', rooms: ['master'],
+      desc: '순간의 휴식, 모든 걸 내려놓는 연습. 잠들기 직전, 생각은 풀에 맡기고 마음은 먼저 눕는다. 아무것도 정리하지 않아도 괜찮아지는 순간, 비로소 모든 것이 쉬고 있는 모습이다.' },
+    { id: '02', title: '오아시스의 휴식', year: 2026, listed: '33.4 × 21.2', w: 23.2, h: 33.4, img: 'w09.jpg', post: 'https://blog.naver.com/jnk5955/224383525020', rooms: ['kids', 'study'],
+      desc: '메마른 사막 속 싱그러운 선인장과 시원한 수영장, 그리고 하얀 흔들의자가 어우러진 여유 속 공간. 나만의 오아시스를 담은 작품입니다.' },
+    { id: '03', title: '마음의 정원', year: 2026, listed: '20.0 × 20.0', w: 20.0, h: 20.0, img: 'w10.jpg', post: 'https://blog.naver.com/jnk5955/224369384132', rooms: ['master', 'kitchen'],
+      desc: '둥근 섬처럼 떠 있는 꽃밭과 편안한 의자는 마치 내 마음속 휴식 공간처럼 느껴집니다. 쉼은 멀리 있는 것이 아니라, 바쁜 일상 속에서도 스스로에게 잠시 머물러 줄 때 비로소 피어납니다.' },
+    { id: '04', title: 'Summer rest', year: 2026, listed: '20.0 × 20.0', w: 20.0, h: 20.0, img: 'w11.jpg', post: 'https://blog.naver.com/jnk5955/224348578577', rooms: ['kids', 'kitchen'],
+      desc: '초록에 둘러싸인 수영장은 마치 휴양지에 머무는 듯한 설렘과 여유를 전하며, 잔잔한 물결은 일상의 무게를 잠시 내려놓게 한다. 자연과 햇살이 어우러진 이 풍경은 나 자신에게 온전히 집중하는 여름의 휴식을 담아낸 작품이다.' },
+    { id: '07', title: '쉼이 머무는 계단', year: 2026, listed: '21.2 × 33.4', w: 21.2, h: 33.4, img: 'w12.jpg', post: 'https://blog.naver.com/jnk5955/224365784047', rooms: ['study'],
+      desc: '삶은 계단을 오르는 여정과 닮아 있습니다. 앞만 바라보며 나아가는 시간도 필요하지만, 때로는 잠시 멈춰 숲 전체를 바라보는 여유가 우리를 더 단단하게 만듭니다. 이 작품은 성장의 길 위에서 마주하는 쉼과 안식의 순간을 담았습니다.' },
+    { id: '15', title: '기억의 정원', year: 2025, listed: '25 × 25', w: 25.0, h: 25.0, img: 'w13.jpg', post: 'https://blog.naver.com/jnk5955/224171871937', rooms: ['kitchen', 'master'],
+      desc: '마음속에 남아 있는 따뜻한 순간들을 꽃으로 풀어낸 작품이다. 선명하면서도 부드러운 색들은 행복했던 시간, 그리움, 그리고 말로 하지 못한 감정들을 상징한다. 비어 있는 의자는 누군가의 자리를 떠올리게 하지만, 그 공백마저 이 정원에서는 따뜻하게 채워진다.' },
+    { id: '20', title: '꽃 길', year: 2024, listed: '28.5 × 14.0', w: 28.5, h: 11.5, img: 'w14.jpg', post: 'https://blog.naver.com/jnk5955/223354810855', rooms: ['kitchen', 'study'],
+      desc: '행복을 찾아가는 길, 빛이 나는 길들을 만들어 가는 것이다. 좋은 길에 기다리기보다 스스로가 예쁨을 가져 오고 예쁘게 다듬어가는 나의 길을 꽃 길처럼 새겨가는 뱃길이다.' }
+  ];
+
+  /* 슬림 화이트 1.4cm · 밝은 원목 1.8cm · 짙은 월넛 1.8cm — 모두 실제 두께에 맞춘 날렵한 프레임 */
+  var FRAME_STYLE = {
+    none:   { cm: 0,   minPx: 0,   label: '무프레임' },
+    white:  { cm: 1.4, minPx: 1.6, label: '슬림 화이트', st: ['#FFFFFF', '#F6F4EF', '#E9E6DF', '#FCFBF8'], hi: 'rgba(255,255,255,.80)', lo: 'rgba(52,44,34,.26)', inner: 'rgba(40,34,26,.34)', hl: 'rgba(255,255,255,.9)' },
+    oak:    { cm: 1.8, minPx: 1.9, label: '밝은 원목',   st: ['#E8CDA5', '#CDA572', '#B98E5B', '#DDB98B'], hi: 'rgba(255,240,215,.34)', lo: 'rgba(0,0,0,.32)', inner: 'rgba(20,14,8,.44)', hl: 'rgba(255,236,204,.38)' },
+    walnut: { cm: 1.8, minPx: 1.9, label: '짙은 월넛',   st: ['#7A5940', '#533928', '#3B291C', '#644732'], hi: 'rgba(255,230,200,.24)', lo: 'rgba(0,0,0,.36)', inner: 'rgba(8,5,3,.52)', hl: 'rgba(240,206,168,.26)' }
+  };
+  var ROOM_BY = {}, WORK_BY = {};
+  ROOMS.forEach(function (r) { ROOM_BY[r.key] = r; });
+  WORKS.forEach(function (w) { WORK_BY[w.id] = w; });
+
+  /* v3에서 저장 키를 새로 시작 — 첫 화면은 식물 가득한 베란다 · 슬림 화이트 · 비밀정원 · 원본 벽 · 전체 컷 */
+  var LS = { room: 'spaceSim.v3.room', work: 'spaceSim.v3.work', frame: 'spaceSim.v3.frame', scale: 'spaceSim.v3.scale', posX: 'spaceSim.v3.posX', wall: 'spaceSim.v3.wall', view: 'spaceSim.v3.view' };
+  var state = { room: 'veranda', work: '01', frame: 'white', scale: 1, posX: 0.5, wall: 'orig', view: 'full' };
+
+  /* 저장된 마지막 선택을 읽기만 한다(초기 로드에서 덮어쓰지 않음) */
+  try {
+    var sr = localStorage.getItem(LS.room); if (sr && ROOM_BY[sr]) state.room = sr;
+    var sw = localStorage.getItem(LS.work); if (sw && WORK_BY[sw]) state.work = sw;
+    var sf = localStorage.getItem(LS.frame); if (sf && FRAME_STYLE[sf]) state.frame = sf;
+    var ss = parseFloat(localStorage.getItem(LS.scale)); if (isFinite(ss)) state.scale = Math.min(1.6, Math.max(0.5, ss));
+    var sp = parseFloat(localStorage.getItem(LS.posX)); if (isFinite(sp)) state.posX = Math.min(1, Math.max(0, sp));
+    var slw = localStorage.getItem(LS.wall); if (slw && WALL_BY[slw]) state.wall = slw;
+    var slv = localStorage.getItem(LS.view); if (slv === 'full' || slv === 'close') state.view = slv;
+  } catch (e) {}
+
+  function save(key, val) { try { localStorage.setItem(LS[key], String(val)); } catch (e) {} }
+
+  var el = {
+    rooms: document.getElementById('rooms'), stage: document.getElementById('stage'),
+    bgwrap: document.getElementById('bgwrap'), bgimg: document.getElementById('bgimg'), tint: document.getElementById('tint'),
+    guide: document.getElementById('guide'), glabel: document.getElementById('glabel'),
+    chip: document.getElementById('roomchip'), art: document.getElementById('art'), artimg: document.getElementById('artimg'),
+    viewSeg: document.getElementById('viewSeg'), tinyHint: document.getElementById('tinyHint'), tinyBtn: document.getElementById('tinyBtn'),
+    wallSeg: document.getElementById('wallSeg'), wallShow: document.getElementById('wallShow'),
+    combo: document.getElementById('combo'), saveBtn: document.getElementById('saveBtn'), status: document.getElementById('status'),
+    recs: document.getElementById('recs'), recsTitle: document.getElementById('recsTitle'),
+    frameSeg: document.getElementById('frameSeg'), scaleSeg: document.getElementById('scaleSeg'), scaleRange: document.getElementById('scaleRange'),
+    scaleShow: document.getElementById('scaleShow'), sizeRead: document.getElementById('sizeRead'), fitNote: document.getElementById('fitNote'), sizeNote: document.getElementById('sizeNote'),
+    centerRead: document.getElementById('centerRead'), hangTip: document.getElementById('hangTip'), posSeg: document.getElementById('posSeg'),
+    infoTitle: document.getElementById('infoTitle'), infoMeta: document.getElementById('infoMeta'), infoNote: document.getElementById('infoNote'),
+    infoDesc: document.getElementById('infoDesc'), infoTags: document.getElementById('infoTags'), infoLink: document.getElementById('infoLink'),
+    strip: document.getElementById('strip'), stripHint: document.getElementById('stripHint')
+  };
+  /* ---------- 이미지 에셋 캐시 ----------
+     배경은 <img id="bgimg"> 한 장으로만 그린다(canvas/getImageData 없음 → 테인트·메모리·iOS 캔버스 제한과 무관).
+     마스크(mask_*.png)는 벽지 색을 바꿀 때만 쓰이고, 실패하거나 아직 안 왔으면 원본 배경을 그대로 둔다. */
+  var bgCache = {}, maskCache = {}, assetProm = {};
+  var workCache = {}, last = null;
+
+  function imgOk(im) { return !!(im && im.complete && im.naturalWidth > 0); }
+  function imgReady(img) {
+    return new Promise(function (res, rej) {
+      if (!img) return rej(new Error('no image'));
+      if (img.complete && img.naturalWidth) return res(img);
+      img.onload = function () { res(img); };
+      img.onerror = function () { rej(new Error('image load failed')); };
+    });
+  }
+  function loadImg(src) { var im = new Image(); im.decoding = 'async'; im.src = src; return im; }
+  /* 방 배경과 마스크를 준비한다. 둘 중 하나가 실패해도 거절하지 않고 {bg, mask} 로 알려 준다. */
+  function ensureRoomAssets(roomKey) {
+    var room = ROOM_BY[roomKey];
+    if (!bgCache[roomKey]) bgCache[roomKey] = loadImg(room.img);
+    if (!maskCache[roomKey]) maskCache[roomKey] = loadImg(room.mask);
+    if (!assetProm[roomKey]) {
+      assetProm[roomKey] = Promise.all([
+        imgReady(bgCache[roomKey]).then(function () { return true; }, function () { return false; }),
+        imgReady(maskCache[roomKey]).then(function () { return true; }, function () { return false; })
+      ]).then(function (r) { return { bg: r[0], mask: r[1] }; });
+    }
+    return assetProm[roomKey];
+  }
+
+  /* ---------- 배경 + 벽지 색 ----------
+     배경 사진은 평범한 <img> 라 항상 먼저 보인다. 벽지 색은 '원본'이 아닐 때만
+     틴트 레이어(background-color x mask RGB multiply, mask-image 알파)를 그 위에 얹는다.
+     반환값: 벽지 틴트까지 반영됐으면 true, 마스크가 아직/실패면 false. */
+  function applyBackground() {
+    var key = state.room, room = ROOM_BY[key];
+    if (el.bgimg.getAttribute('src') !== room.img) el.bgimg.setAttribute('src', room.img);
+    el.bgimg.setAttribute('alt', room.name + ' 공간 사진');
+    var wall = WALL_BY[state.wall];
+    var tint = el.tint;
+    if (!wall || !wall.hex) {                 /* 원본 벽 — 틴트 없음, 배경 그대로 */
+      tint.style.display = 'none';
+      el.stage.dataset.wall = 'orig';
+      return true;
+    }
+    if (!imgOk(maskCache[key])) {              /* 마스크 준비 전/실패 — 배경을 가리지 않고 원본 유지 */
+      tint.style.display = 'none';
+      el.stage.dataset.wall = 'orig';
+      return false;
+    }
+    var murl = 'url("' + room.mask + '")';
+    tint.style.backgroundColor = wall.hex;
+    tint.style.backgroundImage = murl;
+    tint.style.webkitMaskImage = murl; tint.style.maskImage = murl;
+    tint.style.display = 'block';
+    el.stage.dataset.wall = state.wall;
+    return true;
+  }
+  function syncBackground() {
+    var key = state.room;
+    if (applyBackground()) return;
+    ensureRoomAssets(key).then(function () {
+      if (state.room === key) applyBackground();
+    }).catch(function () {});
+  }
+
+  function fmt(n) {
+    var v = Math.round(n * 10) / 10;
+    return (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+  }
+
+  /* ---------- 미세한 장지·캔버스 질감 타일 (128px, 한 번만 만들어 CSS·Canvas가 같이 씀) ---------- */
+  function makeGrainTile() {
+    var n = 128, c = document.createElement('canvas'); c.width = c.height = n;
+    var ctx = c.getContext('2d');
+    var im = ctx.createImageData(n, n), d = im.data, seed = 20261226;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        var i = (y * n + x) * 4;
+        var v = 128 + (rnd() - 0.5) * 40;
+        v += ((x & 3) === 0 ? -5 : 0) + ((y & 3) === 0 ? -5 : 0);
+        v = v < 0 ? 0 : (v > 255 ? 255 : v);
+        d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(im, 0, 0);
+    return c;
+  }
+  var grainTile = makeGrainTile();   /* Canvas 내보내기 전용 (화면 DOM 에는 얹지 않음) */
+
+  /* ---------- 레퍼런스식 2층 그림자 (1280 기준 px) ---------- */
+  function shadowLayers(lt) {
+    var sx = lt.dir === 'left' ? 1 : (lt.dir === 'right' ? -1 : 0);
+    function a(v) { return Math.min(0.9, v); }
+    return [
+      { dx: 0, dy: 1.1, blur: 2.2, a: a(0.20) },
+      { dx: sx * 2.4, dy: 4.0, blur: 7.5, a: a(0.15) },
+      { dx: sx * 7.5, dy: 11, blur: 21, a: a(0.08) }
+    ];
+  }
+  function shadowCss(lt, unit) {
+    return shadowLayers(lt).map(function (L) {
+      return L.dx * unit + 'px ' + L.dy * unit + 'px ' + L.blur * unit + 'px rgba(' + lt.rgb + ',' + L.a.toFixed(3) + ')';
+    });
+  }
+
+  /* ---------- 정적 UI 만들기 ---------- */
+  function buildRooms() {
+    el.rooms.innerHTML = '';
+    ROOMS.forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'room'; b.setAttribute('role', 'tab');
+      b.dataset.room = r.key; b.textContent = r.short || r.name;
+      b.addEventListener('click', function () {
+        if (state.room === r.key) return;
+        state.room = r.key; state.posX = 0.5;
+        save('room', r.key); save('posX', state.posX);
+        el.status.textContent = '';
+        renderAll();
+        syncBackground();
+      });
+      el.rooms.appendChild(b);
+    });
+  }
+
+  function buildWalls() {
+    el.wallSeg.innerHTML = '';
+    WALLS.forEach(function (w) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'wallbtn'; b.dataset.wall = w.key;
+      b.setAttribute('aria-pressed', 'false');
+      var dot = document.createElement('span'); dot.className = 'dot';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = w.name;
+      b.appendChild(dot); b.appendChild(nm);
+      b.addEventListener('click', function () {
+        if (state.wall === w.key) return;
+        state.wall = w.key; save('wall', w.key);
+        el.status.textContent = '';
+        syncBackground();
+        renderWalls();
+        layout();
+      });
+      el.wallSeg.appendChild(b);
+    });
+  }
+  function renderWalls() {
+    var room = ROOM_BY[state.room];
+    Array.prototype.forEach.call(el.wallSeg.querySelectorAll('.wallbtn'), function (b) {
+      var on = b.dataset.wall === state.wall;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var w = WALL_BY[b.dataset.wall];
+      var dot = b.querySelector('.dot');
+      if (dot) dot.style.setProperty('--c', w.hex || room.origWall);
+    });
+    el.wallShow.textContent = WALL_BY[state.wall].name === '원본' ? room.short + ' 원본' : WALL_BY[state.wall].name;
+  }
+
+  function buildStrip() {
+    el.strip.innerHTML = '';
+    WORKS.forEach(function (w) {
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'wcard'; c.dataset.work = w.id;
+      c.setAttribute('aria-pressed', 'false');
+      c.setAttribute('aria-label', w.title + ', ' + w.listed + ' cm, ' + w.year);
+      var th = document.createElement('span'); th.className = 'wthumb';
+      var im = document.createElement('img'); im.src = w.img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      th.appendChild(im);
+      var tt = document.createElement('span'); tt.className = 'wtitle'; tt.textContent = w.title;
+      var mt = document.createElement('span'); mt.className = 'wmeta'; mt.textContent = fmt(w.w) + ' × ' + fmt(w.h) + ' cm · ' + w.year;
+      c.appendChild(th); c.appendChild(tt); c.appendChild(mt);
+      c.addEventListener('click', function () { selectWork(w.id); });
+      el.strip.appendChild(c);
+    });
+    el.stripHint.textContent = '판매 중 ' + WORKS.length + '점';
+  }
+
+  function buildRecs() {
+    var room = ROOM_BY[state.room];
+    el.recsTitle.textContent = room.short + ' 추천 작품';
+    el.recs.innerHTML = '';
+    room.recs.forEach(function (rc) {
+      var w = WORK_BY[rc.id];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rec'; b.dataset.work = w.id; b.setAttribute('aria-pressed', 'false');
+      var top = document.createElement('span'); top.className = 'rec-top';
+      var th = document.createElement('span'); th.className = 'rec-thumb';
+      var im = document.createElement('img'); im.src = w.img; im.alt = ''; im.decoding = 'async'; th.appendChild(im);
+      var nm = document.createElement('span'); nm.className = 'rec-name';
+      var bb = document.createElement('b'); bb.textContent = w.title;
+      var sp = document.createElement('span'); sp.textContent = fmt(w.w) + ' × ' + fmt(w.h) + ' cm · ' + w.year;
+      nm.appendChild(bb); nm.appendChild(sp); top.appendChild(th); top.appendChild(nm);
+      var why = document.createElement('span'); why.className = 'rec-why'; why.textContent = rc.why;
+      b.appendChild(top); b.appendChild(why);
+      b.addEventListener('click', function () { selectWork(w.id); });
+      el.recs.appendChild(b);
+    });
+  }
+
+  function selectWork(id) {
+    if (!WORK_BY[id]) return;
+    state.work = id; state.posX = 0.5;
+    save('work', id); save('posX', state.posX);
+    el.status.textContent = '';
+    renderAll();
+  }
+
+  function isSmallWork(wk) { return wk.w <= 35 && wk.h <= 35; }
+
+  /* ---------- 현재 상태를 화면에 반영 ---------- */
+  function renderAll() {
+    var room = ROOM_BY[state.room], wk = WORK_BY[state.work];
+
+    Array.prototype.forEach.call(el.rooms.children, function (b) {
+      var on = b.dataset.room === state.room;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    el.stage.dataset.light = room.light.dir;
+    el.stage.dataset.view = state.view;
+    renderWalls();
+    Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.view === state.view ? 'true' : 'false'); });
+
+    /* 240cm 눈금 가이드는 벽면 마스크로 잘려 보이게 (-webkit- 접두사 포함) */
+    var maskUrl = 'url("' + room.mask + '")';
+    el.guide.style.webkitMaskImage = maskUrl; el.guide.style.maskImage = maskUrl;
+
+    el.chip.innerHTML = '';
+    var chipA = document.createElement('b'); chipA.textContent = room.name;
+    var chipB = document.createElement('i'); chipB.textContent = room.refLabel + ' · 스케일 기준';
+    el.chip.appendChild(chipA); el.chip.appendChild(chipB);
+
+    if (el.artimg.getAttribute('src') !== wk.img) el.artimg.src = wk.img;
+    el.artimg.alt = wk.title + ' — ' + wk.year + ', 장지에 채색, ' + wk.listed + ' cm';
+    el.art.dataset.frame = state.frame;
+
+    Array.prototype.forEach.call(el.frameSeg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.frame === state.frame ? 'true' : 'false'); });
+    Array.prototype.forEach.call(el.strip.querySelectorAll('.wcard'), function (b) { b.setAttribute('aria-pressed', b.dataset.work === state.work ? 'true' : 'false'); });
+
+    buildRecs();
+    Array.prototype.forEach.call(el.recs.querySelectorAll('.rec'), function (b) { b.setAttribute('aria-pressed', b.dataset.work === state.work ? 'true' : 'false'); });
+
+    el.hangTip.textContent = '걸이 팁 · ' + room.tip;
+    el.scaleRange.value = String(state.scale);
+
+    /* 정보 카드 */
+    el.infoTitle.textContent = wk.title;
+    el.infoMeta.innerHTML = '';
+    var a1 = document.createElement('span'); a1.className = 'num'; a1.textContent = String(wk.year);
+    el.infoMeta.appendChild(a1);
+    el.infoMeta.appendChild(document.createTextNode(' · 장지에 채색 · ' + fmt(wk.w) + ' × ' + fmt(wk.h) + ' cm (가로 × 세로)'));
+    var listedNums = (wk.listed.match(/[\d.]+/g) || []).map(Number);
+    var differs = !(listedNums.length > 1 && Math.abs(listedNums[0] - wk.w) < 0.16 && Math.abs(listedNums[1] - wk.h) < 0.16);
+    if (differs) {
+      el.infoNote.hidden = false;
+      el.infoNote.textContent = '작가 표기 ' + wk.listed + ' cm · 사진 비율에 맞춘 표시 크기예요.';
+    } else {
+      el.infoNote.hidden = true; el.infoNote.textContent = '';
+    }
+    el.infoDesc.textContent = wk.desc;
+    el.infoTags.innerHTML = '';
+    wk.rooms.forEach(function (k) {
+      var li = document.createElement('li'); li.textContent = '#' + (ROOM_BY[k].short || ROOM_BY[k].name); el.infoTags.appendChild(li);
+    });
+    if (wk.post) { el.infoLink.href = wk.post; el.infoLink.hidden = false; } else { el.infoLink.hidden = true; }
+
+    layout();
+    syncBackground();
+  }
+
+  /* ---------- 레이아웃 계산 (무대 px 기준) + 캔버스와 공식 공유 ---------- */
+  function compute(W, H) {
+    var room = ROOM_BY[state.room], wk = WORK_BY[state.work], fs = FRAME_STYLE[state.frame];
+    var b = room.box;
+    var bx = b.x / 100 * W, by = b.y / 100 * H, bw = b.w / 100 * W, bh = b.h / 100 * H;
+    var pxCm = bw / room.wallCm;
+    var framePx = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm) : 0;
+    var availW = Math.max(8, bw - 2 * framePx), availH = Math.max(8, bh - 2 * framePx);
+    var maxFit = Math.min(availW / (wk.w * pxCm), availH / (wk.h * pxCm));
+    var eff = state.scale, fitted = false;
+    if (eff > maxFit + 0.004) { eff = maxFit; fitted = true; }
+    var artW = wk.w * eff * pxCm, artH = wk.h * eff * pxCm;
+    var outerW = artW + 2 * framePx, outerH = artH + 2 * framePx;
+    var freeX = Math.max(0, bw - outerW), freeY = Math.max(0, bh - outerH);
+    var left = bx + freeX * state.posX, top = by + freeY * 0.5;
+    var centerCm = (room.floorY / 100 * H - (top + outerH / 2)) / pxCm;
+    var aboveFurnCm = ((b.y + b.h) / 100 * H - (top + outerH / 2)) / pxCm;
+
+    /* --- 확대 컷: 작품이 무대 가로 60%·세로 68%를 채우도록 배율 k, 배경은 배율 z로 크롭 --- */
+    var k = Math.min((W * 0.60) / outerW, (H * 0.68) / outerH);
+    k = Math.max(k, 1.12);
+    var caw = artW * k, cah = artH * k;
+    var cfp = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm * k) : 0;
+    var cw = caw + 2 * cfp, chh = cah + 2 * cfp;
+    if (chh > H * 0.80) { var s1 = (H * 0.80) / chh; k *= s1; caw = artW * k; cah = artH * k; cfp = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm * k) : 0; cw = caw + 2 * cfp; chh = cah + 2 * cfp; }
+    if (cw > W * 0.86) { var s2 = (W * 0.86) / cw; k *= s2; caw = artW * k; cah = artH * k; cfp = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm * k) : 0; cw = caw + 2 * cfp; chh = cah + 2 * cfp; }
+    var ccx = W * 0.5, ccy = H * 0.455;
+    var cleft = ccx - cw / 2, ctop = ccy - chh / 2;
+    var zmax = W < 520 ? 3.0 : 2.5;
+    var z = Math.max(1.3, Math.min(k, zmax));
+    var fcx = left + outerW / 2, fcy = top + outerH / 2;
+    var tx = Math.min(0, Math.max(W - W * z, ccx - fcx * z));
+    /* 세로: 화면 아래 끝이 가구 윗선(furnY) 살짝 아래에 오도록 — 가구·식물 윗부분이 프레임 하단에 걸쳐 현장감 유지 */
+    var bottomTarget = Math.min(1, (room.furnY || 0.6) + 0.045);
+    var tyWanted = H - bottomTarget * H * z;
+    var tyMin = H - H * z, tyMax = 0;
+    var ty = Math.min(tyMax, Math.max(tyMin, tyWanted));
+    if (bottomTarget - 1 / z < 0) ty = 0;
+
+    return { bx: bx, by: by, bw: bw, bh: bh, pxCm: pxCm, framePx: framePx, eff: eff, fitted: fitted, maxFit: maxFit,
+      artW: artW, artH: artH, outerW: outerW, outerH: outerH, freeX: freeX, freeY: freeY, left: left, top: top, centerCm: centerCm, aboveFurnCm: aboveFurnCm,
+      close: { k: k, z: z, tx: tx, ty: ty, left: cleft, top: ctop, outerW: cw, outerH: chh, framePx: cfp, artW: caw, artH: cah } };
+  }
+
+  /* 240cm 높이 눈금 SVG (무대 px) */
+  function guideSvg(room, W, H) {
+    var xg = room.guideX * W, y0 = room.ceilY / 100 * H, y1 = room.floorY / 100 * H;
+    var fs = Math.max(9.5, Math.min(14, W * 0.0135));
+    var aw = Math.max(3.5, fs * 0.38), ah = Math.max(6, fs * 0.66);
+    var d = 'M' + xg.toFixed(1) + ' ' + y0.toFixed(1) + 'V' + y1.toFixed(1);
+    var at = 'M' + (xg - aw).toFixed(1) + ' ' + (y0 + ah).toFixed(1) + 'L' + xg.toFixed(1) + ' ' + y0.toFixed(1) + 'L' + (xg + aw).toFixed(1) + ' ' + (y0 + ah).toFixed(1);
+    var ab = 'M' + (xg - aw).toFixed(1) + ' ' + (y1 - ah).toFixed(1) + 'L' + xg.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + (xg + aw).toFixed(1) + ' ' + (y1 - ah).toFixed(1);
+    return '<svg width="100%" height="100%" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="' + d + '" stroke="rgba(255,255,255,.60)" stroke-width="' + (fs * 0.34).toFixed(2) + '"/>' +
+      '<path d="' + at + '" stroke="rgba(255,255,255,.60)" stroke-width="' + (fs * 0.30).toFixed(2) + '"/>' +
+      '<path d="' + ab + '" stroke="rgba(255,255,255,.60)" stroke-width="' + (fs * 0.30).toFixed(2) + '"/>' +
+      '<path d="' + d + '" stroke="rgba(27,42,36,.74)" stroke-width="' + (fs * 0.105).toFixed(2) + '"/>' +
+      '<path d="' + at + '" stroke="rgba(27,42,36,.74)" stroke-width="' + (fs * 0.12).toFixed(2) + '"/>' +
+      '<path d="' + ab + '" stroke="rgba(27,42,36,.74)" stroke-width="' + (fs * 0.12).toFixed(2) + '"/>' +
+      '</g>' +
+      '</svg>';
+  }
+
+  function layout() {
+    var sw = el.stage.clientWidth;
+    if (!sw) return;
+    /* aspect-ratio 를 지원하지 않는 iOS 에서도 무대 높이가 0 으로 접히지 않게: 16:10 비율을 px 로 보정 */
+    var wantH = Math.round(sw * 0.625);
+    if (Math.abs(el.stage.clientHeight - wantH) > 1) el.stage.style.height = wantH + 'px';
+    var sh = el.stage.clientHeight;
+    if (!sh) return;
+    var room = ROOM_BY[state.room], wk = WORK_BY[state.work], lt = room.light;
+    var g = compute(sw, sh);
+    last = g;
+    var close = state.view === 'close';
+    var cg = g.close;
+
+    var a = el.art.style;
+    if (close) {
+      a.left = cg.left.toFixed(2) + 'px'; a.top = cg.top.toFixed(2) + 'px';
+      a.width = cg.outerW.toFixed(2) + 'px'; a.height = cg.outerH.toFixed(2) + 'px';
+      a.padding = cg.framePx.toFixed(2) + 'px';
+      a.setProperty('--frp', cg.framePx.toFixed(2) + 'px');
+      el.bgwrap.style.transform = 'translate(' + cg.tx.toFixed(2) + 'px,' + cg.ty.toFixed(2) + 'px) scale(' + cg.z.toFixed(4) + ')';
+    } else {
+      a.left = g.left.toFixed(2) + 'px'; a.top = g.top.toFixed(2) + 'px';
+      a.width = g.outerW.toFixed(2) + 'px'; a.height = g.outerH.toFixed(2) + 'px';
+      a.padding = g.framePx.toFixed(2) + 'px';
+      a.setProperty('--frp', g.framePx.toFixed(2) + 'px');
+      el.bgwrap.style.transform = '';
+    }
+    a.setProperty('--fga', lt.dir === 'left' ? '135deg' : (lt.dir === 'right' ? '225deg' : '180deg'));
+
+    /* 깔끔한 2~3층 그림자 + 얇은 프레임 bevel */
+    var unit = Math.max(0.32, sw / 1280) * (close ? cg.k : 1);
+    var parts = shadowCss(lt, unit);
+    if (state.frame !== 'none') {
+      var fs = FRAME_STYLE[state.frame];
+      if (lt.dir === 'left') { parts.push('inset 1px 1px 0 ' + fs.hi); parts.push('inset -1px -1px 0 ' + fs.lo); }
+      else if (lt.dir === 'right') { parts.push('inset -1px 1px 0 ' + fs.hi); parts.push('inset 1px -1px 0 ' + fs.lo); }
+      else { parts.push('inset 0 1px 0 ' + fs.hi); parts.push('inset 0 -1px 0 ' + fs.lo); }
+    }
+    a.boxShadow = parts.join(', ');
+
+    /* 240cm 눈금 + 라벨(라벨은 마스크 밖 별도 요소라 가구·식물에 가리지 않음) */
+    el.guide.innerHTML = guideSvg(room, sw, sh);
+    var gfs = Math.max(9.5, Math.min(14, sw * 0.0135));
+    var gaw = Math.max(3.5, gfs * 0.38);
+    el.glabel.style.fontSize = gfs.toFixed(1) + 'px';
+    el.glabel.style.right = (sw - (room.guideX * sw - gaw - gfs * 0.4)).toFixed(1) + 'px';
+    el.glabel.style.top = (room.ceilY / 100 * sh + gfs * 1.15).toFixed(1) + 'px';
+
+    /* 작은 작품 힌트 */
+    el.tinyHint.hidden = !(isSmallWork(wk) && state.view === 'full');
+
+    var shownW = wk.w * g.eff, shownH = wk.h * g.eff;
+    el.sizeRead.innerHTML = '';
+    el.sizeRead.appendChild(document.createTextNode('지금 걸린 크기 '));
+    var b1 = document.createElement('b'); b1.textContent = '가로 ' + fmt(shownW) + ' × 세로 ' + fmt(shownH) + ' cm';
+    el.sizeRead.appendChild(b1);
+    el.sizeRead.appendChild(document.createTextNode(' (' + g.eff.toFixed(2) + '×)'));
+    el.scaleShow.textContent = g.eff.toFixed(2) + '×';
+
+    el.fitNote.hidden = !g.fitted;
+    if (g.fitted) el.fitNote.textContent = '이 벽면 높이에 맞춰 ' + g.eff.toFixed(2) + '×로 자동 조정했어요.';
+
+    var wallFrac = (wk.w * g.eff) / room.wallCm;
+    var smallOnWall = !g.fitted && wallFrac < 0.16;
+    el.sizeNote.hidden = !smallOnWall;
+    if (smallOnWall) el.sizeNote.textContent = '이 벽면에는 아담한 크기예요 — 「확대 컷」으로 가까이에서 크게 볼 수 있어요.';
+
+    el.centerRead.innerHTML = '';
+    el.centerRead.appendChild(document.createTextNode('그림 중심 높이 약 '));
+    var b2 = document.createElement('b'); b2.textContent = Math.round(g.centerCm) + 'cm';
+    el.centerRead.appendChild(b2);
+    el.centerRead.appendChild(document.createTextNode(' (바닥 기준)'));
+
+    Array.prototype.forEach.call(el.scaleSeg.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', Math.abs(parseFloat(b.dataset.scale) - state.scale) < 0.001 ? 'true' : 'false');
+    });
+    updatePosButtons();
+
+    el.combo.innerHTML = '';
+    var bb = document.createElement('b'); bb.textContent = room.short + ' · ' + wk.title;
+    el.combo.appendChild(bb);
+    var extras = [FRAME_STYLE[state.frame].label, g.eff.toFixed(2) + '×' + (Math.abs(state.scale - g.eff) > 0.004 ? ' (벽면 맞춤)' : '')];
+    if (state.wall !== 'orig') extras.push('벽지 ' + WALL_BY[state.wall].name);
+    if (state.view === 'close') extras.push('확대 컷 · 약 ' + (cg.k).toFixed(1) + '배');
+    el.combo.appendChild(document.createTextNode(' · ' + extras.join(' · ')));
+  }
+
+  function updatePosButtons() {
+    var bucket = state.posX < 0.25 ? '0' : (state.posX > 0.75 ? '1' : '0.5');
+    Array.prototype.forEach.call(el.posSeg.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.pos === bucket ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- 조작 이벤트 ---------- */
+  el.viewSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-view]'); if (!b) return;
+    if (state.view === b.dataset.view) return;
+    state.view = b.dataset.view; save('view', state.view); el.status.textContent = '';
+    el.stage.dataset.view = state.view;
+    Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x.dataset.view === state.view ? 'true' : 'false'); });
+    layout();
+  });
+  el.tinyBtn.addEventListener('click', function () {
+    state.view = 'close'; save('view', state.view);
+    el.stage.dataset.view = state.view;
+    Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x.dataset.view === state.view ? 'true' : 'false'); });
+    layout();
+  });
+  el.frameSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-frame]'); if (!b) return;
+    state.frame = b.dataset.frame; save('frame', state.frame); el.status.textContent = ''; renderAll();
+  });
+
+  el.scaleSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-scale]'); if (!b) return;
+    state.scale = parseFloat(b.dataset.scale); save('scale', state.scale); el.status.textContent = ''; layout();
+  });
+
+  el.scaleRange.addEventListener('input', function () {
+    state.scale = Math.min(1.6, Math.max(0.5, parseFloat(el.scaleRange.value)));
+    el.status.textContent = ''; layout();
+  });
+  el.scaleRange.addEventListener('change', function () { save('scale', state.scale); });
+
+  el.posSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-pos]'); if (!b) return;
+    state.posX = parseFloat(b.dataset.pos); save('posX', state.posX); el.status.textContent = ''; layout();
+  });
+
+  /* 좌우 드래그 (전체 컷에서만) */
+  var drag = null;
+  el.stage.addEventListener('pointerdown', function (e) {
+    if (state.view !== 'full') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!last || last.freeX < 2) { drag = null; return; }
+    drag = { x: e.clientX, posX: state.posX, freeX: last.freeX };
+    el.stage.classList.add('dragging');
+    try { el.stage.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  el.stage.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    state.posX = Math.max(0, Math.min(1, drag.posX + dx / drag.freeX));
+    layout();
+  });
+  function endDrag() {
+    if (!drag) return;
+    drag = null; el.stage.classList.remove('dragging');
+    save('posX', state.posX);
+  }
+  el.stage.addEventListener('pointerup', endDrag);
+  el.stage.addEventListener('pointercancel', endDrag);
+  el.stage.addEventListener('lostpointercapture', endDrag);
+
+  /* ---------- PNG 저장 (캔버스 1280×800) — CSS와 같은 그림자·프레임·벽지·확대 컷 ---------- */
+  function loadLit(cache, src) {
+    return new Promise(function (res, rej) {
+      var im = cache[src];
+      if (im && im.complete && im.naturalWidth) return res(im);
+      var n = new Image();
+      n.onload = function () { cache[src] = n; res(n); };
+      n.onerror = function () { rej(new Error('image load failed: ' + src)); };
+      n.src = src;
+      cache[src] = n;
+    });
+  }
+
+  function renderCanvas() {
+    var W = 1280, H = 800;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    var room = ROOM_BY[state.room], wk = WORK_BY[state.work], lt = room.light;
+    var g = compute(W, H), close = state.view === 'close', cg = g.close;
+
+    /* 0) 배경 — 항상 보이는 <img> 에서 그리고, 벽지 색은 마스크와 곱셈 합성으로 반영 (getImageData 없음) */
+    var base = document.createElement('canvas'); base.width = W; base.height = H;
+    var bctx = base.getContext('2d');
+    bctx.drawImage(el.bgimg, 0, 0, W, H);
+    var mk = maskCache[room.key];
+    var ewall = WALL_BY[state.wall];
+    if (ewall && ewall.hex && imgOk(mk)) {
+      var tc = document.createElement('canvas'); tc.width = W; tc.height = H;
+      var tctx = tc.getContext('2d');
+      tctx.fillStyle = ewall.hex; tctx.fillRect(0, 0, W, H);
+      tctx.globalCompositeOperation = 'multiply';
+      tctx.drawImage(mk, 0, 0, W, H);
+      tctx.globalCompositeOperation = 'destination-in';
+      tctx.drawImage(mk, 0, 0, W, H);
+      tctx.globalCompositeOperation = 'source-over';
+      bctx.drawImage(tc, 0, 0);
+    }
+    if (close) {
+      var sxf = (-cg.tx / cg.z) / W * 1280, syf = (-cg.ty / cg.z) / H * 800;
+      var swf = (W / cg.z) / W * 1280, shf = (H / cg.z) / H * 800;
+      ctx.drawImage(base, sxf, syf, swf, shf, 0, 0, W, H);
+    } else {
+      ctx.drawImage(base, 0, 0, W, H);
+    }
+
+    /* 1) 240cm 눈금 (전체 컷일 때, 벽면 마스크로 잘라서) */
+    if (!close) {
+      var gcv = document.createElement('canvas'); gcv.width = W; gcv.height = H;
+      var gx = gcv.getContext('2d');
+      var xg = room.guideX * W, y0 = room.ceilY / 100 * H, y1 = room.floorY / 100 * H;
+      var fs = Math.max(9.5, Math.min(14, W * 0.0135));
+      var aw = Math.max(3.5, fs * 0.38), ah = Math.max(6, fs * 0.66);
+      function drawGuide(ctx2) {
+        ctx2.lineCap = 'round'; ctx2.lineJoin = 'round';
+        ctx2.strokeStyle = 'rgba(255,255,255,.60)'; ctx2.lineWidth = fs * 0.34;
+        ctx2.beginPath(); ctx2.moveTo(xg, y0); ctx2.lineTo(xg, y1); ctx2.stroke();
+        ctx2.lineWidth = fs * 0.30;
+        ctx2.beginPath(); ctx2.moveTo(xg - aw, y0 + ah); ctx2.lineTo(xg, y0); ctx2.lineTo(xg + aw, y0 + ah); ctx2.stroke();
+        ctx2.beginPath(); ctx2.moveTo(xg - aw, y1 - ah); ctx2.lineTo(xg, y1); ctx2.lineTo(xg + aw, y1 - ah); ctx2.stroke();
+        ctx2.strokeStyle = 'rgba(27,42,36,.74)'; ctx2.lineWidth = fs * 0.105;
+        ctx2.beginPath(); ctx2.moveTo(xg, y0); ctx2.lineTo(xg, y1); ctx2.stroke();
+        ctx2.lineWidth = fs * 0.12;
+        ctx2.beginPath(); ctx2.moveTo(xg - aw, y0 + ah); ctx2.lineTo(xg, y0); ctx2.lineTo(xg + aw, y0 + ah); ctx2.stroke();
+        ctx2.beginPath(); ctx2.moveTo(xg - aw, y1 - ah); ctx2.lineTo(xg, y1); ctx2.lineTo(xg + aw, y1 - ah); ctx2.stroke();
+      }
+      drawGuide(gx);
+      if (imgOk(mk)) {
+        gx.globalCompositeOperation = 'destination-in';
+        gx.drawImage(mk, 0, 0, W, H);
+        gx.globalCompositeOperation = 'source-over';
+      }
+      ctx.drawImage(gcv, 0, 0);
+      /* 라벨은 마스크와 무관하게 또렷이 */
+      ctx.save();
+      ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+      ctx.font = '600 ' + fs.toFixed(1) + 'px "Bodoni Moda", "Pretendard", Georgia, serif';
+      ctx.lineWidth = fs * 0.30; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineJoin = 'round';
+      ctx.strokeText('240cm', xg - aw - fs * 0.4, y0 + fs * 2.5);
+      ctx.fillStyle = 'rgba(27,42,36,.88)';
+      ctx.fillText('240cm', xg - aw - fs * 0.4, y0 + fs * 2.5);
+      ctx.restore();
+    }
+
+    /* 2) 작품 위치·크기 (전체 컷 / 확대 컷) */
+    var A = close ? { left: cg.left, top: cg.top, outerW: cg.outerW, outerH: cg.outerH, framePx: cg.framePx, artW: cg.artW, artH: cg.artH }
+                  : { left: g.left, top: g.top, outerW: g.outerW, outerH: g.outerH, framePx: g.framePx, artW: g.artW, artH: g.artH };
+
+    /* 벽면 그림자 — 레퍼런스처럼 얇고 맑게 */
+    shadowLayers(lt).forEach(function (L) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(' + lt.rgb + ',' + L.a.toFixed(3) + ')';
+      ctx.shadowBlur = L.blur; ctx.shadowOffsetX = L.dx; ctx.shadowOffsetY = L.dy;
+      ctx.fillStyle = 'rgb(' + lt.rgb + ')';
+      ctx.fillRect(A.left, A.top, A.outerW, A.outerH);
+      ctx.restore();
+    });
+
+    var f = state.frame, fp = A.framePx;
+    var x1 = A.left, y1 = A.top, x2 = A.left + A.outerW, y2 = A.top + A.outerH;
+    var ix = x1 + fp, iy = y1 + fp, iw = A.artW, ih = A.artH;
+
+    /* 프레임 */
+    if (f !== 'none') {
+      var fsS = FRAME_STYLE[f];
+      var grad;
+      if (lt.dir === 'left') grad = ctx.createLinearGradient(x1, y1, x2, y2);
+      else if (lt.dir === 'right') grad = ctx.createLinearGradient(x2, y1, x1, y2);
+      else grad = ctx.createLinearGradient(0, y1, 0, y2);
+      grad.addColorStop(0, fsS.st[0]); grad.addColorStop(0.46, fsS.st[1]); grad.addColorStop(0.54, fsS.st[2]); grad.addColorStop(1, fsS.st[3]);
+      ctx.fillStyle = grad; ctx.fillRect(x1, y1, A.outerW, A.outerH);
+      var eg;
+      if (lt.dir === 'left') eg = ctx.createLinearGradient(x1, y1, x2, y2);
+      else if (lt.dir === 'right') eg = ctx.createLinearGradient(x2, y1, x1, y2);
+      else eg = ctx.createLinearGradient(0, y1, 0, y2);
+      eg.addColorStop(0, fsS.hi); eg.addColorStop(0.5, 'rgba(0,0,0,0)'); eg.addColorStop(1, fsS.lo);
+      var bw = Math.max(1, fp * 0.16);
+      ctx.strokeStyle = eg; ctx.lineWidth = bw;
+      ctx.strokeRect(x1 + bw / 2, y1 + bw / 2, A.outerW - bw, A.outerH - bw);
+    }
+
+    /* 그림 — 원작 색감 그대로 */
+    ctx.drawImage(el.artimg, ix, iy, iw, ih);
+
+    /* 아주 옅은 장지·캔버스 질감 */
+    ctx.save();
+    ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.globalAlpha = 0.055;
+    ctx.fillStyle = ctx.createPattern(grainTile, 'repeat');
+    ctx.fillRect(ix, iy, iw, ih);
+    ctx.restore();
+
+    /* 얇은 안쪽 인셋 */
+    ctx.save();
+    ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+    var ed = Math.max(1, 1.6 * (close ? cg.k : 1) * (W / 1280));
+    if (lt.dir !== 'right') {
+      ctx.fillStyle = 'rgba(8,6,4,.20)'; ctx.fillRect(ix + iw - ed, iy, ed, ih); ctx.fillRect(ix, iy + ih - ed, iw, ed);
+      ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fillRect(ix, iy, ed, ih); ctx.fillRect(ix, iy, iw, ed);
+    } else {
+      ctx.fillStyle = 'rgba(8,6,4,.20)'; ctx.fillRect(ix, iy, ed, ih); ctx.fillRect(ix, iy + ih - ed, iw, ed);
+      ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fillRect(ix + iw - ed, iy, ed, ih); ctx.fillRect(ix, iy, iw, ed);
+    }
+    ctx.restore();
+
+    if (f === 'none') {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.16)';
+      ctx.fillRect(ix, iy, iw, 1.2); ctx.fillRect(ix, iy, 1.2, ih);
+      ctx.fillStyle = 'rgba(0,0,0,.26)';
+      ctx.fillRect(ix, iy + ih - 1.4, iw, 1.4); ctx.fillRect(ix + iw - 1.4, iy, 1.4, ih);
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(22,16,10,.24)'; ctx.lineWidth = 1;
+      ctx.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
+    } else {
+      ctx.strokeStyle = FRAME_STYLE[f].inner; ctx.lineWidth = 1;
+      ctx.strokeRect(ix - 0.5, iy - 0.5, iw + 1, ih + 1);
+    }
+
+    /* 3) 하단 캡션 (콜라주용 클린 컷은 window.__noCaption로 끌 수 있음) */
+    if (window.__noCaption) return c;
+    var gh = Math.round(H * 0.23);
+    var cg2 = ctx.createLinearGradient(0, H - gh, 0, H);
+    cg2.addColorStop(0, 'rgba(13,21,16,0)'); cg2.addColorStop(0.5, 'rgba(13,21,16,.52)'); cg2.addColorStop(1, 'rgba(13,21,16,.88)');
+    ctx.fillStyle = cg2; ctx.fillRect(0, H - gh, W, gh);
+
+    var pad = 46;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#F7F4EC';
+    ctx.font = '600 32px Hahmlet, "Apple SD Gothic Neo", "Noto Sans KR", serif';
+    ctx.fillText(room.short + ' · ' + wk.title, pad, H - 56);
+    ctx.font = '500 20px Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    ctx.fillStyle = 'rgba(247,244,236,.92)';
+    var subParts = [String(wk.year), '장지에 채색', fmt(wk.w) + ' × ' + fmt(wk.h) + ' cm (가로 × 세로)', FRAME_STYLE[state.frame].label];
+    if (g.fitted) subParts.push(g.eff.toFixed(2) + '× 화면 맞춤');
+    if (state.wall !== 'orig') subParts.push('벽지 ' + WALL_BY[state.wall].name);
+    if (close) subParts.push('확대 컷');
+    ctx.fillText(subParts.join(' · '), pad, H - 24);
+    ctx.textAlign = 'right';
+    ctx.font = '600 17px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillStyle = 'rgba(247,244,236,.8)';
+    ctx.fillText('김지니 작가 · 공간 시뮬레이터', W - pad, H - 24);
+    return c;
+  }
+
+  var exporting = false;
+
+  function doExport() {
+    var room = ROOM_BY[state.room], wk = WORK_BY[state.work];
+    try {
+      var c = renderCanvas();
+      var url = c.toDataURL('image/png');
+      var a = document.createElement('a');
+      var safe = (room.short + '_' + wk.title + (state.view === 'close' ? '_확대' : '')).replace(/[^\w가-힣]+/g, '_').replace(/^_+|_+$/g, '');
+      a.href = url; a.download = '김지니_공간시뮬레이터_' + safe + '.png';
+      a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      el.status.textContent = 'PNG 이미지를 만들었어요 — 공유 화면에서 저장하거나 보내세요.';
+      window.__lastExport = c; /* QA용 (화면에는 영향 없음) */
+    } catch (err) {
+      el.status.textContent = '이 환경에서는 이미지 저장이 막혀 있어요. 화면 캡처를 이용해 주세요.';
+    }
+    exporting = false;
+  }
+
+  el.saveBtn.addEventListener('click', function () {
+    if (exporting) return;
+    exporting = true;
+    var room = ROOM_BY[state.room], wk = WORK_BY[state.work];
+    el.status.textContent = '';
+    Promise.all([
+      ensureRoomAssets(state.room),
+      loadLit(workCache, wk.img),
+      imgReady(el.artimg)
+    ]).then(function () {
+      doExport();
+    }).catch(function () {
+      exporting = false;
+      el.status.textContent = '이미지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+    });
+  });
+
+  /* ---------- 시작 ---------- */
+  buildRooms();
+  buildWalls();
+  buildStrip();
+  ensureRoomAssets(state.room).then(function () { syncBackground(); }).catch(function () {});
+  ROOMS.forEach(function (r) { if (r.key !== state.room) { setTimeout(function () { ensureRoomAssets(r.key); }, 600); } });
+
+  window.addEventListener('resize', layout);
+  if (window.ResizeObserver) { new ResizeObserver(layout).observe(el.stage); }
+  window.addEventListener('load', function () { layout(); syncBackground(); });
+
+  renderAll();
+  layout();
+})();
+</script>
+</body>
+</html>
