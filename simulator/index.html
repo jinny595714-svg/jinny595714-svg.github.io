@@ -1079,30 +1079,37 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var centerCm = (room.floorY / 100 * H - (top + outerH / 2)) / pxCm;
     var aboveFurnCm = ((b.y + b.h) / 100 * H - (top + outerH / 2)) / pxCm;
 
-    /* --- 확대 컷: 작품이 무대 가로 60%·세로 68%를 채우도록 배율 k, 배경은 배율 z로 크롭 --- */
-    var k = Math.min((W * 0.60) / outerW, (H * 0.68) / outerH);
-    k = Math.max(k, 1.12);
+    /* --- 확대 컷: 자연스러운 미디엄 샷.
+       배경 사진(1024×640)이 픽셀 뭉개짐 없이 견디는 만큼만 당긴다 — 줌 상한 1.75배.
+       작품은 무대 세로 58%·가로 64%를 넘지 않게 키우고(최소 1.0배 = 전체 컷보다 작아지지 않음),
+       화면 아래 27%는 가구(소파 등받이·헤드보드·식탁 상판·라탄 의자)가 차지하도록
+       배경 뷰포트의 세로 기준(bottomTarget)을 가구 윗선(furnY) 아래로 넉넉히 잡는다.
+       작품은 화면 중앙보다 약간 위(세로 41.5%)에 두되, 키가 큰 작품은 가구와 4.5% 틈을 두고 위로 올린다. */
+    var CLOSE_KMAX = 1.75, CLOSE_FURN = 0.27, CLOSE_YC = 0.415, CLOSE_GAP = 0.045;
+    var k = Math.min((W * 0.64) / outerW, (H * 0.58) / outerH);
+    k = Math.max(1.0, Math.min(k, CLOSE_KMAX));
     var caw = artW * k, cah = artH * k;
     var cfp = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm * k) : 0;
     var cw = caw + 2 * cfp, chh = cah + 2 * cfp;
-    if (chh > H * 0.80) { var s1 = (H * 0.80) / chh; k *= s1; caw = artW * k; cah = artH * k; cfp = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm * k) : 0; cw = caw + 2 * cfp; chh = cah + 2 * cfp; }
-    if (cw > W * 0.86) { var s2 = (W * 0.86) / cw; k *= s2; caw = artW * k; cah = artH * k; cfp = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm * k) : 0; cw = caw + 2 * cfp; chh = cah + 2 * cfp; }
-    var ccx = W * 0.5, ccy = H * 0.455;
+    var ccx = W * 0.5;
+    var ccy = Math.min(H * CLOSE_YC, H * (1 - CLOSE_FURN - CLOSE_GAP) - chh / 2);
+    ccy = Math.max(ccy, H * 0.04 + chh / 2);
     var cleft = ccx - cw / 2, ctop = ccy - chh / 2;
     var zmax = W < 520 ? 3.0 : 2.5;
-    var z = Math.max(1.3, Math.min(k, zmax));
-    var fcx = left + outerW / 2, fcy = top + outerH / 2;
+    /* 배경 배율 z: 작품 배율 k와 같게 두어 원근이 어긋나지 않게 하고, 최소 1.3배·천장부터 보여도 가구가 27% 남는 배율 */
+    var z = Math.min(zmax, Math.max(k, 1.3, (1 - CLOSE_FURN) / (room.furnY || 0.6)));
+    var fcx = left + outerW / 2;
     var tx = Math.min(0, Math.max(W - W * z, ccx - fcx * z));
-    /* 세로: 화면 아래 끝이 가구 윗선(furnY) 살짝 아래에 오도록 — 가구·식물 윗부분이 프레임 하단에 걸쳐 현장감 유지 */
-    var bottomTarget = Math.min(1, (room.furnY || 0.6) + 0.045);
+    /* 세로: 화면 아래 27%가 가구 윗부분(furnY~)이 되도록 화면 아래 끝의 배경 위치를 furnY + 27%/z 로 잡는다 */
+    var bottomTarget = Math.min(1, (room.furnY || 0.6) + CLOSE_FURN / z);
     var tyWanted = H - bottomTarget * H * z;
     var tyMin = H - H * z, tyMax = 0;
     var ty = Math.min(tyMax, Math.max(tyMin, tyWanted));
-    if (bottomTarget - 1 / z < 0) ty = 0;
+    var kTxt = k >= CLOSE_KMAX - 0.004 ? '1.75' : k.toFixed(1);
 
     return { bx: bx, by: by, bw: bw, bh: bh, pxCm: pxCm, framePx: framePx, eff: eff, fitted: fitted, maxFit: maxFit,
       artW: artW, artH: artH, outerW: outerW, outerH: outerH, freeX: freeX, freeY: freeY, left: left, top: top, centerCm: centerCm, aboveFurnCm: aboveFurnCm,
-      close: { k: k, z: z, tx: tx, ty: ty, left: cleft, top: ctop, outerW: cw, outerH: chh, framePx: cfp, artW: caw, artH: cah } };
+      close: { k: k, kTxt: kTxt, z: z, tx: tx, ty: ty, left: cleft, top: ctop, outerW: cw, outerH: chh, framePx: cfp, artW: caw, artH: cah } };
   }
 
   /* 240cm 높이 눈금 SVG (무대 px) */
@@ -1209,7 +1216,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     el.combo.appendChild(bb);
     var extras = [FRAME_STYLE[state.frame].label, g.eff.toFixed(2) + '×' + (Math.abs(state.scale - g.eff) > 0.004 ? ' (벽면 맞춤)' : '')];
     if (state.wall !== 'orig') extras.push('벽지 ' + WALL_BY[state.wall].name);
-    if (state.view === 'close') extras.push('확대 컷 · 약 ' + (cg.k).toFixed(1) + '배');
+    if (state.view === 'close') extras.push('확대 컷 · 약 ' + cg.kTxt + '배');
     el.combo.appendChild(document.createTextNode(' · ' + extras.join(' · ')));
   }
 
