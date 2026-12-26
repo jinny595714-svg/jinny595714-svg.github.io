@@ -130,6 +130,59 @@ a{color:inherit}
 .chip input:checked + .chip-box::before{content:"✓";border-color:#E5D3AC;color:#F3E6C8;font-weight:800;}
 .chip input:focus-visible + .chip-box{outline:2px solid var(--gold);outline-offset:2px;}
 
+/* ---------- timetable summary ---------- */
+.tt{margin:0 0 13px;border:1px solid #DECDA9;border-radius:15px;background:#FCF8EE;overflow:hidden;}
+.tt summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none;background:linear-gradient(180deg,#FBF4E4,#F6EEDA);touch-action:manipulation;}
+.tt summary::-webkit-details-marker{display:none;}
+.tt summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:14px;}
+.tt-ico{flex:none;width:16px;height:16px;color:var(--gold-ink);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.tt-title{font-size:13.5px;font-weight:800;color:var(--green);letter-spacing:-.01em;}
+.tt-toggle{margin-left:auto;font-size:11px;font-weight:700;color:var(--gold-ink);letter-spacing:-.01em;}
+.tt-toggle::after{content:"접기";}
+.tt:not([open]) .tt-toggle::after{content:"펼치기";}
+.tt-chev{flex:none;width:14px;height:14px;color:var(--gold-ink);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease;}
+.tt[open] .tt-chev{transform:rotate(180deg);}
+.tt-body{padding:2px 12px 10px;}
+.tt-list{list-style:none;margin:0;padding:0;}
+.tt-row{display:grid;grid-template-columns:66px minmax(0,1fr);gap:7px;align-items:start;padding:7px 0;border-top:1px dashed #E6D9BF;}
+.tt-row:first-child{border-top:0;}
+.tt-day{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-top:2px;font-size:13px;font-weight:800;color:var(--green);line-height:1.3;letter-spacing:-.01em;white-space:nowrap;}
+.tt-day .oneday{display:inline-flex;align-items:center;height:15px;padding:0 5px;border-radius:999px;background:#F6E4BE;border:1px solid #E5C98E;color:#8A5A18;font-size:8.5px;font-weight:800;letter-spacing:-.02em;line-height:1;}
+.tt-times{display:flex;flex-wrap:wrap;gap:4px 5px;}
+.tt-time{display:inline-flex;align-items:center;min-height:23px;padding:1px 7px;border-radius:7px;background:#FFFDF8;border:1px solid #E3D3B2;font-size:11.5px;font-weight:700;color:#3A4B43;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.tt-row.wknd .tt-time{background:#F8F0E0;border-color:#DCC497;color:#5C4520;}
+.tt-foot{margin:6px 0 0;padding-top:8px;border-top:1px solid #E9DDC6;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#6C6553;line-height:1.4;letter-spacing:-.005em;word-break:keep-all;}
+.tt-foot::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold);}
+
+/* ---------- day & time chips ---------- */
+.day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+.day-chip{position:relative;display:block;cursor:pointer;touch-action:manipulation;margin:0;}
+.day-chip input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+.day-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:4px 0 3px;border:1.5px solid var(--line);border-radius:13px;background:#FFFEFB;line-height:1;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .08s ease;}
+.day-name{font-size:16.5px;font-weight:800;color:var(--green);letter-spacing:0;}
+.day-sub{display:flex;align-items:center;min-height:10px;font-size:8.5px;font-weight:800;color:#95651F;letter-spacing:-.03em;line-height:1;}
+.day-chip input:checked + .day-box{background:var(--green);border-color:var(--green);box-shadow:0 4px 10px rgba(30,63,51,.20),inset 0 0 0 1px var(--green);transform:translateY(-1px);}
+.day-chip input:checked + .day-box .day-name{color:#FBF7EC;}
+.day-chip input:checked + .day-box .day-sub{color:#E9D4A3;}
+.day-chip input:focus-visible + .day-box{outline:2px solid var(--gold);outline-offset:2px;}
+.day-chip.disabled{cursor:not-allowed;}
+.day-chip.disabled .day-box{background:#F3EFE6;border-style:dashed;border-color:#DDD3BF;box-shadow:none;transform:none;}
+.day-chip.disabled .day-name{color:#A9B0AA;}
+.day-chip.disabled .day-sub{color:#BBAF98;}
+.day-hint{margin:8px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;letter-spacing:-.005em;word-break:keep-all;}
+.day-hint.blocked{color:#8A5A18;}
+.tslots{margin-top:11px;display:flex;flex-direction:column;gap:9px;}
+.tslots-empty{margin:0;padding:11px 12px;border:1.5px dashed #DDD0B5;border-radius:12px;background:#FCF9F1;font-size:12.5px;font-weight:600;color:#7A7668;text-align:center;line-height:1.5;letter-spacing:-.005em;word-break:keep-all;}
+.tslot{border:1px solid #E4D6B8;border-radius:14px;background:linear-gradient(180deg,#FCF8EE,#FAF5E8);padding:10px 10px 11px;}
+.tslot-head{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.d-pill{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:26px;padding:0 8px;border-radius:8px;background:var(--green);color:#FBF7EC;font-size:13px;font-weight:800;line-height:1;box-shadow:0 3px 7px rgba(30,63,51,.18);}
+.tslot-cap{font-size:12px;font-weight:700;color:var(--gold-ink);letter-spacing:-.005em;}
+.tslot-cap b{color:var(--green);font-weight:800;}
+.tslot .chips{gap:6px;}
+.tslot .chip-box{min-height:40px;padding:0 12px 0 10px;font-size:13.5px;font-variant-numeric:tabular-nums;background:#FFFEFB;}
+.when-field.mini{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
+.when-field.mini label{font-size:12.5px;font-weight:600;color:var(--muted);}
+
 /* ---------- fields ---------- */
 .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .field label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--green);letter-spacing:-.005em;margin:0;}
@@ -195,6 +248,7 @@ a{color:inherit}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 .toast.error{background:#8F3A28;}
 .toast.ok{background:#1E3F33;}
+.toast.warn{background:#6B4F2A;}
 
 /* ---------- responsive ---------- */
 @media (min-width:560px){
@@ -325,14 +379,34 @@ a{color:inherit}
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           <span><b>토·일은 원데이 클래스만 예약할 수 있어요.</b></span>
         </p>
-        <div class="chips" role="group" aria-label="희망 요일 및 시간대 (복수 선택 가능)">
-          <label class="chip"><input type="checkbox" name="slot" value="평일 오전"><span class="chip-box">평일 오전</span></label>
-          <label class="chip"><input type="checkbox" name="slot" value="평일 오후"><span class="chip-box">평일 오후</span></label>
-          <label class="chip"><input type="checkbox" name="slot" value="평일 저녁"><span class="chip-box">평일 저녁</span></label>
-          <label class="chip"><input type="checkbox" name="slot" value="토요일"><span class="chip-box">토요일</span></label>
-          <label class="chip"><input type="checkbox" name="slot" value="일요일"><span class="chip-box">일요일</span></label>
+        <details class="tt" id="tt" open>
+          <summary>
+            <svg class="tt-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M12 14h2M16 14h.01M8 18h2M12 18h2"/></svg>
+            <span class="tt-title">수업 시간표 한눈에 보기</span>
+            <span class="tt-toggle" aria-hidden="true"></span>
+            <svg class="tt-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="tt-body">
+            <ul class="tt-list" id="ttList"></ul>
+            <p class="tt-foot">표에 없는 시간은 아래 직접 입력란에 적어 주세요</p>
+          </div>
+        </details>
+
+        <div class="day-grid" id="dayGrid" role="group" aria-label="희망 요일 선택 (복수 선택 가능)">
+          <label class="day-chip" data-day="월"><input type="checkbox" name="day" value="월"><span class="day-box"><span class="day-name">월</span><span class="day-sub"></span></span></label>
+          <label class="day-chip" data-day="화"><input type="checkbox" name="day" value="화"><span class="day-box"><span class="day-name">화</span><span class="day-sub"></span></span></label>
+          <label class="day-chip" data-day="수"><input type="checkbox" name="day" value="수"><span class="day-box"><span class="day-name">수</span><span class="day-sub"></span></span></label>
+          <label class="day-chip" data-day="목"><input type="checkbox" name="day" value="목"><span class="day-box"><span class="day-name">목</span><span class="day-sub"></span></span></label>
+          <label class="day-chip" data-day="금"><input type="checkbox" name="day" value="금"><span class="day-box"><span class="day-name">금</span><span class="day-sub"></span></span></label>
+          <label class="day-chip" data-day="토"><input type="checkbox" name="day" value="토"><span class="day-box"><span class="day-name">토</span><span class="day-sub">원데이</span></span></label>
+          <label class="day-chip" data-day="일"><input type="checkbox" name="day" value="일"><span class="day-box"><span class="day-name">일</span><span class="day-sub">원데이</span></span></label>
         </div>
-        <div class="field when-field">
+        <p class="day-hint" id="dayHint">수업 종류에 따라 주말 선택이 달라져요. 정규반은 평일만 진행해요.</p>
+
+        <div class="tslots" id="tslots">
+          <p class="tslots-empty" id="tslotsEmpty">요일을 선택하면 그 요일에 열리는 시간대가 바로 나타나요.</p>
+        </div>
+        <div class="field when-field mini">
           <label for="whenText">구체적인 날짜·시간이 있으면 적어 주세요 <em class="badge opt">선택</em></label>
           <input id="whenText" name="whenText" type="text" maxlength="40" placeholder="예: 1월 10일 토요일 오후 2시 희망" autocomplete="off" enterkeyhint="next">
         </div>
@@ -423,6 +497,28 @@ a{color:inherit}
     consult: '수업 상담·문의'
   };
 
+  /* 실제 수업 시간표 (작업실 수업일정표 원본 그대로) */
+  var DAY_ORDER = ['월', '화', '수', '목', '금', '토', '일'];
+  var WEEKEND = { '토': true, '일': true };
+  var SCHEDULE = {
+    '월': ['14:30 - 16:30', '16:30 - 18:30', '19:00 - 21:00'],
+    '화': ['14:30 - 16:30', '16:30 - 18:30', '19:00 - 21:00'],
+    '수': ['09:30 - 11:30', '14:30 - 16:30', '16:30 - 18:30', '19:00 - 21:00'],
+    '목': ['09:30 - 11:30', '11:30 - 13:30', '14:00 - 16:00', '16:00 - 18:00', '19:00 - 21:00'],
+    '금': ['10:00 - 12:00', '13:00 - 15:00', '14:00 - 16:00'],
+    '토': ['10:00 - 12:00', '13:00 - 15:00'],
+    '일': ['10:00 - 12:00', '13:00 - 15:00']
+  };
+  /* 요약 시간표 행 (월·화는 같은 시간대라 한 줄로 묶음) */
+  var TT_ROWS = [
+    { label: '월 · 화', days: ['월', '화'] },
+    { label: '수', days: ['수'] },
+    { label: '목', days: ['목'] },
+    { label: '금', days: ['금'] },
+    { label: '토', days: ['토'], wknd: true },
+    { label: '일', days: ['일'], wknd: true }
+  ];
+
   function $(sel, root){ return (root || document).querySelector(sel); }
   function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
@@ -434,6 +530,112 @@ a{color:inherit}
   var elName = $('#name'), elPhone = $('#phone'), elWhen = $('#whenText'), elMemo = $('#memo');
   var fieldName = $('#field-name'), fieldPhone = $('#field-phone');
   var errCls = $('#err-cls'), errName = $('#err-name'), errPhone = $('#err-phone');
+  var dayHint = $('#dayHint'), dayGrid = $('#dayGrid'), tslots = $('#tslots'), tslotsEmpty = $('#tslotsEmpty');
+
+  function mk(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---- timetable summary rows ---- */
+  function buildTimetable(){
+    var list = $('#ttList');
+    if (!list) return;
+    TT_ROWS.forEach(function(row){
+      var li = mk('li', 'tt-row' + (row.wknd ? ' wknd' : ''));
+      var day = mk('span', 'tt-day', row.label);
+      if (row.wknd) day.appendChild(mk('span', 'oneday', '원데이'));
+      var times = mk('span', 'tt-times');
+      SCHEDULE[row.days[0]].forEach(function(t){ times.appendChild(mk('span', 'tt-time', t)); });
+      li.appendChild(day);
+      li.appendChild(times);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---- per-day time chip groups (hidden until day is chosen) ---- */
+  function buildTimeGroups(){
+    if (!tslots) return;
+    DAY_ORDER.forEach(function(day){
+      var g = mk('div', 'tslot');
+      g.id = 'tslot-' + day;
+      g.hidden = true;
+      g.setAttribute('data-day', day);
+      var head = mk('div', 'tslot-head');
+      head.appendChild(mk('span', 'd-pill', day));
+      var cap = mk('span', 'tslot-cap');
+      cap.innerHTML = (WEEKEND[day] ? '원데이 시간대 ' : '가능한 시간대 ') + '<b>' + SCHEDULE[day].length + '개</b>';
+      head.appendChild(cap);
+      g.appendChild(head);
+      var chips = mk('div', 'chips');
+      SCHEDULE[day].forEach(function(time){
+        var lab = mk('label', 'chip tchip');
+        var inp = document.createElement('input');
+        inp.type = 'checkbox';
+        inp.name = 'tslot';
+        inp.value = day + ' ' + time;
+        inp.setAttribute('data-day', day);
+        inp.setAttribute('data-time', time);
+        lab.appendChild(inp);
+        lab.appendChild(mk('span', 'chip-box', time));
+        chips.appendChild(lab);
+      });
+      g.appendChild(chips);
+      tslots.insertBefore(g, tslotsEmpty);
+    });
+  }
+
+  /* ---- weekend block for 정규반 ---- */
+  function applyClassRules(){
+    var clsEl = $('input[name="cls"]:checked');
+    var cls = clsEl ? clsEl.value : '';
+    var blocked = cls === 'regular';
+    var cleared = false;
+    $$('input[name="day"]').forEach(function(inp){
+      var chip = inp.parentNode;
+      var wknd = !!WEEKEND[inp.value];
+      if (wknd && blocked){
+        if (inp.checked){ inp.checked = false; cleared = true; }
+        inp.disabled = true;
+        inp.setAttribute('aria-disabled', 'true');
+        chip.classList.add('disabled');
+      } else {
+        inp.disabled = false;
+        inp.removeAttribute('aria-disabled');
+        chip.classList.remove('disabled');
+      }
+    });
+    if (cleared){
+      $$('input[name="tslot"]:checked').forEach(function(t){
+        if (WEEKEND[t.getAttribute('data-day')]) t.checked = false;
+      });
+    }
+    if (dayHint){
+      dayHint.textContent = blocked
+        ? '정규반은 평일(월~금)만 선택할 수 있어요.'
+        : cls === 'oneday' ? '원데이 클래스는 주말(토·일)까지 월~일 모두 선택할 수 있어요.'
+        : cls === 'consult' ? '상담·문의는 월~일 어느 요일이든 편하게 골라 주세요.'
+        : '수업 종류에 따라 주말 선택이 달라져요. 정규반은 평일만 진행해요.';
+      dayHint.classList.toggle('blocked', blocked);
+    }
+    return cleared;
+  }
+
+  function syncTimeGroups(){
+    var days = $$('input[name="day"]:checked').map(function(i){ return i.value; });
+    if (tslotsEmpty) tslotsEmpty.hidden = days.length > 0;
+    DAY_ORDER.forEach(function(day){
+      var g = document.getElementById('tslot-' + day);
+      if (!g) return;
+      var on = days.indexOf(day) !== -1;
+      g.hidden = !on;
+      if (!on){
+        $$('input[name="tslot"]', g).forEach(function(t){ t.checked = false; });
+      }
+    });
+  }
 
   /* iOS Safari needs sms:<number>&body=..., Android needs sms:<number>?body=... */
   function isIOS(){
@@ -472,12 +674,22 @@ a{color:inherit}
   function readState(){
     var clsEl = $('input[name="cls"]:checked');
     var peopleEl = $('input[name="people"]:checked');
-    var slots = $$('input[name="slot"]:checked').map(function(el){ return el.value; });
+    var days = $$('input[name="day"]:checked').map(function(i){ return i.value; });
+    var schedule = [];
+    DAY_ORDER.forEach(function(day){
+      if (days.indexOf(day) === -1) return;
+      var times = [];
+      SCHEDULE[day].forEach(function(time){
+        var sel = $('input[name="tslot"][data-day="' + day + '"][data-time="' + time + '"]:checked');
+        if (sel) times.push(time);
+      });
+      schedule.push({ day: day, times: times });
+    });
     var memo = (elMemo.value || '').replace(/\s*\n+\s*/g, ' / ').replace(/\s+/g, ' ').trim();
     return {
       cls: clsEl ? clsEl.value : '',
       people: peopleEl ? peopleEl.value : '1명',
-      slots: slots,
+      schedule: schedule,
       whenText: (elWhen.value || '').replace(/\s+/g, ' ').trim(),
       name: (elName.value || '').replace(/\s+/g, ' ').trim(),
       phone: formatPhone(elPhone.value),
@@ -486,8 +698,9 @@ a{color:inherit}
   }
 
   function scheduleText(s){
-    var parts = [];
-    if (s.slots.length) parts.push(s.slots.join(', '));
+    var parts = s.schedule.map(function(g){
+      return g.day + ' ' + (g.times.length ? g.times.join(', ') : '시간 미정');
+    });
     if (s.whenText) parts.push(s.whenText);
     return parts.join(' / ');
   }
@@ -662,12 +875,40 @@ a{color:inherit}
   });
   form.addEventListener('change', function(e){
     var t = e.target;
+    if (t && t.name === 'cls'){
+      var cleared = applyClassRules();
+      syncTimeGroups();
+      render();
+      var sCls = readState();
+      if (!clsError(sCls)) setError('cls', '');
+      if (cleared) showToast('정규반은 평일 수업이에요 · 주말(토·일)은 원데이 클래스만 예약할 수 있어요.', 'warn', 3400);
+      return;
+    }
+    if (t && t.name === 'day'){
+      syncTimeGroups();
+      render();
+      return;
+    }
     render();
     var s = readState();
-    if (t && t.name === 'cls' && !clsError(s)) setError('cls', '');
     if (t === elPhone && !phoneError(s)) setError('phone', '');
   });
 
+  /* regular class: tapping a blocked weekend chip explains why */
+  if (dayGrid){
+    dayGrid.addEventListener('click', function(e){
+      var node = e.target;
+      while (node && node !== dayGrid && !(node.classList && node.classList.contains('day-chip'))) node = node.parentNode;
+      if (node && node !== dayGrid && node.classList.contains('disabled')){
+        showToast('주말(토·일)은 원데이 클래스만 예약할 수 있어요.', 'warn', 2800);
+      }
+    });
+  }
+
+  buildTimetable();
+  buildTimeGroups();
+  applyClassRules();
+  syncTimeGroups();
   render();
 
   /* exposed for QA only */
@@ -675,6 +916,8 @@ a{color:inherit}
     readState: readState,
     getMessage: function(){ return buildMessage(readState()); },
     getSmsHref: function(){ return smsHref(buildMessage(readState())); },
+    SCHEDULE: SCHEDULE,
+    DAY_ORDER: DAY_ORDER,
     isIOS: isIOS
   };
 })();
