@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B17" media="(prefers-color-scheme: dark)">
 <title>김지니 공간 시뮬레이터</title>
-<meta name="description" content="김지니 작가의 장지에 채색 작품을 실제 크기 그대로 4인 가족 거실·1인 가구 원룸·베란다·거실·안방·아이방·주방·서재 벽에 걸어 보는 공간 시뮬레이터 — 화판에 배접한 장지 종이결, 작품 설명 캡션, 벽지 색, 액자, 확대 컷">
+<meta name="description" content="김지니 작가의 장지에 채색 작품 61점을 실제 크기 그대로 4인 가족 거실·1인 가구 원룸·베란다·거실·안방·아이방·주방·서재 벽에 걸어 보는 공간 시뮬레이터 — 화판에 배접한 장지 종이결, 작품 설명 캡션, 상단에서 고르는 공간·액자·벽면 색, 화면 확대 줌(1~3배), 연도·크기 필터">
 <style>
 /*
   이 페이지가 될 수 있는 것 세 가지:
@@ -485,6 +485,126 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 @media (min-width: 1280px) {
   .recs-row .rec { flex: 1 1 100%; }
 }
+
+/* ================= v7: 상단 퀵 도크(공간·액자·벽면 색) · 화면 줌 · 작품 필터 ================= */
+.tagline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; min-width: 0; }
+.roomchip { display: inline-flex; max-width: 100%; }
+.roomchip b { flex: 0 0 auto; }
+.roomchip i { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage.zoomed { touch-action: none; cursor: grab; }
+.stage.zoomed.dragging { cursor: grabbing; }
+.stage[data-view="close"].zoomed { cursor: grab; }
+.zoomer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.zoomer.gesturing { transition: none; }
+.stagebar .stagehint { display: none; }
+@media (min-width: 640px) {
+  .stagebar .stagehint { display: inline; flex: 0 0 auto; margin-left: auto; padding-right: 2px; font-size: .74rem; color: var(--muted); letter-spacing: -.02em; white-space: nowrap; }
+}
+.zoombadge {
+  position: absolute; left: 10px; top: 10px; z-index: 26; min-height: 30px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.20); background: rgba(27,42,36,.62); color: #F7F4EC; cursor: pointer;
+  font-family: 'Bodoni Moda', 'Pretendard', Georgia, serif; font-weight: 700; font-size: .78rem; letter-spacing: .01em; line-height: 1;
+  font-variant-numeric: tabular-nums; box-shadow: 0 3px 10px rgba(10,16,13,.18); transition: background .2s ease, transform .1s ease;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.zoombadge:active { transform: scale(.96); }
+.zoombadge.is-on { background: rgba(30,63,51,.92); }
+.zoombar {
+  position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%); z-index: 27;
+  width: min(calc(100% - 20px), 330px); display: flex; align-items: center; gap: 2px;
+  padding: 3px 5px; border-radius: 999px; border: 1px solid rgba(27,42,36,.12);
+  background: rgba(250,248,242,.90); box-shadow: 0 8px 22px rgba(var(--shadow), .22);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.zoombar button {
+  flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent;
+  color: var(--ink); font-size: 1.34rem; font-weight: 500; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s ease, transform .1s ease;
+}
+.zoombar button:active { transform: scale(.94); background: var(--paper-2); }
+.zoombar .zreset { width: auto; min-width: 44px; padding: 0 9px; font-size: .8rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; border-left: 1px solid var(--line-soft); border-radius: 999px; }
+.zoombar input[type="range"] { flex: 1 1 auto; min-width: 0; height: 40px; margin: 0 2px; }
+.zoombar input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -9px; }
+@media (prefers-color-scheme: dark) {
+  .zoombar { background: rgba(28,39,34,.92); border-color: rgba(255,255,255,.10); }
+  .zoombadge { background: rgba(10,16,13,.66); }
+  .zoombadge.is-on { background: rgba(168,205,184,.92); color: #10201A; }
+}
+
+/* 상단 퀵 도크 — 미리보기 바로 아래에서 공간 · 액자 · 벽면 색을 한 번에 */
+.topdock {
+  margin-top: 8px; padding: 2px 12px; background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(var(--shadow), .05); min-width: 0; order: 0;
+}
+.dockrow { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; min-width: 0; }
+.dockrow + .dockrow { border-top: 1px solid var(--line-soft); }
+.docklabel { flex: 0 0 46px; display: flex; flex-direction: column; gap: 1px; padding-top: 3px; min-width: 0; }
+.docklabel span { font-size: .72rem; font-weight: 700; color: var(--muted); letter-spacing: .01em; line-height: 1.25; white-space: nowrap; }
+.docklabel small { font-size: .64rem; font-weight: 600; color: var(--green-2); letter-spacing: -.02em; line-height: 1.25; word-break: keep-all; }
+.dockbody { flex: 1 1 auto; min-width: 0; }
+.topdock .hhrow { padding: 0; margin: 0 0 3px; gap: 6px; flex-wrap: nowrap; }
+.topdock .hhlabel { font-size: .68rem; }
+.topdock .household { padding: 2px; flex: 0 1 auto; }
+.topdock .household button { min-height: 28px; padding: 0 9px; font-size: .74rem; }
+.topdock .rooms { padding: 0; gap: 5px; }
+.topdock .room { min-height: 38px; padding: 0 12px; font-size: .84rem; }
+.topdock .seg { gap: 5px; }
+.topdock .seg button { min-height: 40px; padding: 0 4px; border-radius: 10px; font-size: .8rem; gap: 4px; white-space: nowrap; }
+.topdock .seg button .sw { width: 10px; height: 10px; }
+.topdock #frameSeg { display: flex; grid-template-columns: none; }
+.topdock #frameSeg button { flex: 1 1 0; min-width: 0; }
+.topdock .walls { display: flex; gap: 4px; padding: 2px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line-soft); overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.topdock .walls::-webkit-scrollbar { display: none; }
+.topdock .wallbtn { flex: 1 1 0; min-width: 38px; min-height: 36px; padding: 0 2px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; flex-direction: row; gap: 4px; }
+.topdock .wallbtn .dot { width: 24px; height: 24px; }
+.topdock .wallbtn .nm { display: none; }
+.topdock .wallbtn[aria-pressed="true"] { background: var(--card); border: 0; box-shadow: 0 1px 4px rgba(var(--shadow), .18), 0 0 0 1.5px var(--green); }
+@media (min-width: 640px) {
+  .docklabel { flex-basis: 64px; }
+  .docklabel span { font-size: .78rem; }
+  .docklabel small { font-size: .7rem; }
+  .topdock { padding: 4px 16px; }
+  .dockrow { gap: 12px; padding: 9px 0; }
+  .topdock .wallbtn { flex: 0 0 auto; min-width: 0; padding: 0 11px 0 7px; min-height: 36px; }
+  .topdock .wallbtn .dot { width: 18px; height: 18px; }
+  .topdock .wallbtn .nm { display: block; font-size: .74rem; white-space: nowrap; }
+  .topdock .room { min-height: 40px; }
+}
+@media (min-width: 980px) {
+  .shell {
+    grid-template-areas:
+      "top     top"
+      "stage   ctrls"
+      "dock    ctrls"
+      "caption ctrls"
+      "savebar ctrls"
+      "recs    recs"
+      "strip   strip";
+  }
+  .topdock { grid-area: dock; margin-top: 12px; }
+  .ctrls { margin-top: 0; }
+  .ctl:first-child { margin-top: 0; }
+}
+
+/* 작품 필터 칩 */
+.stripfilters { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; min-width: 0; }
+.frow { display: flex; gap: 5px; overflow-x: auto; padding: 1px 2px 2px; scrollbar-width: none; min-width: 0; }
+.frow::-webkit-scrollbar { display: none; }
+.fchip {
+  flex: 0 0 auto; min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--paper-2); color: var(--ink-soft); font-size: .78rem; font-weight: 600; letter-spacing: -.01em;
+  white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .1s ease;
+}
+.fchip:active { transform: scale(.97); }
+.fchip small { font-size: .68rem; font-weight: 500; opacity: .72; font-variant-numeric: tabular-nums; }
+.fchip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #F7F4EC; }
+.fchip[aria-pressed="true"] small { opacity: .86; }
+@media (prefers-color-scheme: dark) { .fchip[aria-pressed="true"] { color: #12201A; } }
+.stripempty { padding: 14px 12px; border-radius: 12px; background: var(--paper-2); color: var(--muted); font-size: .84rem; }
+.cap-desc[hidden] { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
   .pbtn.is-busy::before { animation: none !important; }
@@ -496,19 +616,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 
   <header class="top">
     <h1 class="brand"><b>김지니</b><i>Space Studio</i></h1>
-    <p class="tagline">작품을 실제 크기 그대로 걸어 보고, 작품 설명까지 한눈에 — 4인 가족 거실 · 1인 가구 원룸 · 베란다 · 거실 · 안방 · 아이방 · 주방 · 서재</p>
+    <p class="tagline">실제 크기 그대로 걸어 보는 공간 시뮬레이터 · 작품 61점 · 공간 8곳</p>
   </header>
-
-  <div class="hhrow">
-    <span class="hhlabel" id="hhLabel">가구 형태</span>
-    <div class="household" id="household" role="group" aria-labelledby="hhLabel">
-      <button type="button" data-hh="all" aria-pressed="true">전체</button>
-      <button type="button" data-hh="family" aria-pressed="false">4인 가족</button>
-      <button type="button" data-hh="single" aria-pressed="false">1인 가구</button>
-    </div>
-  </div>
-
-  <nav class="rooms" id="rooms" role="tablist" aria-label="공간 선택"></nav>
 
   <section class="stagewrap" aria-label="공간 미리보기">
     <div class="stagebar">
@@ -516,22 +625,66 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
         <button type="button" data-view="full" aria-pressed="true">전체 컷</button>
         <button type="button" data-view="close" aria-pressed="false">확대 컷</button>
       </div>
+      <span class="stagehint">두 손가락으로 확대 · 끌어서 이동</span>
+    </div>
+    <div class="stage" id="stage" data-light="left" data-view="full" data-zoom="off">
+      <div class="zoomer" id="zoomer">
+        <div class="bgwrap" id="bgwrap">
+          <img class="bgimg" id="bgimg" src="bg_veranda.jpg" alt="" draggable="false" decoding="async">
+          <div class="tint" id="tint" aria-hidden="true"></div>
+        </div>
+        <div class="guide" id="guide" aria-hidden="true"></div>
+        <div class="glabel" id="glabel" aria-hidden="true">240cm</div>
+        <div class="art" id="art" data-frame="white">
+          <div class="glass">
+            <img class="artimg" id="artimg" src="w01.jpg" alt="" draggable="false">
+          </div>
+        </div>
+      </div>
+      <button class="zoombadge" id="zoomBadge" type="button" aria-label="화면 확대 배율 — 누르면 1배로 초기화">1.0×</button>
+      <div class="zoombar" id="zoombar" role="group" aria-label="화면 확대 조절">
+        <button type="button" id="zoomOut" aria-label="줌 아웃">−</button>
+        <input type="range" id="zoomRange" min="1" max="3" step="0.1" value="1" aria-label="화면 확대 배율">
+        <button type="button" id="zoomIn" aria-label="줌 인">+</button>
+        <button type="button" id="zoomReset" class="zreset" aria-label="1배로 초기화">1×</button>
+      </div>
     </div>
     <p class="roomchip" id="roomchip"></p>
-    <div class="stage" id="stage" data-light="left" data-view="full">
-      <div class="bgwrap" id="bgwrap">
-        <img class="bgimg" id="bgimg" src="bg_veranda.jpg" alt="" draggable="false" decoding="async">
-        <div class="tint" id="tint" aria-hidden="true"></div>
+    <p class="tinyhint" id="tinyHint" hidden><span>작은 작품이에요 · 확대 컷으로 크게 볼 수 있어요</span><button type="button" id="tinyBtn">확대 컷으로 보기</button></p>
+  </section>
+
+  <section class="topdock" id="topdock" aria-label="공간·액자·벽면 빠른 선택">
+    <div class="dockrow dock-space">
+      <div class="docklabel"><span>공간</span></div>
+      <div class="dockbody">
+        <div class="hhrow">
+          <span class="hhlabel" id="hhLabel">가구 형태</span>
+          <div class="household" id="household" role="group" aria-labelledby="hhLabel">
+            <button type="button" data-hh="all" aria-pressed="true">전체</button>
+            <button type="button" data-hh="family" aria-pressed="false">4인 가족</button>
+            <button type="button" data-hh="single" aria-pressed="false">1인 가구</button>
+          </div>
+        </div>
+        <nav class="rooms" id="rooms" role="tablist" aria-label="공간 선택"></nav>
       </div>
-      <div class="guide" id="guide" aria-hidden="true"></div>
-      <div class="glabel" id="glabel" aria-hidden="true">240cm</div>
-      <div class="art" id="art" data-frame="white">
-        <div class="glass">
-          <img class="artimg" id="artimg" src="w01.jpg" alt="" draggable="false">
+    </div>
+    <div class="dockrow">
+      <div class="docklabel"><span>액자</span><small id="frameShow">화판</small></div>
+      <div class="dockbody">
+        <div class="seg frames" id="frameSeg" role="group" aria-label="액자 선택">
+          <button type="button" data-frame="none" aria-pressed="true" aria-label="화판(무프레임)"><span class="sw" style="--c:#C9BBA6"></span><span>화판</span></button>
+          <button type="button" data-frame="white" aria-pressed="false" aria-label="슬림 화이트"><span class="sw" style="--c:#F6F4EE"></span><span>화이트</span></button>
+          <button type="button" data-frame="oak" aria-pressed="false" aria-label="밝은 원목"><span class="sw" style="--c:#C49C6A"></span><span>원목</span></button>
+          <button type="button" data-frame="walnut" aria-pressed="false" aria-label="짙은 월넛"><span class="sw" style="--c:#4B3223"></span><span>월넛</span></button>
         </div>
       </div>
     </div>
-    <p class="tinyhint" id="tinyHint" hidden><span>작은 작품이에요 · 확대 컷으로 크게 볼 수 있어요</span><button type="button" id="tinyBtn">확대 컷으로 보기</button></p>
+    <div class="dockrow">
+      <div class="docklabel"><span>벽면 색</span><small id="wallShow">원본</small></div>
+      <div class="dockbody">
+        <div class="walls" id="wallSeg" role="group" aria-label="벽지 색 선택"></div>
+      </div>
+    </div>
   </section>
 
   <article class="caption" id="caption" aria-live="polite">
@@ -573,21 +726,6 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   <section class="ctrls" aria-label="걸기 설정">
 
     <div class="ctl">
-      <h2 class="ctl-h">벽지 색 <small id="wallShow">원본</small></h2>
-      <div class="walls" id="wallSeg" role="group" aria-label="벽지 색 선택"></div>
-    </div>
-
-    <div class="ctl">
-      <h2 class="ctl-h">액자 · 화판 <small>화판에 붙인 장지 결 그대로</small></h2>
-      <div class="seg" id="frameSeg" role="group" aria-label="액자 선택">
-        <button type="button" data-frame="none" aria-pressed="false"><span class="sw" style="--c:#C9BBA6"></span>화판(무프레임)</button>
-        <button type="button" data-frame="white" aria-pressed="true"><span class="sw" style="--c:#F6F4EE"></span>슬림 화이트</button>
-        <button type="button" data-frame="oak" aria-pressed="false"><span class="sw" style="--c:#C49C6A"></span>밝은 원목</button>
-        <button type="button" data-frame="walnut" aria-pressed="false"><span class="sw" style="--c:#4B3223"></span>짙은 월넛</button>
-      </div>
-    </div>
-
-    <div class="ctl">
       <h2 class="ctl-h">크기 <small id="scaleShow">1.00×</small></h2>
       <div class="seg" id="scaleSeg" role="group" aria-label="크기 배율">
         <button type="button" data-scale="1" aria-pressed="true">실제 비율</button>
@@ -621,6 +759,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 
   <section class="stripwrap" aria-labelledby="stripTitle">
     <div class="sec-h"><h2 id="stripTitle">작품 고르기</h2><span id="stripHint"></span></div>
+    <div class="stripfilters" aria-label="작품 필터">
+      <div class="frow" id="yearFilter" role="group" aria-label="연도 필터"></div>
+      <div class="frow" id="sizeFilter" role="group" aria-label="크기 필터"></div>
+    </div>
     <div class="strip" id="strip"></div>
   </section>
 
@@ -760,20 +902,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   var WORKS = [
     { id: '01', title: '비밀정원', year: 2026, listed: '91.9 × 116.9', ho: '50호', w: 91.9, h: 116.9, img: 'w01.jpg', post: 'https://blog.naver.com/jnk5955/224202928809', rooms: ['veranda', 'living', 'master', 'family'],
       desc: '초록으로 둘러싸인 정원 속 한가운데 놓인 테이블은 사람들이 마주 앉아 말없이도 생각과 감정을 공유하던 자리이다. 그림 속 어항은 욕심된 생각보단 비워 내자는 의미이다.' },
-    { id: '11', title: '그림 속에 앉다 — 초록의 위로', year: 2025, listed: '91.9 × 116.9', ho: '50호', w: 91.9, h: 116.9, img: 'w02.jpg', post: 'https://blog.naver.com/jnk5955/224174619257', rooms: ['veranda', 'living', 'study'],
-      desc: '초록 창문은 창이면서 동시에 또 하나의 세계로, 안과 밖의 경계가 흐려진 공간이다. 마치 물멍과 초록 힐링의 위로를 전달하는 것이다. 빈 어항은 새장 밖으로 나온 새처럼 자유롭게 세상을 다니라는 의미로써 어떤 구속 없이 살아갔으면 하는 바람이다.' },
-    { id: '12', title: '생각이 쉬어가는 자리', year: 2025, listed: '90.9 × 72.7', ho: '30호', w: 72.7, h: 90.9, img: 'w03.jpg', post: 'https://blog.naver.com/jnk5955/224189547519', rooms: ['kids', 'study', 'family'],
-      desc: '의자에 묶인 풍선들은 가볍게 떠오른 생각들이지만, 쉽게 흘려보내지 않고 신중하게 바라보려는 마음의 깊이다. 가볍지만 가볍지 않은 생각들. 이곳에 머무는 동안, 생각은 잠시 흔들리며 숨을 고른다.' },
-    { id: '14', title: '초록 속에 숨은 집', year: 2025, listed: '60.6 × 90.9', ho: '30호', w: 60.6, h: 90.9, img: 'w04.jpg', post: 'https://blog.naver.com/jnk5955/223996569692', rooms: ['veranda', 'living', 'study'],
-      desc: '소란스러운 현실의 공간에서 나와, 조용하고 평온한 공간을 찾고자 한다. 아무도 알 수 없는 자연 깊은 곳으로 말이다. 조용하고 평온함이 존재하는 공간이 한옥이라 생각한다.' },
-    { id: '19', title: '자연의 공간 속에서', year: 2024, listed: '60.6 × 72.2', ho: '20호', w: 60.6, h: 72.2, img: 'w05.jpg', post: 'https://blog.naver.com/jnk5955/223409687522', rooms: ['veranda', 'study', 'living', 'single'],
-      desc: '일상과 자연이 공존하는 공간은? 그린색의 초록이 우리 곁으로 가깝게 만나 공간에 어울려지며 스며드는 공간 속 하나의 위로를 전하고 싶다.' },
-    { id: '18', title: '자연에서 나누는 대화들', year: 2025, listed: '65.1 × 45.1', ho: '15호', w: 43.5, h: 65.1, img: 'w06.jpg', post: 'https://blog.naver.com/jnk5955/223764906900', rooms: ['veranda', 'kids', 'living', 'family'],
-      desc: '자연 속 플라밍고. 플라밍고는 아름다움을 상징하는 동물이다. 그러한 동물이 우리의 일상 속 장소 베란다 풍경을 가져왔다. 이러한 풍경은 지친 현실에서 유토피아적 생동감이 넘치는 공간으로, 플라밍고처럼 우리 자신이 드넓고 여유 있는 삶을 느꼈으면 한다.' },
     { id: '05', title: '물빛에 머무는 시간', year: 2026, listed: '45.5 × 50.5', ho: '', w: 45.5, h: 50.5, img: 'w07.jpg', post: 'https://blog.naver.com/jnk5955/224152476495', rooms: ['master', 'living', 'single'],
       desc: '달빛이 물 위에 스며들며 물빛과 하나가 되는 순간, 풍경은 경계 없는 빛의 공간으로 변합니다. 이 작품은 달빛과 물빛이 겹쳐 만들어낸 고요한 장면을 통해, 마음이 천천히 가라앉고 깊어지는 쉼의 시간을 이야기합니다.' },
-    { id: '13', title: '잠든 순간의 휴식', year: 2025, listed: '31.8 × 40.9', ho: '6호', w: 31.8, h: 40.9, img: 'w08.jpg', post: 'https://blog.naver.com/jnk5955/224165436809', rooms: ['master', 'single'],
-      desc: '순간의 휴식, 모든 걸 내려놓는 연습. 잠들기 직전, 생각은 풀에 맡기고 마음은 먼저 눕는다. 아무것도 정리하지 않아도 괜찮아지는 순간, 비로소 모든 것이 쉬고 있는 모습이다.' },
     { id: '02', title: '오아시스의 휴식', year: 2026, listed: '33.4 × 21.2', ho: '4호', w: 23.2, h: 33.4, img: 'w09.jpg', post: 'https://blog.naver.com/jnk5955/224383525020', rooms: ['kids', 'study'],
       desc: '메마른 사막 속 싱그러운 선인장과 시원한 수영장, 그리고 하얀 흔들의자가 어우러진 여유 속 공간. 나만의 오아시스를 담은 작품입니다.' },
     { id: '03', title: '마음의 정원', year: 2026, listed: '20.0 × 20.0', ho: '', w: 20.0, h: 20.0, img: 'w10.jpg', post: 'https://blog.naver.com/jnk5955/224369384132', rooms: ['master', 'kitchen'],
@@ -782,29 +912,135 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       desc: '초록에 둘러싸인 수영장은 마치 휴양지에 머무는 듯한 설렘과 여유를 전하며, 잔잔한 물결은 일상의 무게를 잠시 내려놓게 한다. 자연과 햇살이 어우러진 이 풍경은 나 자신에게 온전히 집중하는 여름의 휴식을 담아낸 작품이다.' },
     { id: '07', title: '쉼이 머무는 계단', year: 2026, listed: '21.2 × 33.4', ho: '4호', w: 21.2, h: 33.4, img: 'w12.jpg', post: 'https://blog.naver.com/jnk5955/224365784047', rooms: ['study'],
       desc: '삶은 계단을 오르는 여정과 닮아 있습니다. 앞만 바라보며 나아가는 시간도 필요하지만, 때로는 잠시 멈춰 숲 전체를 바라보는 여유가 우리를 더 단단하게 만듭니다. 이 작품은 성장의 길 위에서 마주하는 쉼과 안식의 순간을 담았습니다.' },
+    { id: '08', title: '생각이 쉬어가는 자리', year: 2026, listed: '28 × 15', ho: '', w: 25.4, h: 28.0, img: 'w16.jpg', post: 'https://blog.naver.com/jnk5955/224453194849', rooms: ['single', 'veranda', 'kids'],
+      desc: '복잡한 일상에서 잠시 멈춰 아무것도 하지 않아도 괜찮은 자리. 그 곳이 나에게는 이 그림 속 흔들의자이다.' },
+    { id: '09', title: '자연 휴식', year: 2026, listed: '20 × 20', ho: '', w: 20.0, h: 20.0, img: 'w17.jpg', post: 'https://blog.naver.com/jnk5955/224390024112', rooms: ['veranda', 'study', 'single'],
+      desc: '전체적으로 시선이 집중되는 폭포를 중심으로 시간의 흐름처럼 흘러가고 지나가는 순환들의 일상들을 편안하게 흘러가는 휴식이 되었으면 하는 작품이다.' },
+    { id: '11', title: '그림 속에 앉다 — 초록의 위로', year: 2025, listed: '91.9 × 116.9', ho: '50호', w: 91.9, h: 116.9, img: 'w02.jpg', post: 'https://blog.naver.com/jnk5955/224174619257', rooms: ['veranda', 'living', 'study'],
+      desc: '초록 창문은 창이면서 동시에 또 하나의 세계로, 안과 밖의 경계가 흐려진 공간이다. 마치 물멍과 초록 힐링의 위로를 전달하는 것이다. 빈 어항은 새장 밖으로 나온 새처럼 자유롭게 세상을 다니라는 의미로써 어떤 구속 없이 살아갔으면 하는 바람이다.' },
+    { id: '12', title: '생각이 쉬어가는 자리', year: 2025, listed: '90.9 × 72.7', ho: '30호', w: 72.7, h: 90.9, img: 'w03.jpg', post: 'https://blog.naver.com/jnk5955/224189547519', rooms: ['kids', 'study', 'family'],
+      desc: '의자에 묶인 풍선들은 가볍게 떠오른 생각들이지만, 쉽게 흘려보내지 않고 신중하게 바라보려는 마음의 깊이다. 가볍지만 가볍지 않은 생각들. 이곳에 머무는 동안, 생각은 잠시 흔들리며 숨을 고른다.' },
+    { id: '14', title: '초록 속에 숨은 집', year: 2025, listed: '60.6 × 90.9', ho: '30호', w: 60.6, h: 90.9, img: 'w04.jpg', post: 'https://blog.naver.com/jnk5955/223996569692', rooms: ['veranda', 'living', 'study'],
+      desc: '소란스러운 현실의 공간에서 나와, 조용하고 평온한 공간을 찾고자 한다. 아무도 알 수 없는 자연 깊은 곳으로 말이다. 조용하고 평온함이 존재하는 공간이 한옥이라 생각한다.' },
+    { id: '18', title: '자연에서 나누는 대화들', year: 2025, listed: '65.1 × 45.1', ho: '15호', w: 43.5, h: 65.1, img: 'w06.jpg', post: 'https://blog.naver.com/jnk5955/223764906900', rooms: ['veranda', 'kids', 'living', 'family'],
+      desc: '자연 속 플라밍고. 플라밍고는 아름다움을 상징하는 동물이다. 그러한 동물이 우리의 일상 속 장소 베란다 풍경을 가져왔다. 이러한 풍경은 지친 현실에서 유토피아적 생동감이 넘치는 공간으로, 플라밍고처럼 우리 자신이 드넓고 여유 있는 삶을 느꼈으면 한다.' },
+    { id: '13', title: '잠든 순간의 휴식', year: 2025, listed: '31.8 × 40.9', ho: '6호', w: 31.8, h: 40.9, img: 'w08.jpg', post: 'https://blog.naver.com/jnk5955/224165436809', rooms: ['master', 'single'],
+      desc: '순간의 휴식, 모든 걸 내려놓는 연습. 잠들기 직전, 생각은 풀에 맡기고 마음은 먼저 눕는다. 아무것도 정리하지 않아도 괜찮아지는 순간, 비로소 모든 것이 쉬고 있는 모습이다.' },
     { id: '15', title: '기억의 정원', year: 2025, listed: '25 × 25', ho: '', w: 25.0, h: 25.0, img: 'w13.jpg', post: 'https://blog.naver.com/jnk5955/224171871937', rooms: ['kitchen', 'master', 'single'],
       desc: '마음속에 남아 있는 따뜻한 순간들을 꽃으로 풀어낸 작품이다. 선명하면서도 부드러운 색들은 행복했던 시간, 그리움, 그리고 말로 하지 못한 감정들을 상징한다. 비어 있는 의자는 누군가의 자리를 떠올리게 하지만, 그 공백마저 이 정원에서는 따뜻하게 채워진다.' },
+    { id: '16', title: 'Thinking', year: 2025, listed: '31 × 40', ho: '6호', w: 31.0, h: 40.0, img: 'w18.jpg', post: 'https://blog.naver.com/jnk5955/224231688412', rooms: ['living', 'study', 'single'],
+      desc: '생각하는 자리. 우리는 사회에 어울려짐에 따라 생각이 달라지고 반영이 달라지는 것이다. 그치만 그 안에서 나만의 길과, 나만의 생각들의 길을 제대로 다 잡아가는 시간이다. 물방울과 휴식의 의자 조합 — 의자는 혼자만의 시간 속에서 나 자신을 돌아보고, 물방울은 되새겨 보는 시간들의 회상인 것이다.' },
+    { id: '17', title: 'Flower swimming', year: 2025, listed: '26 × 15', ho: '', w: 19.5, h: 26.0, img: 'w19.jpg', post: 'https://blog.naver.com/jnk5955/224193130378', rooms: ['kids', 'kitchen', 'single'],
+      desc: 'Flower swimming은 현실에서 나온 자유의 쾌감을 상징한다. 생각의 성숙의 튤립과 경쾌한 수영장이 합쳐져 세상으로서의 단단함이 사회에 던져짐을 점프대가 있는 수영장으로 풀어 보고 싶었다. 나 자신을 위한 자유를 마련하시길……!' },
+    { id: '19', title: '자연의 공간 속에서', year: 2024, listed: '60.6 × 72.2', ho: '20호', w: 60.6, h: 72.2, img: 'w05.jpg', post: 'https://blog.naver.com/jnk5955/223409687522', rooms: ['veranda', 'study', 'living', 'single'],
+      desc: '일상과 자연이 공존하는 공간은? 그린색의 초록이 우리 곁으로 가깝게 만나 공간에 어울려지며 스며드는 공간 속 하나의 위로를 전하고 싶다.' },
     { id: '20', title: '꽃 길', year: 2024, listed: '28.5 × 14.0', ho: '', w: 28.5, h: 11.5, img: 'w14.jpg', post: 'https://blog.naver.com/jnk5955/223354810855', rooms: ['kitchen', 'study'],
       desc: '행복을 찾아가는 길, 빛이 나는 길들을 만들어 가는 것이다. 좋은 길에 기다리기보다 스스로가 예쁨을 가져 오고 예쁘게 다듬어가는 나의 길을 꽃 길처럼 새겨가는 뱃길이다.' },
+    { id: '21', title: '자연 속 어딘가', year: 2024, listed: '45 × 25', ho: '8호', w: 41.8, h: 45.0, img: 'w20.jpg', post: 'https://blog.naver.com/jnk5955/223515502309', rooms: ['veranda', 'living', 'single'],
+      desc: '현실에서의 생각들, 마음들이 모여 따로 놓여질 때가 있다. 그런 모습들은 자연스러운 것이고, 당연스러운 것들인 것 같다. 그 삶 속에서 떠도는 생각들의 물고기와 우리만의 생각을 안정화하는 과정 속이다.' },
+    { id: '24', title: '정원 속 마음들', year: 2024, listed: '100 × 80', ho: '40호', w: 100.0, h: 100.0, img: 'w21.jpg', post: 'https://blog.naver.com/jnk5955/223319561788', rooms: ['family', 'living', 'veranda'],
+      desc: '온전하고 아름다운 정원, 따스한 공간 속 오로지 평온하고 여유가 가득한 정원이다. 여러 정원의 나눔 속에서 노란 꽃밭 속의 온전한 나, 나무 밑 물에 비친 그늘진 공간, 정원 가운데 흰 의자 속에서 공간을 거닐며 편안함을 만끽하고 즐겨 본다.' },
+    { id: '25', title: '자연 속 생각들', year: 2023, listed: '90.9 × 60.6', ho: '30호', w: 60.6, h: 90.9, img: 'w22.jpg', post: 'https://blog.naver.com/jnk5955/223233599523', rooms: ['living', 'family', 'veranda'],
+      desc: '어떤 욕심과 욕망을 비워내고 덜어내자. 지친 생각과 마음들을 비워 내며 성숙해지고 다듬어지면서, 어떤 삶에 쫓기지 말고 잡다한 마음들을 덜어내 마음 속 깊은 편안함을 찾아가는 것이다. 초현실적인 풍경에서는 비움에 있어 뿜어져 나오는 자유로움을 형상화한 물고기이다. 욕심을 비워내고 자유를 펼치는 세상을 보여 주고 싶었다.' },
+    { id: '28', title: '한옥 속 자연들', year: 2023, listed: '40.9 × 31.0', ho: '6호', w: 40.9, h: 31.0, img: 'w23.jpg', post: 'https://blog.naver.com/jnk5955/223127951787', rooms: ['study', 'veranda', 'living'],
+      desc: '' },
+    { id: '29', title: '자연의 자리', year: 2023, listed: '116.8 × 90', ho: '50호', w: 87.6, h: 116.8, img: 'w24.jpg', post: 'https://blog.naver.com/jnk5955/223121254470', rooms: ['living', 'family', 'study'],
+      desc: '휴식을 원하고 고요함 속에서 사색에 잠기는 순간들의 모습에 젖어들어 가는 과정 중이다. 가장 나다운 것들 찾아가는 순간들을 말하고 싶다.' },
+    { id: '30', title: '자연 속 의자', year: 2023, listed: '116.9 × 90', ho: '50호', w: 93.5, h: 116.9, img: 'w25.jpg', post: 'https://blog.naver.com/jnk5955/223116354996', rooms: ['living', 'family', 'study'],
+      desc: '기존 잎파리보다 화려한 몬스테라로, 화려한 삶에 쫓지 말고 소소함 속 아름다운 것들을 되찾으면 하는 바램의 메시지다. 나만의 자리, 나만의 공간 속에서 제일 아름다운 것들을 찾는 중이다.' },
+    { id: '31', title: '자연 속 말들', year: 2023, listed: '90.9 × 60.6', ho: '30호', w: 67.5, h: 90.9, img: 'w26.jpg', post: 'https://blog.naver.com/jnk5955/223111602689', rooms: ['living', 'study', 'family'],
+      desc: '수많은 생각과 고민, 어떠한 조바심, 불안감은 존재하고 또 디딤돌이 되어가는 생각들이다. 항상 되새김질 하며 나 스스로에게 채찍질을 하며 가는 시간들을 회상해 보곤 한다.' },
+    { id: '32', title: '자연의 美', year: 2023, listed: '116.8 × 90', ho: '50호', w: 78.6, h: 116.8, img: 'w27.jpg', post: 'https://blog.naver.com/jnk5955/223109789599', rooms: ['living', 'family', 'veranda'],
+      desc: '2023 남산골아트랩 첫 번째 전시 《한옥에서 자라는 자연들》 참여 작품.' },
+    { id: '33', title: 'flower space', year: 2023, listed: '45 × 45', ho: '', w: 45.0, h: 45.0, img: 'w28.jpg', post: 'https://blog.naver.com/jnk5955/223078760856', rooms: ['master', 'living', 'study'],
+      desc: '' },
+    { id: '34', title: 'Rest 2', year: 2023, listed: '90.9 × 60.6', ho: '30호', w: 74.8, h: 90.9, img: 'w29.jpg', post: 'https://blog.naver.com/jnk5955/223052185021', rooms: ['living', 'family', 'veranda'],
+      desc: '평온한 시간들 속에서 어떠한 소음 없이 온전한 나만의 세상을 담아본다.' },
+    { id: '35', title: 'Flower rife', year: 2023, listed: '75 × 45', ho: '', w: 61.4, h: 75.0, img: 'w30.jpg', post: 'https://blog.naver.com/jnk5955/223036385827', rooms: ['living', 'kitchen', 'family'],
+      desc: '오로지 나만의 공간과 시간들 속에서 가장 아름다운 공간 속에서 따뜻하고 평온한 감정들에 스며 간다. 이 공간 속 두 개의 의자는 자신이 비춰지는 모습들이다. 본연의 모습과 사회에서 비추는 모습의 거리감과 시선을 의미하는 것이다.' },
+    { id: '36', title: '자연 속 자연', year: 2023, listed: '50 × 45', ho: '', w: 42.0, h: 50.0, img: 'w31.jpg', post: 'https://blog.naver.com/jnk5955/223016403841', rooms: ['study', 'master', 'veranda'],
+      desc: '' },
     { id: '80', title: 'Green roof (푸른 지붕)', year: 2022, listed: '118 × 90', ho: '', w: 73.2, h: 118.0, img: 'w15.jpg', post: 'https://blog.naver.com/jnk5955/223114454949', rooms: ['veranda', 'living', 'study'],
-      desc: '2023 남산골아트랩 첫 번째 전시 《한옥에서 자라는 자연들》에서 선보인 작품.' }
+      desc: '2023 남산골아트랩 첫 번째 전시 《한옥에서 자라는 자연들》에서 선보인 작품.' },
+    { id: '38', title: 'Green roof', year: 2022, listed: '116.9 × 90.9', ho: '50호', w: 116.9, h: 90.9, img: 'w32.jpg', post: 'https://blog.naver.com/jnk5955/222966015014', rooms: ['living', 'family', 'veranda'],
+      desc: '항상 머무는 시선에 안주하지 말고, 위를 바라보며 삶의 여유를 갖자.' },
+    { id: '39', title: 'Green thinking', year: 2022, listed: '75 × 45', ho: '', w: 75.0, h: 75.0, img: 'w33.jpg', post: 'https://blog.naver.com/jnk5955/222672179525', rooms: ['living', 'study', 'veranda'],
+      desc: '' },
+    { id: '40', title: 'Bule swimming', year: 2022, listed: '116.9 × 91', ho: '50호', w: 114.1, h: 116.9, img: 'w34.jpg', post: 'https://blog.naver.com/jnk5955/222669304032', rooms: ['living', 'family', 'kids'],
+      desc: '어떤 잠재워진 공간에서 고요하고 푹 쉬어가고, 휴양지 같은 공간은 없을까. 코로나 블루를 상징하는 파란 숲에서 말이다. 코로나로 지쳐가는 현대인들을 위한 안식처를 전하고 싶었다. 수영장이라는 모티브는 들어가는 순간부터의 여유, 자유를 겸비시켜놓은 공간이라 생각한다. 순수한 결정체 플라밍고 튜브 안에서.' },
+    { id: '41', title: 'Flamingo', year: 2022, listed: '25 × 25', ho: '', w: 25.0, h: 25.0, img: 'w35.jpg', post: 'https://blog.naver.com/jnk5955/222958803702', rooms: ['kids', 'veranda', 'single'],
+      desc: '' },
+    { id: '42', title: 'Nature chair', year: 2022, listed: '25 × 25', ho: '', w: 24.1, h: 25.0, img: 'w36.jpg', post: 'https://blog.naver.com/jnk5955/222953248977', rooms: ['veranda', 'single', 'kids'],
+      desc: '' },
+    { id: '45', title: '자연 속삭임', year: 2022, listed: '90.9 × 65', ho: '30호', w: 90.9, h: 60.4, img: 'w37.jpg', post: 'https://blog.naver.com/jnk5955/222875374090', rooms: ['living', 'family', 'study'],
+      desc: '울리지 않는 소리, 마음 속 속삭임. 보이진 않아도 알게 되는 속된 마음들은 언제나 마음 속 울림이 있듯이 그들만의 소통들과 위로이다.' },
+    { id: '47', title: 'green space 1, 2', year: 2022, listed: '24 × 15 (각)', ho: '', w: 24.0, h: 24.0, img: 'w38.jpg', post: 'https://blog.naver.com/jnk5955/222850631602', rooms: ['veranda', 'study', 'single'], listedDisp: '24 × 15 cm (각, 2점)', listedNote: '24 × 15 cm (각 · 2점)',
+      desc: '' },
+    { id: '48', title: 'me time', year: 2022, listed: '25 × 18', ho: '2호', w: 17.2, h: 25.0, img: 'w39.jpg', post: 'https://blog.naver.com/jnk5955/222736993313', rooms: ['single', 'study', 'veranda'],
+      desc: '휴식 같은 공간 속에서 온전한 나의 시간들로 채우는 것, 앞만 바라보지 말고 뒤도 바라보며 소중한 것들을 지켜내는 시간들.' },
+    { id: '49', title: '자연 속 자연', year: 2022, listed: '72 × 60', ho: '20호', w: 72.0, h: 60.0, img: 'w40.jpg', post: 'https://blog.naver.com/jnk5955/222710634321', rooms: ['family', 'living', 'kids'],
+      desc: '어떤 제약 없이 자신들만의 공간을 누리고, 조용하고 고요한 시간들 속에서 스스로에게 어떤 자유를 원하는지 생각해 본다.' },
+    { id: '53', title: '자연 속 자연', year: 2021, listed: '90.9 × 72.7', ho: '30호', w: 57.9, h: 90.9, img: 'w41.jpg', post: 'https://blog.naver.com/jnk5955/222525536641', rooms: ['living', 'study', 'single'], listedDisp: '90.9 × 72.7 cm', listedNote: '30호 (90.9 × 72.7 cm)',
+      desc: '이 작품은 우리 사회의 여럿 나눠지는 계층들에 비관적인 관심보다는 노블레스 오블리주를 강조하면 어떨까 하는 메시지다. 어떠한 계층에서도 다 같이 어울리며 사회의 하나가 되어짐에 자유를 만끽할 수 있도록 의자를 비치해 그들의 자리와 안정감을 취할 수 있도록 표현했다.' },
+    { id: '54', title: '각자의 자리', year: 2020, listed: '116.9 × 91.0', ho: '50호', w: 116.9, h: 91.0, img: 'w42.jpg', post: 'https://blog.naver.com/jnk5955/222123271134', rooms: ['living', 'family', 'veranda'],
+      desc: '살아가면서 점점 많은 이들을 경험하게 된다. 그 관계 속에서 내 자신을 돌아볼 때가 있을 것이다. 성숙해지는 관계 속 틀이라 할까, 나 자신이 세상을 바라보는 시점으로 그린 것이다. 각자마다 바라보는 시점이 다르고, 환경이 다르듯 시선이 다르다. 다르고 다른 것에 이해하고 내려놓는 사회를 생각하는 틀과 같기도 하다.' },
+    { id: '55', title: '두 자리의 대화', year: 2020, listed: '60 × 80', ho: '25호', w: 80.0, h: 52.7, img: 'w43.jpg', post: 'https://blog.naver.com/jnk5955/222291506444', rooms: ['living', 'study', 'veranda'],
+      desc: '고요하고 조용함 속 둘 만의 대화의 분위기를 만들어 내는 자연풍경이다. 자연이 자라나는 것, 변해가는 것, 마치 인간의 관계와 그들의 생각이 달라져 가는 것과 똑같은 것 같다.' },
+    { id: '56', title: 'Rest', year: 2020, listed: '70.6 × 60.2', ho: '', w: 60.2, h: 70.6, img: 'w44.jpg', post: 'https://blog.naver.com/jnk5955/222062342126', rooms: ['master', 'study', 'single'],
+      desc: '아무런 경계, 감정 없는 자연적인 암묵적인 대화.' },
+    { id: '58', title: '비춰지는 것들', year: 2019, listed: '28 × 22', ho: '', w: 22.0, h: 28.0, img: 'w45.jpg', post: 'https://blog.naver.com/jnk5955/221642750770', rooms: ['study', 'single', 'kitchen'],
+      desc: '' },
+    { id: '61', title: '마음의 여백', year: 2019, listed: '35 × 25', ho: '5호', w: 35.0, h: 29.0, img: 'w46.jpg', post: 'https://blog.naver.com/jnk5955/221526668999', rooms: ['master', 'study', 'single'],
+      desc: '' },
+    { id: '62', title: '마음으로 만든 자연', year: 2019, listed: '90.9 × 60.6', ho: '30호', w: 90.9, h: 60.6, img: 'w47.jpg', post: 'https://blog.naver.com/jnk5955/221526664700', rooms: ['living', 'family', 'veranda'],
+      desc: '' },
+    { id: '63', title: 'flower', year: 2019, listed: '35 × 25', ho: '5호', w: 35.0, h: 30.1, img: 'w48.jpg', post: 'https://blog.naver.com/jnk5955/221492866524', rooms: ['kids', 'veranda', 'master'],
+      desc: '' },
+    { id: '64', title: '대화', year: 2019, listed: '116 × 90', ho: '50호', w: 116.0, h: 90.0, img: 'w49.jpg', post: 'https://blog.naver.com/jnk5955/221486389713', rooms: ['family', 'living', 'study'],
+      desc: '' },
+    { id: '65', title: '그대로의 틀', year: 2019, listed: '72.7 × 60.6', ho: '20호', w: 72.7, h: 60.6, img: 'w50.jpg', post: 'https://blog.naver.com/jnk5955/221474724343', rooms: ['living', 'family', 'study'],
+      desc: '' },
+    { id: '66', title: '보이지 않는 그러한 것들', year: 2019, listed: '60.6 × 45', ho: '12호', w: 45.0, h: 60.6, img: 'w51.jpg', post: 'https://blog.naver.com/jnk5955/221453833499', rooms: ['family', 'living', 'kitchen'],
+      desc: '' },
+    { id: '67', title: '자라나다', year: 2018, listed: '90 × 70', ho: '30호', w: 58.4, h: 90.0, img: 'w52.jpg', post: 'https://blog.naver.com/jnk5955/221473580879', rooms: ['living', 'family', 'study'],
+      desc: '' },
+    { id: '68', title: '그들이 사는 자연', year: 2018, listed: '118 × 90', ho: '', w: 79.6, h: 118.0, img: 'w53.jpg', post: 'https://blog.naver.com/jnk5955/221467319646', rooms: ['family', 'living', 'study'],
+      desc: '' },
+    { id: '69', title: '스며들다', year: 2018, listed: '90 × 60', ho: '30호', w: 60.0, h: 90.0, img: 'w54.jpg', post: 'https://blog.naver.com/jnk5955/221465683104', rooms: ['study', 'living', 'family'],
+      desc: '' },
+    { id: '70', title: '소리없는 아우성', year: 2018, listed: '116 × 90', ho: '50호', w: 116.0, h: 90.0, img: 'w55.jpg', post: 'https://blog.naver.com/jnk5955/221465669382', rooms: ['living', 'family', 'study'],
+      desc: '' },
+    { id: '71', title: '넘어보는 세상', year: 2018, listed: '91 × 60', ho: '30호', w: 64.4, h: 91.0, img: 'w56.jpg', post: 'https://blog.naver.com/jnk5955/221454912023', rooms: ['living', 'family', 'study'],
+      desc: '' },
+    { id: '72', title: '마음의화원', year: 2018, listed: '160 × 130', ho: '', w: 160.0, h: 159.5, img: 'w57.jpg', post: 'https://blog.naver.com/jnk5955/221454194775', rooms: ['family', 'living', 'study'],
+      desc: '' },
+    { id: '73', title: 'Purple space', year: 2018, listed: '41 × 25', ho: '6호', w: 31.5, h: 41.0, img: 'w58.jpg', post: 'https://blog.naver.com/jnk5955/221453065056', rooms: ['master', 'single', 'kids'],
+      desc: '' },
+    { id: '74', title: 'yellow chair', year: 2018, listed: '50.5 × 53', ho: '10호', w: 53.0, h: 45.7, img: 'w59.jpg', post: 'https://blog.naver.com/jnk5955/221389813541', rooms: ['living', 'family', 'veranda'],
+      desc: '' },
+    { id: '75', title: '그들의 사는 곳', year: 2018, listed: '75 × 40', ho: '', w: 49.3, h: 75.0, img: 'w60.jpg', post: 'https://blog.naver.com/jnk5955/221348365220', rooms: ['family', 'living', 'veranda'],
+      desc: '' },
+    { id: '77', title: '비상', year: 2014, listed: '162.2 × 130.3', ho: '100호', w: 130.3, h: 162.2, img: 'w61.jpg', post: 'https://blog.naver.com/jnk5955/221526665669', rooms: ['living', 'family', 'study'],
+      desc: '' }
   ];
 
   /* 슬림 화이트 1.4cm · 밝은 원목 1.8cm · 짙은 월넛 1.8cm — 모두 실제 두께에 맞춘 날렵한 프레임 */
   var FRAME_STYLE = {
-    none:   { cm: 0,   minPx: 0,   label: '화판(무프레임)' },
-    white:  { cm: 1.4, minPx: 1.6, label: '슬림 화이트', st: ['#FFFFFF', '#F6F4EF', '#E9E6DF', '#FCFBF8'], hi: 'rgba(255,255,255,.80)', lo: 'rgba(52,44,34,.26)', inner: 'rgba(40,34,26,.34)', hl: 'rgba(255,255,255,.9)' },
-    oak:    { cm: 1.8, minPx: 1.9, label: '밝은 원목',   st: ['#E8CDA5', '#CDA572', '#B98E5B', '#DDB98B'], hi: 'rgba(255,240,215,.34)', lo: 'rgba(0,0,0,.32)', inner: 'rgba(20,14,8,.44)', hl: 'rgba(255,236,204,.38)' },
-    walnut: { cm: 1.8, minPx: 1.9, label: '짙은 월넛',   st: ['#7A5940', '#533928', '#3B291C', '#644732'], hi: 'rgba(255,230,200,.24)', lo: 'rgba(0,0,0,.36)', inner: 'rgba(8,5,3,.52)', hl: 'rgba(240,206,168,.26)' }
+    none:   { cm: 0,   minPx: 0,   label: '화판(무프레임)', short: '화판' },
+    white:  { cm: 1.4, minPx: 1.6, label: '슬림 화이트', short: '화이트', st: ['#FFFFFF', '#F6F4EF', '#E9E6DF', '#FCFBF8'], hi: 'rgba(255,255,255,.80)', lo: 'rgba(52,44,34,.26)', inner: 'rgba(40,34,26,.34)', hl: 'rgba(255,255,255,.9)' },
+    oak:    { cm: 1.8, minPx: 1.9, label: '밝은 원목',   short: '원목', st: ['#E8CDA5', '#CDA572', '#B98E5B', '#DDB98B'], hi: 'rgba(255,240,215,.34)', lo: 'rgba(0,0,0,.32)', inner: 'rgba(20,14,8,.44)', hl: 'rgba(255,236,204,.38)' },
+    walnut: { cm: 1.8, minPx: 1.9, label: '짙은 월넛',   short: '월넛', st: ['#7A5940', '#533928', '#3B291C', '#644732'], hi: 'rgba(255,230,200,.24)', lo: 'rgba(0,0,0,.36)', inner: 'rgba(8,5,3,.52)', hl: 'rgba(240,206,168,.26)' }
   };
   var ROOM_BY = {}, WORK_BY = {};
   ROOMS.forEach(function (r) { ROOM_BY[r.key] = r; });
   WORKS.forEach(function (w) { WORK_BY[w.id] = w; });
 
   /* v3에서 저장 키를 새로 시작 — 첫 화면은 식물 가득한 베란다 · 슬림 화이트 · 비밀정원 · 원본 벽 · 전체 컷 */
-  var LS = { room: 'spaceSim.v3.room', work: 'spaceSim.v3.work', frame: 'spaceSim.v3.frame', scale: 'spaceSim.v3.scale', posX: 'spaceSim.v3.posX', posY: 'spaceSim.v3.posY', wall: 'spaceSim.v3.wall', view: 'spaceSim.v3.view', hh: 'spaceSim.v3.hh' };
-  var state = { room: 'veranda', work: '01', frame: 'none', scale: 1, posX: 0.5, posY: 0.5, wall: 'orig', view: 'full', hh: 'all' };
+  var LS = { room: 'spaceSim.v3.room', work: 'spaceSim.v3.work', frame: 'spaceSim.v3.frame', scale: 'spaceSim.v3.scale', posX: 'spaceSim.v3.posX', posY: 'spaceSim.v3.posY', wall: 'spaceSim.v3.wall', view: 'spaceSim.v3.view', hh: 'spaceSim.v3.hh', zoom: 'spaceSim.v3.zoom', zfx: 'spaceSim.v3.zfx', zfy: 'spaceSim.v3.zfy', fy: 'spaceSim.v3.fy', fs: 'spaceSim.v3.fs' };
+  var state = { room: 'veranda', work: '01', frame: 'none', scale: 1, posX: 0.5, posY: 0.5, wall: 'orig', view: 'full', hh: 'all', zoom: 1, fy: 'all', fs: 'all' };
   var HH_LABEL = { all: '전체', family: '4인 가족', single: '1인 가구' };
+  var ZMIN = 1, ZMAX = 3;
+  var panX = 0.5, panY = 0.5;     /* 화면 줌(v7) 초점 — 무대 중앙에 보이는 장면의 비율 좌표(0~1) */
 
   /* 저장된 마지막 선택을 읽기만 한다(초기 로드에서 덮어쓰지 않음) */
   try {
@@ -817,6 +1053,13 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var slw = localStorage.getItem(LS.wall); if (slw && WALL_BY[slw]) state.wall = slw;
     var slv = localStorage.getItem(LS.view); if (slv === 'full' || slv === 'close') state.view = slv;
     var shh = localStorage.getItem(LS.hh); if (shh === 'all' || shh === 'family' || shh === 'single') state.hh = shh;
+    var sz = parseFloat(localStorage.getItem(LS.zoom)); if (isFinite(sz)) state.zoom = Math.min(ZMAX, Math.max(ZMIN, sz));
+    if (state.zoom > 1.0001) {
+      var sfx = parseFloat(localStorage.getItem(LS.zfx)); if (isFinite(sfx)) panX = Math.min(1, Math.max(0, sfx));
+      var sfy = parseFloat(localStorage.getItem(LS.zfy)); if (isFinite(sfy)) panY = Math.min(1, Math.max(0, sfy));
+    }
+    var sfy2 = localStorage.getItem(LS.fy); if (sfy2 === 'all' || /^\d{4}$/.test(sfy2 || '')) state.fy = sfy2;
+    var sfs = localStorage.getItem(LS.fs); if (sfs === 'all' || sfs === 's' || sfs === 'm' || sfs === 'l') state.fs = sfs;
   } catch (e) {}
 
   function save(key, val) { try { localStorage.setItem(LS[key], String(val)); } catch (e) {} }
@@ -841,6 +1084,11 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     v = q.get('posX'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.posX = Math.min(1, Math.max(0, n)); save('posX', state.posX); changed = true; } }
     v = q.get('posY'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.posY = Math.min(1, Math.max(0, n)); save('posY', state.posY); changed = true; } }
     v = q.get('hh'); if (v === 'all' || v === 'family' || v === 'single') { state.hh = v; save('hh', v); changed = true; }
+    v = q.get('zoom'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n) && n > 1) { state.zoom = Math.min(ZMAX, Math.max(ZMIN, n)); save('zoom', state.zoom); changed = true; } }
+    v = q.get('zfx'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { panX = Math.min(1, Math.max(0, n)); save('zfx', panX); } }
+    v = q.get('zfy'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { panY = Math.min(1, Math.max(0, n)); save('zfy', panY); } }
+    v = q.get('fy'); if (v === 'all' || (v && /^\d{4}$/.test(v))) { state.fy = v; save('fy', v); }
+    v = q.get('fs'); if (v === 'all' || v === 's' || v === 'm' || v === 'l') { state.fs = v; save('fs', v); }
     /* room 파라미터만 있고 hh가 없으면, 그 공간이 숨겨지지 않도록 전체 탭으로 연다 */
     if (q.get('room') && !q.get('hh')) { state.hh = 'all'; save('hh', 'all'); }
     if (changed) { state.view = 'full'; save('view', 'full'); }   /* 링크로 처음 열 때는 새 조합 전체를 먼저 보여 준다 */
@@ -863,13 +1111,16 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     capTitle: document.getElementById('capTitle'), capMeta: document.getElementById('capMeta'), capNote: document.getElementById('capNote'),
     capDesc: document.getElementById('capDesc'), capTags: document.getElementById('capTags'), capLink: document.getElementById('capLink'),
     household: document.getElementById('household'),
-    strip: document.getElementById('strip'), stripHint: document.getElementById('stripHint')
+    strip: document.getElementById('strip'), stripHint: document.getElementById('stripHint'),
+    zoomer: document.getElementById('zoomer'), zoomBadge: document.getElementById('zoomBadge'), zoombar: document.getElementById('zoombar'),
+    zoomIn: document.getElementById('zoomIn'), zoomOut: document.getElementById('zoomOut'), zoomReset: document.getElementById('zoomReset'), zoomRange: document.getElementById('zoomRange'),
+    frameShow: document.getElementById('frameShow'), yearFilter: document.getElementById('yearFilter'), sizeFilter: document.getElementById('sizeFilter')
   };
   /* ---------- 이미지 에셋 캐시 ----------
      배경은 <img id="bgimg"> 한 장으로만 그린다(canvas/getImageData 없음 → 테인트·메모리·iOS 캔버스 제한과 무관).
      마스크(mask_*.png)는 벽지 색을 바꿀 때만 쓰이고, 실패하거나 아직 안 왔으면 원본 배경을 그대로 둔다. */
   var bgCache = {}, maskCache = {}, assetProm = {};
-  var workCache = {}, last = null;
+  var workCache = {}, last = null, lastW = 0, lastH = 0;
 
   function imgOk(im) { return !!(im && im.complete && im.naturalWidth > 0); }
   function imgReady(img) {
@@ -992,6 +1243,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   function setHousehold(k) {
     if (k === state.hh) return;
     state.hh = k; save('hh', k);
+    resetZoomState();
     var list = hhList(), cur = ROOM_BY[state.room];
     if (!cur || list.indexOf(cur) < 0) {
       var r = list[0] || ROOMS[0];
@@ -1012,6 +1264,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
         if (state.room === r.key) return;
         state.room = r.key; state.posX = 0.5; state.posY = 0.5;
         state.view = 'full';     /* 확대 컷이어도 방을 바꾸면 전체 컷으로 돌아가 새 공간의 가구와 분위기를 먼저 보여 준다 */
+        resetZoomState();
         save('room', r.key); save('posX', state.posX); save('posY', state.posY); save('view', state.view);
         el.status.textContent = '';
         renderAll();
@@ -1050,16 +1303,58 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       var dot = b.querySelector('.dot');
       if (dot) dot.style.setProperty('--c', w.hex || room.origWall);
     });
-    el.wallShow.textContent = WALL_BY[state.wall].name === '원본' ? room.short + ' 원본' : WALL_BY[state.wall].name;
+    el.wallShow.textContent = WALL_BY[state.wall].name;
   }
 
+  /* v7 작품 필터 — 연도 · 크기(소·중·대) */
+  function sizeClassOf(w) { var L = Math.max(w.w, w.h); return L <= 35 ? 's' : (L <= 70 ? 'm' : 'l'); }
+  function listedLabel(w) { return w.listedDisp || (w.listed + ' cm'); }
+  function filterWorks() {
+    return WORKS.filter(function (w) {
+      if (state.fy !== 'all' && String(w.year) !== state.fy) return false;
+      if (state.fs !== 'all' && sizeClassOf(w) !== state.fs) return false;
+      return true;
+    });
+  }
+  function addFilterChip(parent, val, label, sub, count, pressed, fn) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fchip'; b.dataset.filter = val;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    var sp = document.createElement('span'); sp.textContent = label;
+    var sm = document.createElement('small'); sm.textContent = String(count);
+    b.appendChild(sp); b.appendChild(sm);
+    b.setAttribute('aria-label', label + (sub ? ' ' + sub : '') + ', ' + count + '점');
+    b.addEventListener('click', fn);
+    parent.appendChild(b);
+  }
+  function buildFilters() {
+    var ycnt = {}, sc = { s: 0, m: 0, l: 0 };
+    WORKS.forEach(function (w) { ycnt[w.year] = (ycnt[w.year] || 0) + 1; sc[sizeClassOf(w)]++; });
+    var years = Object.keys(ycnt).map(Number).sort(function (a, b) { return b - a; });
+    el.yearFilter.innerHTML = '';
+    addFilterChip(el.yearFilter, 'all', '전체 연도', '', WORKS.length, state.fy === 'all', function () { setFilter('fy', 'all'); });
+    years.forEach(function (y) {
+      addFilterChip(el.yearFilter, String(y), String(y), '', ycnt[y], state.fy === String(y), function () { setFilter('fy', String(y)); });
+    });
+    el.sizeFilter.innerHTML = '';
+    addFilterChip(el.sizeFilter, 'all', '전체 크기', '', WORKS.length, state.fs === 'all', function () { setFilter('fs', 'all'); });
+    addFilterChip(el.sizeFilter, 's', '소형', '35cm 이하', sc.s, state.fs === 's', function () { setFilter('fs', 's'); });
+    addFilterChip(el.sizeFilter, 'm', '중형', '35~70cm', sc.m, state.fs === 'm', function () { setFilter('fs', 'm'); });
+    addFilterChip(el.sizeFilter, 'l', '대형', '70cm 이상', sc.l, state.fs === 'l', function () { setFilter('fs', 'l'); });
+  }
+  function setFilter(key, val) {
+    if (state[key] === val) return;
+    state[key] = val; save(key, val);
+    buildFilters(); buildStrip();
+  }
   function buildStrip() {
     el.strip.innerHTML = '';
-    WORKS.forEach(function (w) {
+    var list = filterWorks();
+    list.forEach(function (w) {
       var c = document.createElement('button');
       c.type = 'button'; c.className = 'wcard'; c.dataset.work = w.id;
-      c.setAttribute('aria-pressed', 'false');
-      c.setAttribute('aria-label', w.title + ', ' + w.listed + ' cm, ' + w.year);
+      c.setAttribute('aria-pressed', state.work === w.id ? 'true' : 'false');
+      c.setAttribute('aria-label', w.title + ', ' + listedLabel(w) + ', ' + w.year);
       var th = document.createElement('span'); th.className = 'wthumb';
       var im = document.createElement('img'); im.src = w.img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
       th.appendChild(im);
@@ -1069,7 +1364,23 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       c.addEventListener('click', function () { selectWork(w.id); });
       el.strip.appendChild(c);
     });
-    el.stripHint.textContent = '판매 중 ' + WORKS.length + '점';
+    if (!list.length) {
+      var p = document.createElement('p'); p.className = 'stripempty'; p.textContent = '조건에 맞는 작품이 없어요. 필터를 바꿔 보세요.';
+      el.strip.appendChild(p);
+    }
+    var filtered = state.fy !== 'all' || state.fs !== 'all';
+    el.stripHint.textContent = '판매 중 ' + WORKS.length + '점' + (filtered ? ' · 지금 ' + list.length + '점' : '');
+  }
+  function centerStripCard(id, instant) {
+    var card = el.strip.querySelector('.wcard[data-work="' + id + '"]');
+    if (!card) return;
+    var sr = el.strip.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    if (!sr.width) return;
+    var left = el.strip.scrollLeft + (cr.left - sr.left) - (el.strip.clientWidth - cr.width) / 2;
+    left = Math.max(0, left);
+    var smooth = !instant;
+    try { smooth = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { el.strip.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { el.strip.scrollLeft = left; }
   }
 
   function buildRecs() {
@@ -1098,8 +1409,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     if (!WORK_BY[id]) return;
     state.work = id; state.posX = 0.5; state.posY = 0.5;
     save('work', id); save('posX', state.posX); save('posY', state.posY);
+    resetZoomState();
     el.status.textContent = '';
     renderAll();
+    centerStripCard(id);
     scrollStageIntoView();
   }
 
@@ -1131,6 +1444,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     });
     el.stage.dataset.light = room.light.dir;
     el.stage.dataset.view = state.view;
+    el.frameShow.textContent = FRAME_STYLE[state.frame].short || FRAME_STYLE[state.frame].label;
     renderWalls();
     Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.view === state.view ? 'true' : 'false'); });
 
@@ -1162,7 +1476,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var a1 = document.createElement('span'); a1.className = 'num'; a1.textContent = String(wk.year);
     el.capMeta.appendChild(a1);
     el.capMeta.appendChild(document.createTextNode(' · 장지에 채색 · '));
-    var a2 = document.createElement('span'); a2.className = 'num'; a2.textContent = wk.listed + ' cm';
+    var a2 = document.createElement('span'); a2.className = 'num'; a2.textContent = listedLabel(wk);
     el.capMeta.appendChild(a2);
     if (wk.ho) {
       el.capMeta.appendChild(document.createTextNode(' · '));
@@ -1173,11 +1487,12 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var differs = !(listedNums.length > 1 && Math.abs(listedNums[0] - wk.w) < 0.16 && Math.abs(listedNums[1] - wk.h) < 0.16);
     if (differs) {
       el.capNote.hidden = false;
-      el.capNote.textContent = '시뮬레이터 표시 크기 ' + fmt(wk.w) + ' × ' + fmt(wk.h) + ' cm (사진 비율에 맞춤) · 작가 표기 ' + wk.listed + ' cm';
+      el.capNote.textContent = '시뮬레이터 표시 크기 ' + fmt(wk.w) + ' × ' + fmt(wk.h) + ' cm (사진 비율에 맞춤) · 작가 표기 ' + (wk.listedNote || (wk.listed + ' cm'));
     } else {
       el.capNote.hidden = true; el.capNote.textContent = '';
     }
-    el.capDesc.textContent = wk.desc;
+    if (wk.desc) { el.capDesc.hidden = false; el.capDesc.textContent = wk.desc; }
+    else { el.capDesc.hidden = true; el.capDesc.textContent = ''; }
     el.capTags.innerHTML = '';
     wk.rooms.forEach(function (k) {
       var li = document.createElement('li'); li.textContent = '#' + (ROOM_BY[k].short || ROOM_BY[k].name); el.capTags.appendChild(li);
@@ -1267,6 +1582,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     if (Math.abs(el.stage.clientHeight - wantH) > 1) el.stage.style.height = wantH + 'px';
     var sh = el.stage.clientHeight;
     if (!sh) return;
+    lastW = sw; lastH = sh;
     var room = ROOM_BY[state.room], wk = WORK_BY[state.work], lt = room.light;
     var g = compute(sw, sh);
     last = g;
@@ -1351,7 +1667,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var extras = [FRAME_STYLE[state.frame].label, g.eff.toFixed(2) + '×' + (Math.abs(state.scale - g.eff) > 0.004 ? ' (벽면 맞춤)' : '')];
     if (state.wall !== 'orig') extras.push('벽지 ' + WALL_BY[state.wall].name);
     if (state.view === 'close') extras.push('확대 컷 · 약 ' + cg.kTxt + '배');
+    if (state.zoom > 1.0001) extras.push('화면 줌 ' + state.zoom.toFixed(1) + '×');
     el.combo.appendChild(document.createTextNode(' · ' + extras.join(' · ')));
+    applyZoom();
   }
 
   function updatePosButtons() {
@@ -1365,17 +1683,77 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     });
   }
 
+  /* ---------- v7 화면 줌(1.0×~3.0×) — +/− 버튼·슬라이더·핀치·드래그(패닝) ----------
+     무대 안의 #zoomer 전체(배경·벽지 틴트·눈금·작품·장지 결·액자·화판 옆면)를 CSS transform 으로
+     확대하므로, 확대할수록 닥섬유 종이결과 붓터치, 화판 옆면·액자 몰딩이 그대로 커져 보인다. */
+  function clampPanF(z) {
+    if (z <= 1.0001) { panX = 0.5; panY = 0.5; return; }
+    var minF = 0.5 / z, maxF = 1 - 0.5 / z;
+    panX = Math.min(maxF, Math.max(minF, panX));
+    panY = Math.min(maxF, Math.max(minF, panY));
+  }
+  function resetZoomState() {
+    state.zoom = 1; panX = 0.5; panY = 0.5;
+    save('zoom', 1); save('zfx', 0.5); save('zfy', 0.5);
+  }
+  function zoomPx(z) {
+    var W = el.stage.clientWidth, H = el.stage.clientHeight;
+    return { tx: W / 2 - panX * W * z, ty: H / 2 - panY * H * z, W: W, H: H };
+  }
+  function applyZoom() {
+    var z = state.zoom;
+    if (z <= 1.0001) {
+      state.zoom = 1; panX = 0.5; panY = 0.5;
+      el.zoomer.style.transform = '';
+    } else {
+      clampPanF(z);
+      var p = zoomPx(z);
+      el.zoomer.style.transform = 'translate(' + p.tx.toFixed(2) + 'px,' + p.ty.toFixed(2) + 'px) scale(' + z.toFixed(3) + ')';
+    }
+    var zoomed = state.zoom > 1.0001;
+    el.stage.classList.toggle('zoomed', zoomed);
+    el.stage.dataset.zoom = zoomed ? 'on' : 'off';
+    el.zoomBadge.textContent = state.zoom.toFixed(1) + '×';
+    el.zoomBadge.classList.toggle('is-on', zoomed);
+    el.zoomRange.value = String(state.zoom);
+    el.zoomRange.setAttribute('aria-valuetext', state.zoom.toFixed(1) + '배');
+  }
+  function setZoom(z) {
+    z = Math.round(Math.min(ZMAX, Math.max(ZMIN, z)) * 100) / 100;
+    state.zoom = z;
+    clampPanF(z);
+    save('zoom', state.zoom); save('zfx', panX); save('zfy', panY);
+    el.status.textContent = '';
+    layout();
+  }
+  function setZoomAt(z2, px, py) {         /* 무대 안 좌표(px,py) 아래의 장면 지점을 고정하며 확대 */
+    z2 = Math.round(Math.min(ZMAX, Math.max(ZMIN, z2)) * 100) / 100;
+    if (z2 <= 1.0001) { resetZoomState(); layout(); return; }
+    var W = el.stage.clientWidth, H = el.stage.clientHeight, z1 = state.zoom;
+    var p1 = zoomPx(z1);
+    var sx = (px - p1.tx) / (W * z1), sy = (py - p1.ty) / (H * z1);
+    var tx2 = px - sx * W * z2, ty2 = py - sy * H * z2;
+    panX = (W / 2 - tx2) / (W * z2);
+    panY = (H / 2 - ty2) / (H * z2);
+    state.zoom = z2;
+    clampPanF(z2);
+    save('zoom', state.zoom); save('zfx', panX); save('zfy', panY);
+    layout();
+  }
+
   /* ---------- 조작 이벤트 ---------- */
   el.viewSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-view]'); if (!b) return;
     if (state.view === b.dataset.view) return;
     state.view = b.dataset.view; save('view', state.view); el.status.textContent = '';
+    resetZoomState();
     el.stage.dataset.view = state.view;
     Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x.dataset.view === state.view ? 'true' : 'false'); });
     layout();
   });
   el.tinyBtn.addEventListener('click', function () {
     state.view = 'close'; save('view', state.view);
+    resetZoomState();
     el.stage.dataset.view = state.view;
     Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x.dataset.view === state.view ? 'true' : 'false'); });
     layout();
@@ -1384,6 +1762,13 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var b = e.target.closest('button[data-frame]'); if (!b) return;
     state.frame = b.dataset.frame; save('frame', state.frame); el.status.textContent = ''; renderAll();
   });
+
+  /* v7 화면 줌 컨트롤 — ＋ / − / 1× 초기화 / 슬라이더 / 뱃지(누르면 초기화) */
+  el.zoomIn.addEventListener('click', function () { setZoom(state.zoom + 0.2); });
+  el.zoomOut.addEventListener('click', function () { setZoom(state.zoom - 0.2); });
+  el.zoomReset.addEventListener('click', function () { resetZoomState(); el.status.textContent = ''; layout(); });
+  el.zoomBadge.addEventListener('click', function () { if (state.zoom > 1.0001) { resetZoomState(); el.status.textContent = ''; layout(); } });
+  el.zoomRange.addEventListener('input', function () { setZoom(parseFloat(el.zoomRange.value)); });
 
   el.scaleSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-scale]'); if (!b) return;
@@ -1413,7 +1798,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     function num(n) { return String(Math.round(n * 1000) / 1000); }
     return SHARE_BASE + '?room=' + encodeURIComponent(state.room) + '&work=' + encodeURIComponent(state.work) +
       '&wall=' + encodeURIComponent(state.wall) + '&frame=' + encodeURIComponent(state.frame) +
-      '&scale=' + num(state.scale) + '&posX=' + num(state.posX) + '&posY=' + num(state.posY) + '&hh=' + encodeURIComponent(state.hh);
+      '&scale=' + num(state.scale) + '&posX=' + num(state.posX) + '&posY=' + num(state.posY) + '&hh=' + encodeURIComponent(state.hh) +
+      (state.zoom > 1.0001 ? '&zoom=' + num(state.zoom) + '&zfx=' + num(panX) + '&zfy=' + num(panY) : '');
   }
   function legacyCopy(text) {
     try {
@@ -1440,30 +1826,154 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     }
   });
 
-  /* 좌우 드래그 (전체 컷에서만) */
-  var drag = null;
+  /* ---------- 무대 포인터 조작 ----------
+     · 줌 1.0× 전체 컷: 좌우 드래그로 작품 위치 이동(v6 그대로)
+     · 줌 > 1.0×: 한 손가락 드래그로 확대된 화면 패닝
+     · 두 손가락: 핀치 줌(가운데 지점 고정) — 줌 전(1.0×)에서도 바로 된다
+     · 더블 탭 / 더블 클릭: 1.0× ↔ 2.2× (누른 지점 중심) */
+  var pointers = {}, drag = null, pan = null, pinch = null, tapInfo = null, lastTapAt = 0;
+  function ptrCount() { return Object.keys(pointers).length; }
+  function stageRect() { return el.stage.getBoundingClientRect(); }
+  function maybeDoubleTap(clientX, clientY) {
+    var now = Date.now();
+    if (lastTapAt && now - lastTapAt < 360) {
+      lastTapAt = 0;
+      if (state.zoom > 1.0001) { resetZoomState(); el.status.textContent = ''; layout(); }
+      else {
+        var r = stageRect();
+        el.zoomer.classList.remove('gesturing');
+        setZoomAt(2.2, clientX - r.left, clientY - r.top);
+      }
+    } else {
+      lastTapAt = now;
+    }
+  }
   el.stage.addEventListener('pointerdown', function (e) {
-    if (state.view !== 'full') return;
+    if (e.target.closest && e.target.closest('.zoombar, .zoombadge')) return;    /* 컨트롤 막대·배율 뱃지는 자체 조작 */
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (!last || last.freeX < 2) { drag = null; return; }
-    drag = { x: e.clientX, posX: state.posX, freeX: last.freeX };
-    el.stage.classList.add('dragging');
-    try { el.stage.setPointerCapture(e.pointerId); } catch (err) {}
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var n = ptrCount();
+    if (n === 2) {
+      drag = null; pan = null; tapInfo = null; lastTapAt = 0;
+      el.stage.classList.remove('dragging');
+      var ids = Object.keys(pointers), a = pointers[ids[0]], b = pointers[ids[1]];
+      var W = el.stage.clientWidth, H = el.stage.clientHeight, z = state.zoom;
+      var p = zoomPx(z), r = stageRect();
+      var midX = (a.x + b.x) / 2 - r.left, midY = (a.y + b.y) / 2 - r.top;
+      pinch = {
+        d0: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        z0: z,
+        sx: (midX - p.tx) / (W * z),
+        sy: (midY - p.ty) / (H * z)
+      };
+      el.zoomer.classList.add('gesturing');
+      try { el.stage.setPointerCapture(e.pointerId); } catch (err) {}
+      return;
+    }
+    if (n === 1) {
+      tapInfo = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), moved: false };
+      if (state.zoom > 1.0001) {
+        pan = { id: e.pointerId, x: e.clientX, y: e.clientY, fx: panX, fy: panY, t: Date.now(), moved: false };
+        el.stage.classList.add('dragging');
+        el.zoomer.classList.add('gesturing');
+        try { el.stage.setPointerCapture(e.pointerId); } catch (err) {}
+      } else if (state.view === 'full' && last && last.freeX >= 2) {
+        drag = { id: e.pointerId, x: e.clientX, posX: state.posX, freeX: last.freeX, t: Date.now(), moved: false };
+        el.stage.classList.add('dragging');
+        try { el.stage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
   });
   el.stage.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    var dx = e.clientX - drag.x;
-    state.posX = Math.max(0, Math.min(1, drag.posX + dx / drag.freeX));
-    layout();
+    if (pointers[e.pointerId]) { pointers[e.pointerId].x = e.clientX; pointers[e.pointerId].y = e.clientY; }
+    if (pinch) {
+      var ids = Object.keys(pointers); if (ids.length < 2) return;
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+      var z = Math.round(Math.min(ZMAX, Math.max(ZMIN, pinch.z0 * d / pinch.d0)) * 100) / 100;
+      var W = el.stage.clientWidth, H = el.stage.clientHeight, r = stageRect();
+      var midX = (a.x + b.x) / 2 - r.left, midY = (a.y + b.y) / 2 - r.top;
+      var tx = midX - pinch.sx * W * z, ty = midY - pinch.sy * H * z;
+      state.zoom = z;
+      if (z <= 1.0001) { panX = 0.5; panY = 0.5; }
+      else {
+        panX = (W / 2 - tx) / (W * z); panY = (H / 2 - ty) / (H * z);
+        clampPanF(z);
+      }
+      applyZoom();
+      return;
+    }
+    if (pan) {
+      if (e.pointerId !== pan.id) return;
+      var dxp = e.clientX - pan.x, dyp = e.clientY - pan.y;
+      if (Math.abs(dxp) + Math.abs(dyp) > 5) pan.moved = true;
+      var Wp = el.stage.clientWidth, Hp = el.stage.clientHeight, zp = state.zoom;
+      panX = pan.fx - dxp / (Wp * zp);
+      panY = pan.fy - dyp / (Hp * zp);
+      clampPanF(zp);
+      applyZoom();
+      return;
+    }
+    if (drag) {
+      if (e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 3) drag.moved = true;
+      state.posX = Math.max(0, Math.min(1, drag.posX + dx / drag.freeX));
+      layout();
+      return;
+    }
+    if (tapInfo && e.pointerId === tapInfo.id && Math.hypot(e.clientX - tapInfo.x, e.clientY - tapInfo.y) > 10) tapInfo.moved = true;
   });
-  function endDrag() {
-    if (!drag) return;
-    drag = null; el.stage.classList.remove('dragging');
-    save('posX', state.posX);
+  function endPointer(e) {
+    var id = e && e.pointerId;
+    var wasType = e && e.type;
+    if (id !== undefined) delete pointers[id];
+    if (pinch) {
+      if (ptrCount() < 2) {
+        pinch = null; el.zoomer.classList.remove('gesturing');
+        var left = Object.keys(pointers);
+        if (left.length === 1 && state.zoom > 1.0001) {
+          var p = pointers[left[0]];
+          pan = { id: Number(left[0]), x: p.x, y: p.y, fx: panX, fy: panY, t: Date.now(), moved: true };
+          el.stage.classList.add('dragging'); el.zoomer.classList.add('gesturing');
+        } else {
+          save('zoom', state.zoom); save('zfx', panX); save('zfy', panY);
+          layout();
+        }
+      }
+      return;
+    }
+    if (pan && id === pan.id) {
+      var pwas = pan; pan = null;
+      el.stage.classList.remove('dragging'); el.zoomer.classList.remove('gesturing');
+      save('zoom', state.zoom); save('zfx', panX); save('zfy', panY);
+      if (wasType === 'pointerup' && !pwas.moved && Date.now() - pwas.t < 350) maybeDoubleTap(e.clientX, e.clientY);
+      else layout();
+      return;
+    }
+    if (drag && id === drag.id) {
+      var dwas = drag; drag = null; el.stage.classList.remove('dragging');
+      save('posX', state.posX);
+      if (wasType === 'pointerup' && !dwas.moved && Date.now() - dwas.t < 350) maybeDoubleTap(e.clientX, e.clientY);
+      return;
+    }
+    if (tapInfo && id === tapInfo.id) {
+      var t = tapInfo; tapInfo = null;
+      if (wasType === 'pointerup' && !t.moved && Date.now() - t.t < 350) maybeDoubleTap(e.clientX, e.clientY);
+    }
   }
-  el.stage.addEventListener('pointerup', endDrag);
-  el.stage.addEventListener('pointercancel', endDrag);
-  el.stage.addEventListener('lostpointercapture', endDrag);
+  el.stage.addEventListener('pointerup', endPointer);
+  el.stage.addEventListener('pointercancel', endPointer);
+  el.stage.addEventListener('lostpointercapture', endPointer);
+  /* 데스크톱: Ctrl(⌘)+휠 / 트랙패드 핀치로 커서 지점 확대 */
+  el.stage.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    if (e.target.closest && e.target.closest('.zoombar')) return;
+    e.preventDefault();
+    var r = stageRect();
+    var z2 = state.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    setZoomAt(z2, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
 
   /* ---------- PNG 저장 (캔버스 1280×800) — CSS와 같은 그림자·프레임·벽지·확대 컷 ---------- */
   function loadLit(cache, src) {
@@ -1481,8 +1991,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   function renderCanvas() {
     var W = 1280, H = 800;
     var BAND = window.__noCaption ? 0 : 176;    /* 하단 갤러리 라벨(작품명·연도·크기·재료·한 줄 설명·작가) 여백 */
-    var c = document.createElement('canvas'); c.width = W; c.height = H + BAND;
-    var ctx = c.getContext('2d');
+    /* v7: 장면을 먼저 1280×800 캔버스에 그린 뒤, 화면 줌(1.0~3.0×)이 있으면 잘라서 최종 캔버스로 옮긴다 */
+    var scene = document.createElement('canvas'); scene.width = W; scene.height = H;
+    var ctx = scene.getContext('2d');
     var room = ROOM_BY[state.room], wk = WORK_BY[state.work], lt = room.light;
     var g = compute(W, H), close = state.view === 'close', cg = g.close;
     var kf = close ? cg.k : 1;
@@ -1657,6 +2168,18 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       ctx.strokeRect(ix - 0.5, iy - 0.5, iw + 1, ih + 1);
     }
 
+    /* 2.5) 화면 줌 반영 — 장면을 잘라 최종 캔버스에 */
+    var c = document.createElement('canvas'); c.width = W; c.height = H + BAND;
+    var octx = c.getContext('2d');
+    var zz = state.zoom;
+    if (zz > 1.0001) {
+      var vx = (panX - 0.5 / zz) * W, vy = (panY - 0.5 / zz) * H;
+      octx.drawImage(scene, vx, vy, W / zz, H / zz, 0, 0, W, H);
+    } else {
+      octx.drawImage(scene, 0, 0);
+    }
+    ctx = octx;
+
     /* 3) 하단 갤러리 라벨 밴드 (콜라주용 클린 컷은 window.__noCaption로 끌 수 있음) */
     if (!BAND) return c;
     var by = H, padX = 56;
@@ -1670,7 +2193,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     ctx.fillText(wk.title, padX, by + 74);
 
     /* 메타: 연도 · 재료 · 크기 · 호수 · 화판/액자 */
-    var metaParts = [String(wk.year), '장지에 채색', wk.listed + ' cm'];
+    var metaParts = [String(wk.year), '장지에 채색', listedLabel(wk)];
     if (wk.ho) metaParts.push(wk.ho);
     metaParts.push(FRAME_STYLE[state.frame].label);
     ctx.textAlign = 'right';
@@ -1691,7 +2214,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       while (oneLine.length > 8 && ctx.measureText(oneLine + '…').width > maxW) oneLine = oneLine.slice(0, -1);
       oneLine = oneLine.replace(/[\s,·—]+$/, '') + '…';
     }
-    ctx.fillText(oneLine, padX, by + 116);
+    if (oneLine) ctx.fillText(oneLine, padX, by + 116);
 
     /* 아래 줄: 김지니 작가 · Space Studio / 공간·설정 요약 */
     ctx.font = '600 21px Hahmlet, "Apple SD Gothic Neo", serif';
@@ -1708,6 +2231,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     if (state.wall !== 'orig') rparts.push('벽지 ' + WALL_BY[state.wall].name);
     rparts.push(g.eff.toFixed(2) + '×' + (Math.abs(state.scale - g.eff) > 0.004 ? ' (벽면 맞춤)' : ''));
     if (close) rparts.push('확대 컷');
+    if (state.zoom > 1.0001) rparts.push('화면 줌 ' + state.zoom.toFixed(1) + '×');
     ctx.fillText(rparts.join('  ·  '), W - padX, by + 155);
     return c;
   }
@@ -1782,6 +2306,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   buildHousehold();
   buildRooms();
   buildWalls();
+  buildFilters();
   buildStrip();
   ensureRoomAssets(state.room).then(function () { syncBackground(); }).catch(function () {});
   ROOMS.forEach(function (r) { if (r.key !== state.room) { setTimeout(function () { ensureRoomAssets(r.key); }, 600); } });
@@ -1792,6 +2317,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 
   renderAll();
   layout();
+  setTimeout(function () { centerStripCard(state.work, true); }, 80);
 })();
 </script>
 </body>
