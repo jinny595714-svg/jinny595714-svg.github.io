@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141B17" media="(prefers-color-scheme: dark)">
 <title>김지니 공간 시뮬레이터</title>
-<meta name="description" content="김지니 작가의 장지에 채색 작품 61점을 실제 크기 그대로 4인 가족 거실·1인 가구 원룸·베란다·거실·안방·아이방·주방·서재 벽에 걸어 보는 공간 시뮬레이터 — 화판에 배접한 장지 종이결, 작품 설명 캡션, 상단에서 고르는 공간·액자·벽면 색, 화면 확대 줌(1~3배), 연도·크기 필터">
+<meta name="description" content="김지니 작가의 장지에 채색 작품 61점을 실제 크기 그대로 4인 가족 거실·1인 가구 원룸·베란다·거실·안방·아이방·주방·서재 벽에 걸어 보는 공간 시뮬레이터 — 화판에 배접한 종이 테두리, 작품 설명 캡션, 상단에서 고르는 공간·액자·벽면 색·진열(벽 걸기/선반 기대기), 화면 확대 줌(1~3배), 연도·크기 필터">
 <style>
 /*
   이 페이지가 될 수 있는 것 세 가지:
@@ -218,16 +218,13 @@ h1, h2, h3, p { margin: 0; }
 .stage.dragging .art { transition: none; }
 .art .glass { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
 .art .artimg { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-/* v6 장지 종이결 오버레이(닥섬유·발지 결) + 화판에 배접한 종이 테두리 — 액자 3종 안쪽에도 유지.
-   blend-mode 없이 반투명 타일을 그대로 얹어 iOS WKWebView에서도 가볍고 안전하다. */
+/* v7.1: v6 장지 종이결 타일 오버레이를 걷어 냈다 — 256px 타일을 70px 안팎으로 줄여 작품 위에
+   불투명하게 덮는 바람에 그림이 갈라진 듯·깨진 듯 보였다. 이제 화판에 배접한 얇은 종이 테두리만 남긴다. */
 .art .glass::before {
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background-image: url("jangji_tile.png"); background-repeat: repeat;
-  background-size: var(--pts, 170px) var(--pts, 170px);
-  opacity: .96;
+  background: none;
   box-shadow: inset 0 0 0 var(--pm, 2px) rgba(247, 243, 233, .90),
-              inset 0 0 0 calc(var(--pm, 2px) + 1px) rgba(96, 80, 56, .34),
-              inset 0 0 5px rgba(66, 50, 28, .10);
+              inset 0 0 0 calc(var(--pm, 2px) + 1px) rgba(96, 80, 56, .34);
 }
 /* 프레임 4종 — 모두 날렵한 실제 두께 (무프레임 · 슬림 화이트 1.4cm · 밝은 원목 1.8cm · 짙은 월넛 1.8cm) */
 .art[data-frame="none"] { padding: 0; background: transparent; }
@@ -265,20 +262,60 @@ h1, h2, h3, p { margin: 0; }
 .art[data-frame="none"] .glass::after { box-shadow: inset 0 0 0 1px rgba(26, 19, 10, .20), inset 1px 1px 0 rgba(255, 255, 255, .22), inset -1px -1px 0 rgba(72, 54, 30, .20); }
 .stage[data-light="right"] .art[data-frame="none"] .glass::after { box-shadow: inset 0 0 0 1px rgba(26, 19, 10, .20), inset -1px 1px 0 rgba(255, 255, 255, .22), inset 1px -1px 0 rgba(72, 54, 30, .20); }
 
-/* 작은 작품 힌트 */
+/* ---------- v7.1: 선반에 기대기 — 작품 아래 원목 선반(윗면·앞면·접지 그림자) ---------- */
+.art { transition: left .3s cubic-bezier(.2, .7, .2, 1), top .3s cubic-bezier(.2, .7, .2, 1), width .3s ease, height .3s ease, transform .25s ease; }
+.stage[data-disp="shelf"] .art { transform: perspective(1100px) rotateX(1.4deg); transform-origin: 50% 100%; }
+.shelf {
+  position: absolute; z-index: 6; display: none; pointer-events: none;
+  --sht1: #EAD4B0; --sht2: #DCC096; --sht3: #CCAC7E;
+  --shf1: #C9A471; --shf2: #B68E59; --shf3: #98733F; --shg: rgba(96, 66, 30, .55);
+  box-shadow: 0 3px 5px rgba(24, 16, 8, .30), 0 9px 16px -7px rgba(24, 16, 8, .38);
+}
+.shelf[data-wood="walnut"] {
+  --sht1: #86654B; --sht2: #70503A; --sht3: #5C3F2C;
+  --shf1: #5B3F2C; --shf2: #483020; --shf3: #33200F; --shg: rgba(20, 12, 6, .70);
+}
+.stage[data-disp="shelf"] .shelf { display: block; }
+.shelf .shtop {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--shd, 8px);
+  background: linear-gradient(180deg, var(--sht1) 0%, var(--sht2) 55%, var(--sht3) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 238, .55);
+}
+.shelf .shtop::after {   /* 원목 결 — 아주 옅은 가로결 */
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, var(--shg) 2px 2.6px, transparent 2.6px 5px);
+  opacity: .14;
+}
+.shelf .shshade {        /* 작품이 선반 윗면에 드리우는 접지 그림자 — 좌우 끝은 부드럽게 */
+  position: absolute; top: 0; height: var(--shd, 8px); left: var(--shx, 0px); width: var(--shw, 0px);
+  background: linear-gradient(180deg, rgba(18, 12, 6, .46) 0%, rgba(18, 12, 6, .20) 58%, rgba(18, 12, 6, 0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+.shelf .shfront {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--sht, 4px);
+  background: linear-gradient(180deg, var(--shf1) 0%, var(--shf2) 55%, var(--shf3) 100%);
+  border-radius: 0 0 1.5px 1.5px;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 222, .45), inset 0 -1px 0 rgba(40, 26, 10, .5);
+}
+@media (prefers-color-scheme: dark) { .shelf { box-shadow: 0 3px 5px rgba(0, 0, 0, .45), 0 9px 16px -7px rgba(0, 0, 0, .55); } }
+
+/* 작은 작품 도우미 — 감상용으로 크게 / 선반에 기대기 / 확대 컷 */
 .tinyhint {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  margin: 8px 2px 0; padding: 7px 8px 7px 12px; border-radius: 12px;
-  background: var(--tag-bg); color: var(--tag-ink); font-size: 0.82rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4;
+  margin: 8px 2px 0; padding: 9px 10px 10px 12px; border-radius: 12px;
+  background: var(--tag-bg); color: var(--tag-ink); font-size: 0.82rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.45;
 }
 .tinyhint[hidden] { display: none; }
-.tinyhint span { flex: 1 1 150px; min-width: 0; }
+.tinyhint .th-msg { margin: 0 0 7px; }
+.tinyhint .th-msg b { font-weight: 700; }
+.tinyhint .th-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .tinyhint button {
-  flex: 0 0 auto; min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--green);
-  background: var(--green); color: #F7F4EC; font-size: 0.8rem; font-weight: 600; letter-spacing: -0.02em; cursor: pointer;
+  flex: 1 1 auto; min-height: 40px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--green);
+  background: var(--card); color: var(--green-2); font-size: 0.79rem; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; white-space: nowrap;
 }
+.tinyhint button.is-primary { background: var(--green); color: #F7F4EC; }
 .tinyhint button:active { transform: scale(0.97); }
-@media (prefers-color-scheme: dark) { .tinyhint button { color: #12201A; } }
+@media (prefers-color-scheme: dark) { .tinyhint button.is-primary { color: #12201A; } }
 
 /* ---------- 저장 줄 ---------- */
 .savebar { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; margin-top: 10px; flex-wrap: wrap; min-width: 0; }
@@ -640,6 +677,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
             <img class="artimg" id="artimg" src="w01.jpg" alt="" draggable="false">
           </div>
         </div>
+        <div class="shelf" id="shelf" data-wood="oak" aria-hidden="true">
+          <i class="shtop"></i><i class="shshade"></i><i class="shfront"></i>
+        </div>
       </div>
       <button class="zoombadge" id="zoomBadge" type="button" aria-label="화면 확대 배율 — 누르면 1배로 초기화">1.0×</button>
       <div class="zoombar" id="zoombar" role="group" aria-label="화면 확대 조절">
@@ -650,7 +690,14 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       </div>
     </div>
     <p class="roomchip" id="roomchip"></p>
-    <p class="tinyhint" id="tinyHint" hidden><span>작은 작품이에요 · 확대 컷으로 크게 볼 수 있어요</span><button type="button" id="tinyBtn">확대 컷으로 보기</button></p>
+    <div class="tinyhint" id="tinyHint" hidden>
+      <p class="th-msg" id="tinyMsg"></p>
+      <div class="th-btns">
+        <button type="button" class="is-primary" id="tinyScaleBtn">감상용 크게 보기</button>
+        <button type="button" id="tinyShelfBtn">선반에 기대기</button>
+        <button type="button" id="tinyBtn">확대 컷으로</button>
+      </div>
+    </div>
   </section>
 
   <section class="topdock" id="topdock" aria-label="공간·액자·벽면 빠른 선택">
@@ -676,6 +723,15 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
           <button type="button" data-frame="white" aria-pressed="false" aria-label="슬림 화이트"><span class="sw" style="--c:#F6F4EE"></span><span>화이트</span></button>
           <button type="button" data-frame="oak" aria-pressed="false" aria-label="밝은 원목"><span class="sw" style="--c:#C49C6A"></span><span>원목</span></button>
           <button type="button" data-frame="walnut" aria-pressed="false" aria-label="짙은 월넛"><span class="sw" style="--c:#4B3223"></span><span>월넛</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="dockrow">
+      <div class="docklabel"><span>진열</span><small id="dispShow">벽 걸기</small></div>
+      <div class="dockbody">
+        <div class="seg frames" id="dispSeg" role="group" aria-label="진열 방식">
+          <button type="button" data-disp="wall" aria-pressed="true"><span>벽에 걸기</span></button>
+          <button type="button" data-disp="shelf" aria-pressed="false"><span>선반에 기대기</span></button>
         </div>
       </div>
     </div>
@@ -729,10 +785,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       <h2 class="ctl-h">크기 <small id="scaleShow">1.00×</small></h2>
       <div class="seg" id="scaleSeg" role="group" aria-label="크기 배율">
         <button type="button" data-scale="1" aria-pressed="true">실제 비율</button>
-        <button type="button" data-scale="1.3" aria-pressed="false">1.3×</button>
-        <button type="button" data-scale="1.6" aria-pressed="false">1.6×</button>
+        <button type="button" data-scale="1.3" data-scale-auto="1" aria-pressed="false">1.3×</button>
+        <button type="button" data-scale="1.6" data-scale-auto="2" aria-pressed="false">1.6×</button>
       </div>
-      <input type="range" id="scaleRange" min="0.5" max="1.6" step="0.05" value="1" aria-label="작품 배율 조절">
+      <input type="range" id="scaleRange" min="0.5" max="2" step="0.05" value="1" aria-label="작품 배율 조절">
       <p class="readout" id="sizeRead"></p>
       <p class="fitnote" id="fitNote" hidden></p>
       <p class="sizenote" id="sizeNote" hidden></p>
@@ -1036,8 +1092,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   WORKS.forEach(function (w) { WORK_BY[w.id] = w; });
 
   /* v3에서 저장 키를 새로 시작 — 첫 화면은 식물 가득한 베란다 · 슬림 화이트 · 비밀정원 · 원본 벽 · 전체 컷 */
-  var LS = { room: 'spaceSim.v3.room', work: 'spaceSim.v3.work', frame: 'spaceSim.v3.frame', scale: 'spaceSim.v3.scale', posX: 'spaceSim.v3.posX', posY: 'spaceSim.v3.posY', wall: 'spaceSim.v3.wall', view: 'spaceSim.v3.view', hh: 'spaceSim.v3.hh', zoom: 'spaceSim.v3.zoom', zfx: 'spaceSim.v3.zfx', zfy: 'spaceSim.v3.zfy', fy: 'spaceSim.v3.fy', fs: 'spaceSim.v3.fs' };
-  var state = { room: 'veranda', work: '01', frame: 'none', scale: 1, posX: 0.5, posY: 0.5, wall: 'orig', view: 'full', hh: 'all', zoom: 1, fy: 'all', fs: 'all' };
+  var LS = { room: 'spaceSim.v3.room', work: 'spaceSim.v3.work', frame: 'spaceSim.v3.frame', scale: 'spaceSim.v3.scale', posX: 'spaceSim.v3.posX', posY: 'spaceSim.v3.posY', wall: 'spaceSim.v3.wall', view: 'spaceSim.v3.view', hh: 'spaceSim.v3.hh', zoom: 'spaceSim.v3.zoom', zfx: 'spaceSim.v3.zfx', zfy: 'spaceSim.v3.zfy', fy: 'spaceSim.v3.fy', fs: 'spaceSim.v3.fs', disp: 'spaceSim.v3.disp' };
+  var state = { room: 'veranda', work: '01', frame: 'none', scale: 1, posX: 0.5, posY: 0.5, wall: 'orig', view: 'full', hh: 'all', zoom: 1, fy: 'all', fs: 'all', disp: 'wall' };
+  var SCALE_MAX = 2.0;      /* v7.1: 감상용 확대 2.0×까지 */
   var HH_LABEL = { all: '전체', family: '4인 가족', single: '1인 가구' };
   var ZMIN = 1, ZMAX = 3;
   var panX = 0.5, panY = 0.5;     /* 화면 줌(v7) 초점 — 무대 중앙에 보이는 장면의 비율 좌표(0~1) */
@@ -1047,7 +1104,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var sr = localStorage.getItem(LS.room); if (sr && ROOM_BY[sr]) state.room = sr;
     var sw = localStorage.getItem(LS.work); if (sw && WORK_BY[sw]) state.work = sw;
     var sf = localStorage.getItem(LS.frame); if (sf && FRAME_STYLE[sf]) state.frame = sf;
-    var ss = parseFloat(localStorage.getItem(LS.scale)); if (isFinite(ss)) state.scale = Math.min(1.6, Math.max(0.5, ss));
+    var ss = parseFloat(localStorage.getItem(LS.scale)); if (isFinite(ss)) state.scale = Math.min(SCALE_MAX, Math.max(0.5, ss));
     var sp = parseFloat(localStorage.getItem(LS.posX)); if (isFinite(sp)) state.posX = Math.min(1, Math.max(0, sp));
     var spy = parseFloat(localStorage.getItem(LS.posY)); if (isFinite(spy)) state.posY = Math.min(1, Math.max(0, spy));
     var slw = localStorage.getItem(LS.wall); if (slw && WALL_BY[slw]) state.wall = slw;
@@ -1060,6 +1117,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     }
     var sfy2 = localStorage.getItem(LS.fy); if (sfy2 === 'all' || /^\d{4}$/.test(sfy2 || '')) state.fy = sfy2;
     var sfs = localStorage.getItem(LS.fs); if (sfs === 'all' || sfs === 's' || sfs === 'm' || sfs === 'l') state.fs = sfs;
+    var sdp = localStorage.getItem(LS.disp); if (sdp === 'wall' || sdp === 'shelf') state.disp = sdp;
   } catch (e) {}
 
   function save(key, val) { try { localStorage.setItem(LS[key], String(val)); } catch (e) {} }
@@ -1080,7 +1138,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     v = q.get('work'); if (v && WORK_BY[v]) { state.work = v; save('work', v); changed = true; }
     v = q.get('wall'); if (v && WALL_BY[v]) { state.wall = v; save('wall', v); changed = true; }
     v = q.get('frame'); if (v && FRAME_STYLE[v]) { state.frame = v; save('frame', v); changed = true; }
-    v = q.get('scale'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.scale = Math.min(1.6, Math.max(0.5, n)); save('scale', state.scale); changed = true; } }
+    v = q.get('scale'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.scale = Math.min(SCALE_MAX, Math.max(0.5, n)); save('scale', state.scale); changed = true; } }
+    v = q.get('disp'); if (v === 'wall' || v === 'shelf') { state.disp = v; save('disp', v); changed = true; }
     v = q.get('posX'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.posX = Math.min(1, Math.max(0, n)); save('posX', state.posX); changed = true; } }
     v = q.get('posY'); if (v !== null && v !== '') { n = parseFloat(v); if (isFinite(n)) { state.posY = Math.min(1, Math.max(0, n)); save('posY', state.posY); changed = true; } }
     v = q.get('hh'); if (v === 'all' || v === 'family' || v === 'single') { state.hh = v; save('hh', v); changed = true; }
@@ -1114,7 +1173,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     strip: document.getElementById('strip'), stripHint: document.getElementById('stripHint'),
     zoomer: document.getElementById('zoomer'), zoomBadge: document.getElementById('zoomBadge'), zoombar: document.getElementById('zoombar'),
     zoomIn: document.getElementById('zoomIn'), zoomOut: document.getElementById('zoomOut'), zoomReset: document.getElementById('zoomReset'), zoomRange: document.getElementById('zoomRange'),
-    frameShow: document.getElementById('frameShow'), yearFilter: document.getElementById('yearFilter'), sizeFilter: document.getElementById('sizeFilter')
+    frameShow: document.getElementById('frameShow'), yearFilter: document.getElementById('yearFilter'), sizeFilter: document.getElementById('sizeFilter'),
+    shelf: document.getElementById('shelf'), dispSeg: document.getElementById('dispSeg'), dispShow: document.getElementById('dispShow'),
+    tinyMsg: document.getElementById('tinyMsg'), tinyScaleBtn: document.getElementById('tinyScaleBtn'), tinyShelfBtn: document.getElementById('tinyShelfBtn')
   };
   /* ---------- 이미지 에셋 캐시 ----------
      배경은 <img id="bgimg"> 한 장으로만 그린다(canvas/getImageData 없음 → 테인트·메모리·iOS 캔버스 제한과 무관).
@@ -1187,26 +1248,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     return (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
   }
 
-  /* ---------- 미세한 장지·캔버스 질감 타일 (128px, 한 번만 만들어 CSS·Canvas가 같이 씀) ---------- */
-  function makeGrainTile() {
-    var n = 128, c = document.createElement('canvas'); c.width = c.height = n;
-    var ctx = c.getContext('2d');
-    var im = ctx.createImageData(n, n), d = im.data, seed = 20261226;
-    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-    for (var y = 0; y < n; y++) {
-      for (var x = 0; x < n; x++) {
-        var i = (y * n + x) * 4;
-        var v = 128 + (rnd() - 0.5) * 40;
-        v += ((x & 3) === 0 ? -5 : 0) + ((y & 3) === 0 ? -5 : 0);
-        v = v < 0 ? 0 : (v > 255 ? 255 : v);
-        d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
-      }
-    }
-    ctx.putImageData(im, 0, 0);
-    return c;
-  }
-  var grainTile = makeGrainTile();   /* Canvas 내보내기 전용 (화면 DOM 에는 얹지 않음) — 타일 로드 실패 시 대체용 */
-  var jangjiTileImg = null;          /* v6 장지 종이결 타일 (내보내기 전 이미지 로드) */
+  /* v7.1: v6 장지 종이결 타일(grainTile·jangji_tile.png)은 화면·내보내기 모두에서 걷어 냈다. */
 
   /* ---------- 레퍼런스식 2층 그림자 (1280 기준 px) ---------- */
   function shadowLayers(lt) {
@@ -1405,6 +1447,12 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     });
   }
 
+  function setDisp(d) {
+    if (d !== 'wall' && d !== 'shelf') return;
+    state.disp = d; save('disp', d); el.status.textContent = '';
+    renderAll();
+  }
+
   function selectWork(id) {
     if (!WORK_BY[id]) return;
     state.work = id; state.posX = 0.5; state.posY = 0.5;
@@ -1444,6 +1492,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     });
     el.stage.dataset.light = room.light.dir;
     el.stage.dataset.view = state.view;
+    el.stage.dataset.disp = state.disp;
+    el.dispShow.textContent = state.disp === 'shelf' ? '선반 기대기' : '벽 걸기';
+    Array.prototype.forEach.call(el.dispSeg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.disp === state.disp ? 'true' : 'false'); });
     el.frameShow.textContent = FRAME_STYLE[state.frame].short || FRAME_STYLE[state.frame].label;
     renderWalls();
     Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.view === state.view ? 'true' : 'false'); });
@@ -1516,8 +1567,25 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     if (eff > maxFit + 0.004) { eff = maxFit; fitted = true; }
     var artW = wk.w * eff * pxCm, artH = wk.h * eff * pxCm;
     var outerW = artW + 2 * framePx, outerH = artH + 2 * framePx;
-    var freeX = Math.max(0, bw - outerW), freeY = Math.max(0, bh - outerH);
+    /* v7.1: 선반에 기대기 — 작품 아래 선반(윗면 깊이 d · 앞면 두께 t)이 들어갈 자리를 남겨 둔다 */
+    var dispShelf = state.disp === 'shelf';
+    var shelfT0 = dispShelf ? Math.max(3.6, 2.2 * pxCm) : 0;
+    var shelfD0 = dispShelf ? Math.max(5.0, shelfT0 * 1.9) : 0;
+    var shelfRes = dispShelf ? (shelfD0 * 0.66 + shelfT0 + 1.2) : 0;
+    var freeX = Math.max(0, bw - outerW), freeY = Math.max(0, bh - outerH - shelfRes);
     var left = bx + freeX * state.posX, top = by + freeY * state.posY;
+    if (dispShelf) top = Math.max(0, Math.min(top, H - 2 - outerH - shelfRes));
+    function shelfGeom(L, T, OW, OH, ks) {
+      var t = Math.max(3.6, 2.2 * pxCm * ks);
+      var d = Math.max(5.0, t * 1.9);
+      var cx = L + OW / 2;
+      var side = Math.max(15 * ks, OW * 0.34);
+      var sw = Math.min(W - 8, OW + 2 * side);
+      var sx = Math.min(Math.max(4, cx - sw / 2), W - 4 - sw);
+      var yBack = T + OH - d * 0.34;
+      return { x: sx, w: sw, y: yBack, d: d, t: t, artX: L - sx, artW: OW };
+    }
+    var shelfGeomFull = dispShelf ? shelfGeom(left, top, outerW, outerH, 1) : null;
     var centerCm = (room.floorY / 100 * H - (top + outerH / 2)) / pxCm;
     var aboveFurnCm = ((b.y + b.h) / 100 * H - (top + outerH / 2)) / pxCm;
 
@@ -1528,8 +1596,11 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
        배경 뷰포트의 세로 기준(bottomTarget)을 가구 윗선(furnY) 아래로 넉넉히 잡는다.
        작품은 화면 중앙보다 약간 위(세로 41.5%)에 두되, 키가 큰 작품은 가구와 4.5% 틈을 두고 위로 올린다. */
     var CLOSE_KMAX = 1.75, CLOSE_FURN = 0.27, CLOSE_YC = 0.415, CLOSE_GAP = 0.045;
+    var zmaxC = W < 520 ? 3.0 : 2.5;
+    /* v7.1: 소형 작품은 확대 컷에서도 화면 줌 상한까지 더 가까이 (그래도 작아서 존재감이 필요) */
+    var closeKMax = isSmallWork(wk) ? zmaxC : CLOSE_KMAX;
     var k = Math.min((W * 0.64) / outerW, (H * 0.58) / outerH);
-    k = Math.max(1.0, Math.min(k, CLOSE_KMAX));
+    k = Math.max(1.0, Math.min(k, closeKMax));
     var caw = artW * k, cah = artH * k;
     var cfp = fs.cm > 0 ? Math.max(fs.minPx, fs.cm * pxCm * k) : 0;
     var cw = caw + 2 * cfp, chh = cah + 2 * cfp;
@@ -1547,11 +1618,17 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var tyWanted = H - bottomTarget * H * z;
     var tyMin = H - H * z, tyMax = 0;
     var ty = Math.min(tyMax, Math.max(tyMin, tyWanted));
-    var kTxt = k >= CLOSE_KMAX - 0.004 ? '1.75' : k.toFixed(1);
+    var kTxt = k >= closeKMax - 0.004 ? (isSmallWork(wk) ? String(Math.round(closeKMax * 10) / 10) : '1.75') : k.toFixed(1);
+    /* 확대 컷에서도 선반이 잘리지 않게 아래 여유를 두고, 선반 좌표도 같은 배율로 잡는다 */
+    var tClose = dispShelf ? Math.max(3.6, 2.2 * pxCm * k) : 0;
+    var resClose = dispShelf ? (Math.max(5.0, tClose * 1.9) * 0.66 + tClose + 1.2) : 0;
+    if (dispShelf) { ctop = Math.min(ctop, H - 2 - resClose - chh); ccy = ctop + chh / 2; }
+    var shelfGeomClose = dispShelf ? shelfGeom(cleft, ctop, cw, chh, k) : null;
 
     return { bx: bx, by: by, bw: bw, bh: bh, pxCm: pxCm, framePx: framePx, eff: eff, fitted: fitted, maxFit: maxFit,
       artW: artW, artH: artH, outerW: outerW, outerH: outerH, freeX: freeX, freeY: freeY, left: left, top: top, centerCm: centerCm, aboveFurnCm: aboveFurnCm,
-      close: { k: k, kTxt: kTxt, z: z, tx: tx, ty: ty, left: cleft, top: ctop, outerW: cw, outerH: chh, framePx: cfp, artW: caw, artH: cah } };
+      shelf: shelfGeomFull,
+      close: { k: k, kTxt: kTxt, z: z, tx: tx, ty: ty, left: cleft, top: ctop, outerW: cw, outerH: chh, framePx: cfp, artW: caw, artH: cah, shelf: shelfGeomClose } };
   }
 
   /* 240cm 높이 눈금 SVG (무대 px) */
@@ -1604,13 +1681,24 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
       el.bgwrap.style.transform = '';
     }
     a.setProperty('--fga', lt.dir === 'left' ? '135deg' : (lt.dir === 'right' ? '225deg' : '180deg'));
-    /* v6: 화판 옆면 두께(--edge) · 화판에 배접한 종이 테두리(--pm) · 장지 종이결 타일 크기(--pts) */
+    /* v6: 화판 옆면 두께(--edge) · 화판에 배접한 종이 테두리(--pm) */
     var kf = close ? cg.k : 1;
     var pxLive = g.pxCm * kf;                       /* 화면 px 당 cm (확대 컷 배율 포함) */
     a.setProperty('--edge', Math.max(2.4, 2.6 * pxLive).toFixed(2) + 'px');
     a.setProperty('--pm', Math.max(2.2, 1.6 * pxLive).toFixed(2) + 'px');
-    var artMinPx = Math.min(close ? cg.artW : g.artW, close ? cg.artH : g.artH);
-    a.setProperty('--pts', Math.round(Math.max(44, Math.min(300, artMinPx * 0.8))) + 'px');
+
+    /* v7.1: 선반에 기대기 — 작품 바로 아래에 선반 DOM 배치 (윗면·접지 그림자·앞면) */
+    var shG = close ? cg.shelf : g.shelf;
+    el.shelf.dataset.wood = state.frame === 'walnut' ? 'walnut' : 'oak';
+    if (shG) {
+      var ss = el.shelf.style;
+      ss.left = shG.x.toFixed(2) + 'px'; ss.top = shG.y.toFixed(2) + 'px';
+      ss.width = shG.w.toFixed(2) + 'px'; ss.height = (shG.d + shG.t).toFixed(2) + 'px';
+      ss.setProperty('--shd', shG.d.toFixed(2) + 'px');
+      ss.setProperty('--sht', shG.t.toFixed(2) + 'px');
+      ss.setProperty('--shx', (shG.artX - 1).toFixed(2) + 'px');
+      ss.setProperty('--shw', (shG.artW + 2).toFixed(2) + 'px');
+    }
 
     /* 깔끔한 2~3층 그림자 + 얇은 프레임 bevel */
     var unit = Math.max(0.32, sw / 1280) * (close ? cg.k : 1);
@@ -1631,8 +1719,36 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     el.glabel.style.right = (sw - (room.guideX * sw - gaw - gfs * 0.4)).toFixed(1) + 'px';
     el.glabel.style.top = (room.ceilY / 100 * sh + gfs * 1.15).toFixed(1) + 'px';
 
-    /* 작은 작품 힌트 */
-    el.tinyHint.hidden = !(isSmallWork(wk) && state.view === 'full');
+    /* v7.1: 소형 작품 도우미 — 감상용 확대(2.0× + 화면 줌 2.4×) · 선반에 기대기 · 확대 컷 */
+    var smallWk = isSmallWork(wk);
+    var showTiny = smallWk && state.view === 'full';
+    el.tinyHint.hidden = !showTiny;
+    if (showTiny) {
+      var tasting = state.scale > 1.01 || state.zoom > 1.01;
+      el.tinyMsg.innerHTML = '';
+      var tb = document.createElement('b');
+      if (!tasting) {
+        tb.textContent = '소형 작품';
+        el.tinyMsg.appendChild(tb);
+        el.tinyMsg.appendChild(document.createTextNode(' · 실제 ' + fmt(wk.w) + ' × ' + fmt(wk.h) + ' cm — 벽에 걸기엔 아담해요. 감상용으로 키우거나 선반에 기대어 보세요.'));
+      } else {
+        tb.textContent = '감상용으로 크게 보는 중';
+        el.tinyMsg.appendChild(tb);
+        var zm = state.zoom > 1.01 ? ' · 화면 줌 ' + state.zoom.toFixed(1) + '×' : '';
+        el.tinyMsg.appendChild(document.createTextNode(' · 지금 ' + fmt(wk.w * g.eff) + ' × ' + fmt(wk.h * g.eff) + ' cm' + zm + ' — 실제 크기는 ' + fmt(wk.w) + ' × ' + fmt(wk.h) + ' cm 예요.'));
+      }
+      el.tinyScaleBtn.textContent = tasting ? '실제 비율로 보기' : '감상용 크게 보기';
+      el.tinyScaleBtn.classList.toggle('is-primary', !tasting);
+      el.tinyShelfBtn.textContent = state.disp === 'shelf' ? '벽에 걸기' : '선반에 기대기';
+      el.tinyBtn.textContent = '확대 컷으로';
+    }
+    /* 크기 프리셋 — 소형 작품은 1.5× · 2.0×(감상용), 그 외 1.3× · 1.6× */
+    var scA = smallWk ? 1.5 : 1.3, scB = smallWk ? 2.0 : 1.6;
+    Array.prototype.forEach.call(el.scaleSeg.querySelectorAll('button[data-scale-auto]'), function (b) {
+      var v = b.dataset.scaleAuto === '1' ? scA : scB;
+      b.dataset.scale = String(v);
+      b.textContent = v.toFixed(1) + '×' + (smallWk ? ' 감상용' : '');
+    });
 
     var shownW = wk.w * g.eff, shownH = wk.h * g.eff;
     el.sizeRead.innerHTML = '';
@@ -1648,7 +1764,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var wallFrac = (wk.w * g.eff) / room.wallCm;
     var smallOnWall = !g.fitted && wallFrac < 0.16;
     el.sizeNote.hidden = !smallOnWall;
-    if (smallOnWall) el.sizeNote.textContent = '이 벽면에는 아담한 크기예요 — 「확대 컷」으로 가까이에서 크게 볼 수 있어요.';
+    if (smallOnWall) el.sizeNote.textContent = (smallWk ? '소형 작품이에요 — ' : '이 벽면에는 아담한 크기예요 — ') + (state.disp === 'shelf' ? '선반에 기대어 두면 더 자연스러워요. 감상용 크기(2.0×)로 키울 수도 있어요.' : '감상용 크기(2.0×)로 키우거나 「선반에 기대기」로 진열해 보세요.');
 
     el.centerRead.innerHTML = '';
     el.centerRead.appendChild(document.createTextNode('그림 중심 높이 약 '));
@@ -1667,6 +1783,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     var extras = [FRAME_STYLE[state.frame].label, g.eff.toFixed(2) + '×' + (Math.abs(state.scale - g.eff) > 0.004 ? ' (벽면 맞춤)' : '')];
     if (state.wall !== 'orig') extras.push('벽지 ' + WALL_BY[state.wall].name);
     if (state.view === 'close') extras.push('확대 컷 · 약 ' + cg.kTxt + '배');
+    if (state.disp === 'shelf') extras.push('선반 기대기');
     if (state.zoom > 1.0001) extras.push('화면 줌 ' + state.zoom.toFixed(1) + '×');
     el.combo.appendChild(document.createTextNode(' · ' + extras.join(' · ')));
     applyZoom();
@@ -1758,6 +1875,35 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     Array.prototype.forEach.call(el.viewSeg.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x.dataset.view === state.view ? 'true' : 'false'); });
     layout();
   });
+  /* v7.1: 소형 작품 도우미 — 감상용으로 크게(2.0× + 화면 줌 2.4×) ↔ 실제 비율로 */
+  function focusZoomOnArt(z) {
+    if (z <= 1.0001 || !last) { resetZoomState(); return; }
+    var W = lastW, H = lastH;
+    var cx = last.left + last.outerW / 2, cy = last.top + last.outerH / 2;
+    state.zoom = Math.min(ZMAX, Math.max(ZMIN, z));
+    panX = cx / W; panY = cy / H;
+    clampPanF(state.zoom);
+    save('zoom', state.zoom); save('zfx', panX); save('zfy', panY);
+  }
+  el.tinyScaleBtn.addEventListener('click', function () {
+    var tasting = state.scale > 1.01 || state.zoom > 1.01;
+    if (tasting) {
+      state.scale = 1; save('scale', state.scale);
+      resetZoomState();
+    } else {
+      state.scale = isSmallWork(WORK_BY[state.work]) ? 2.0 : 1.6;
+      save('scale', state.scale);
+      layout();                         /* 먼저 배치를 잡아야 작품 중심을 안다 */
+      focusZoomOnArt(2.4);
+    }
+    el.status.textContent = '';
+    layout();
+  });
+  el.tinyShelfBtn.addEventListener('click', function () { setDisp(state.disp === 'shelf' ? 'wall' : 'shelf'); });
+  el.dispSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-disp]'); if (!b) return;
+    setDisp(b.dataset.disp);
+  });
   el.frameSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-frame]'); if (!b) return;
     state.frame = b.dataset.frame; save('frame', state.frame); el.status.textContent = ''; renderAll();
@@ -1776,7 +1922,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   });
 
   el.scaleRange.addEventListener('input', function () {
-    state.scale = Math.min(1.6, Math.max(0.5, parseFloat(el.scaleRange.value)));
+    state.scale = Math.min(SCALE_MAX, Math.max(0.5, parseFloat(el.scaleRange.value)));
     el.status.textContent = ''; layout();
   });
   el.scaleRange.addEventListener('change', function () { save('scale', state.scale); });
@@ -1799,6 +1945,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     return SHARE_BASE + '?room=' + encodeURIComponent(state.room) + '&work=' + encodeURIComponent(state.work) +
       '&wall=' + encodeURIComponent(state.wall) + '&frame=' + encodeURIComponent(state.frame) +
       '&scale=' + num(state.scale) + '&posX=' + num(state.posX) + '&posY=' + num(state.posY) + '&hh=' + encodeURIComponent(state.hh) +
+      (state.disp === 'shelf' ? '&disp=shelf' : '') +
       (state.zoom > 1.0001 ? '&zoom=' + num(state.zoom) + '&zfx=' + num(panX) + '&zfy=' + num(panY) : '');
   }
   function legacyCopy(text) {
@@ -2101,28 +2248,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     /* 그림 — 원작 색감 그대로 */
     ctx.drawImage(el.artimg, ix, iy, iw, ih);
 
-    /* v6 장지 종이결 오버레이 — 실제 닥섬유 타일 (타일 크기는 작품 화면 크기에 맞춰 확대) */
-    var tileImg = jangjiTileImg || workCache['jangji_tile.png'];
-    if (imgOk(tileImg)) {
-      var ts = Math.max(130, Math.min(460, 0.8 * Math.min(iw, ih)));
-      var patt = ctx.createPattern(tileImg, 'repeat');
-      if (patt) {
-        ctx.save();
-        ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
-        ctx.globalAlpha = 0.96;
-        ctx.translate(ix, iy);
-        ctx.scale(ts / 256, ts / 256);
-        ctx.fillStyle = patt;
-        ctx.fillRect(0, 0, iw / (ts / 256), ih / (ts / 256));
-        ctx.restore();
-      }
-    } else {
-      ctx.save();
-      ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
-      ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.055;
-      ctx.fillStyle = ctx.createPattern(grainTile, 'repeat'); ctx.fillRect(ix, iy, iw, ih);
-      ctx.restore();
-    }
+    /* v7.1: 장지 종이결 오버레이 제거 — 원작 색·붓결을 그대로 보여 준다 */
 
     /* 화판에 배접한 종이 테두리 (장지 여백) — 액자·화판 모두 공통 */
     var pm = Math.max(2.6, 1.6 * g.pxCm * kf);
@@ -2166,6 +2292,43 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     } else {
       ctx.strokeStyle = FRAME_STYLE[f].inner; ctx.lineWidth = 1;
       ctx.strokeRect(ix - 0.5, iy - 0.5, iw + 1, ih + 1);
+    }
+
+    /* v7.1: 선반에 기대기 — 작품 아래 원목 선반 (화면 CSS 와 같은 색·구도) */
+    var SHDR = close ? cg.shelf : g.shelf;
+    if (state.disp === 'shelf' && SHDR) {
+      var wood = f === 'walnut'
+        ? { t1: '#86654B', t2: '#70503A', t3: '#5C3F2C', f1: '#5B3F2C', f2: '#483020', f3: '#33200F', g: 'rgba(20,12,6,.70)' }
+        : { t1: '#EAD4B0', t2: '#DCC096', t3: '#CCAC7E', f1: '#C9A471', f2: '#B68E59', f3: '#98733F', g: 'rgba(96,66,30,.55)' };
+      var sxp = SHDR.x, swp = SHDR.w, syT = SHDR.y, sd = SHDR.d, st = SHDR.t, syF = syT + sd, syB = syF + st;
+      /* 벽면 그림자 */
+      ctx.save();
+      ctx.shadowColor = 'rgba(' + lt.rgb + ',0.30)'; ctx.shadowBlur = 9; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = Math.max(3, st * 0.8);
+      ctx.fillStyle = wood.f3; ctx.fillRect(sxp, syT, swp, sd + st);
+      ctx.restore();
+      /* 윗면 */
+      var gtop = ctx.createLinearGradient(0, syT, 0, syF);
+      gtop.addColorStop(0, wood.t1); gtop.addColorStop(0.55, wood.t2); gtop.addColorStop(1, wood.t3);
+      ctx.fillStyle = gtop; ctx.fillRect(sxp, syT, swp, sd);
+      /* 결 */
+      ctx.save(); ctx.globalAlpha = 0.14; ctx.strokeStyle = wood.g; ctx.lineWidth = Math.max(0.6, sd * 0.07);
+      for (var gl = 1; gl <= 2; gl++) {
+        var gy2 = syT + sd * (gl / 3);
+        ctx.beginPath(); ctx.moveTo(sxp + 2, gy2); ctx.lineTo(sxp + swp - 2, gy2); ctx.stroke();
+      }
+      ctx.restore();
+      /* 작품이 선반 윗면에 드리우는 접지 그림자 */
+      var gsh = ctx.createLinearGradient(0, syT, 0, syF);
+      gsh.addColorStop(0, 'rgba(18,12,6,0.46)'); gsh.addColorStop(0.58, 'rgba(18,12,6,0.20)'); gsh.addColorStop(1, 'rgba(18,12,6,0)');
+      ctx.fillStyle = gsh;
+      ctx.fillRect(Math.max(sxp, SHDR.artX - 1), syT, Math.min(SHDR.artW + 2, sxp + swp - Math.max(sxp, SHDR.artX - 1)), sd);
+      /* 앞면 */
+      var gfr = ctx.createLinearGradient(0, syF, 0, syB);
+      gfr.addColorStop(0, wood.f1); gfr.addColorStop(0.55, wood.f2); gfr.addColorStop(1, wood.f3);
+      ctx.fillStyle = gfr; ctx.fillRect(sxp, syF, swp, st);
+      ctx.fillStyle = 'rgba(255,250,238,.55)'; ctx.fillRect(sxp, syT, swp, 1);
+      ctx.fillStyle = 'rgba(255,244,222,.45)'; ctx.fillRect(sxp, syF, swp, 1);
+      ctx.fillStyle = 'rgba(40,26,10,.45)'; ctx.fillRect(sxp, syB - 1, swp, 1);
     }
 
     /* 2.5) 화면 줌 반영 — 장면을 잘라 최종 캔버스에 */
@@ -2228,6 +2391,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     ctx.font = '500 15px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
     ctx.fillStyle = '#56685E';
     var rparts = [room.short, FRAME_STYLE[state.frame].label];
+    if (state.disp === 'shelf') rparts.push('선반 기대기');
     if (state.wall !== 'orig') rparts.push('벽지 ' + WALL_BY[state.wall].name);
     rparts.push(g.eff.toFixed(2) + '×' + (Math.abs(state.scale - g.eff) > 0.004 ? ' (벽면 맞춤)' : ''));
     if (close) rparts.push('확대 컷');
@@ -2283,8 +2447,7 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
     Promise.all([
       ensureRoomAssets(state.room),
       loadLit(workCache, wk.img),
-      imgReady(el.artimg),
-      loadLit(workCache, 'jangji_tile.png').then(function (im) { jangjiTileImg = im; }, function () {})
+      imgReady(el.artimg)
     ]).then(function () {
       afterPaint(doExport);
     }).catch(function () {
